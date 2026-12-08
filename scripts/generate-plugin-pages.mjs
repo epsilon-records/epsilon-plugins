@@ -56,11 +56,11 @@ function page(p) {
     ["CLAP ID", `<code>${esc(p.clap_id)}</code>`],
   ].map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${typeof v === "string" && v.startsWith("<code>") ? v : esc(v)}</td></tr>`).join("\n        ");
   return `<!doctype html>
-<html lang="en" data-product="plugins" data-theme="dark">
+<html lang="en" data-product="plugins">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -84,6 +84,7 @@ function page(p) {
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="pages.css">
+<script src="/theme.js"></script>
 <script src="/analytics.js" defer></script>
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2).replace(/<\//g, "<\\/")}
@@ -141,6 +142,7 @@ ${JSON.stringify(ld, null, 2).replace(/<\//g, "<\\/")}
       <a href="https://github.com/epsilon-records/epsilon-plugins" target="_blank" rel="noopener">Source</a>
       <a href="https://epsilonrecords.com/">Epsilon Records</a>
     </nav>
+    <div class="footer-theme" data-theme-switch></div>
   </div>
 </footer>
 </body>

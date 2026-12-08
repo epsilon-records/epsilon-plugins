@@ -2,22 +2,8 @@
 
 /* Shared styles for the secondary pages (install guides, how they're made).
    Tokens and chrome match index.html and the Epsilon family (epsilonrecords.com). */
-/* Epsilon family tokens (knowledge shared/design/tokens.css), matched to epsilonrecords.com:
-   dark ground, IBM Plex Sans + Mono, thin rules, square corners. The plugins site keeps
-   its own accent, malachite, as AudioKit keeps amber. Dark only, like the rest of the family. */
-:root {
-  color-scheme: dark;
-  --bg: #0e0f11; --surface: #16181c; --surface-2: #131519;
-  --line: #2c3036; --line-2: #3a3f46;
-  --line-control: #646a73; /* control boundaries, ~3.5:1 on bg (shared 0054) */
-  --text: #e8eaed; --text-strong: #ffffff; --soft: #c5c9cf; --muted: #a6abb3;
-  --accent: #5cc3a3; --on-accent: #0e0f11; --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
-  --code-bg: #131519; --code-fg: #c5c9cf;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-display: var(--font-body);
-  --radius: 0;
-}
+/* Family tokens come from tokens.css, a verbatim mirror of the canon (shared 0114: the
+   neobrutalism look). */
 
 *, *::before, *::after { box-sizing: border-box; }
 img { max-width: 100%; }
@@ -35,9 +21,9 @@ body {
   padding-right: max(32px, env(safe-area-inset-right, 0px));
 }
 @media (max-width: 640px) { .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); } }
-a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
-a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: 3px; }
 .skip { position: absolute; left: 16px; top: -64px; z-index: 10; background: var(--accent); color: var(--on-accent); padding: 12px 16px; font-weight: 600; text-decoration: none; }
 .skip:focus { top: 12px; }
 h1, h2, h3 { text-wrap: balance; margin: 0; color: var(--text-strong); }
@@ -50,10 +36,10 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* Header: the family bar. Brand left, links right, one primary action. */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
 .site-header {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-  background: var(--bg); border-bottom: 1px solid var(--line);
+  background: var(--surface); border-bottom: var(--border-width) solid var(--line);
 }
 .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 12px; }
 .brand {
@@ -61,7 +47,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; text-transform: uppercase;
 }
 .brand:hover { color: var(--text); }
-.brand-mark { display: inline-flex; color: var(--accent); }
+.brand-mark { display: inline-flex; color: var(--text); }
 .brand .by { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; font-size: 15px; }
 .nav-links a:not(.btn) {
@@ -69,7 +55,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   border-bottom: 2px solid transparent;
 }
 .nav-links a:not(.btn):hover { color: var(--text-strong); }
-.nav-links a[aria-current] { color: var(--text-strong); border-bottom-color: var(--accent); }
+.nav-links a[aria-current] { color: var(--text-strong); border-bottom-color: var(--text); }
 @media (max-width: 640px) {
   .brand .by { display: none; }
   /* Brand and Download share the first row; the three page links take the second. */
@@ -84,18 +70,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Buttons: square, 44 px, one primary per view. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
-  border: 1px solid var(--line-control); border-radius: 0; background: transparent; color: var(--text);
+  border: var(--border-width) solid var(--line-control); border-radius: var(--radius); background: var(--surface); color: var(--text);
   font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
 }
 .btn:hover { border-color: var(--text); color: var(--text-strong); }
-.btn.primary, .btn.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
-.btn.primary:hover, .btn.btn-primary:hover { filter: brightness(1.08); color: var(--on-accent); }
+.btn.primary, .btn.btn-primary { background: var(--accent); border-color: var(--line); color: var(--on-accent); font-weight: 700; }
+.btn.primary:hover, .btn.btn-primary:hover { color: var(--on-accent); }
 .btn-sm { padding: 0 14px; font-size: 14px; }
 .btn-lg { min-height: 52px; padding: 0 24px; font-size: 16px; }
 
 
 /* Footer: the family footer. */
-.site-footer { border-top: 1px solid var(--line); }
+.site-footer { background: var(--surface); border-top: var(--border-width) solid var(--line); }
 .footer {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 40px; align-items: start;
   padding-block: 40px 48px; color: var(--muted); font-size: 14px;
@@ -110,10 +96,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 main { padding-block: 72px; }
 main .wrap { max-width: 880px; }
-.label:first-child { color: var(--accent); margin: 0; }
-.label:first-child::before { content: ""; display: inline-block; width: 18px; height: 2px; margin-right: 10px; vertical-align: middle; background: var(--accent); }
+.label:first-child { color: var(--text); margin: 0; }
+.label:first-child::before { content: ""; display: inline-block; width: 18px; height: 2px; margin-right: 10px; vertical-align: middle; background: var(--text); }
 h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; margin: 16px 0 20px; }
-h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin: 64px 0 16px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
+h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin: 64px 0 16px; padding-top: 32px; border-top: var(--border-width) solid var(--line); scroll-margin-top: 96px; }
 h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin: 32px 0 8px; scroll-margin-top: 96px; }
 p, li { max-width: 68ch; }
 p + p { margin-top: 14px; }
@@ -121,18 +107,18 @@ p + p { margin-top: 14px; }
 .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
 .toc a {
   display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
-  border: 1px solid var(--line-control); color: var(--soft); padding: 0 14px;
+  border: var(--border-width) solid var(--line-control); color: var(--soft); padding: 0 14px;
 }
-.toc a:hover { border-color: var(--accent); color: var(--text-strong); }
+.toc a:hover { border-color: var(--line); color: var(--text-strong); }
 ol.steps { padding-left: 1.4em; margin: 0; }
 ol.steps li { margin-bottom: 10px; }
-ol.steps li::marker { font-family: var(--font-mono); color: var(--accent); }
+ol.steps li::marker { font-family: var(--font-mono); color: var(--text); }
 code, kbd { font-family: var(--font-mono); font-size: 0.88em; overflow-wrap: anywhere; }
 code { color: var(--soft); }
-kbd { border: 1px solid var(--line-2); border-bottom-width: 2px; padding: 0 5px; background: var(--surface); }
-pre { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--line); padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
+kbd { border: var(--border-width) solid var(--line); border-bottom-width: 2px; padding: 0 5px; background: var(--surface); }
+pre { background: var(--code-bg); color: var(--code-fg); border: var(--border-width) solid var(--line); padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
 pre code { color: inherit; }
-.note { border-left: 2px solid var(--accent); padding: 4px 0 4px 14px; color: var(--muted); margin-top: 16px; }
+.note { border: var(--border-width) solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 12px 14px; color: var(--text); margin-top: 16px; }
 .note b { color: var(--text); }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -154,7 +140,7 @@ details[open] { padding-bottom: 14px; }
 .notfound-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .core { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .core figcaption { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; color: var(--muted); }
-.core-ruler line { stroke: var(--line-2); stroke-width: 1; }
+.core-ruler line { stroke: var(--line); stroke-width: 1; }
 .core-empty { fill: var(--surface-2); }
 .core-tube { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 .core-l1 { fill: var(--muted); }
@@ -164,3 +150,47 @@ details[open] { padding-bottom: 14px; }
   .notfound { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; padding-bottom: 64px; }
   .core svg { width: 96px; height: 240px; }
 }
+
+/* ---- The neobrutalism look (shared 0113, 0114). tokens.css carries the colours, type and
+   borders; these rules give the components their fills, borders and hard shadows. ---- */
+body { font-weight: var(--weight-base); }
+.label { font-weight: 700; }
+.skip { border: var(--border-width) solid var(--line); border-radius: var(--radius); }
+.brand { text-transform: none; font-size: 20px; }
+.brand-mark { background: var(--accent); color: var(--on-accent); border: var(--border-width) solid var(--line); border-radius: var(--radius); padding: 2px; }
+.nav-links a:not(.btn) { color: var(--text); }
+.nav-links a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.btn { box-shadow: var(--shadow); font-weight: 700; transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
+.btn:hover, .btn:active { transform: translate(var(--shadow-x), var(--shadow-y)); box-shadow: none; border-color: var(--line-control); color: var(--text); }
+.btn.primary, .btn.btn-primary { border-color: var(--line); }
+.btn.primary:hover, .btn.primary:active, .btn.btn-primary:hover, .btn.btn-primary:active { color: var(--on-accent); border-color: var(--line); }
+.site-footer .footer nav a { color: var(--text); }
+.site-footer .footer nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.footer-theme { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover, .btn:active { transform: none; box-shadow: var(--shadow); } }
+.label:first-child { display: inline-flex; width: fit-content; background: var(--accent); color: var(--on-accent); border: var(--border-width) solid var(--line); border-radius: var(--radius-pill); padding: 2px 12px; }
+.label:first-child::before { display: none; }
+.lede { color: var(--muted); }
+.toc a { background: var(--surface); color: var(--text); border-radius: var(--radius); font-weight: 700; }
+.toc a:hover { background: var(--surface-2); border-color: var(--line-control); color: var(--text); }
+ol.steps li::marker { font-weight: 700; }
+kbd { border-radius: var(--radius); }
+pre { border-radius: var(--radius); }
+th { color: var(--text); font-weight: 700; }
+main img { border: var(--border-width) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.core-tube { stroke: var(--text); stroke-width: 2; }
+.core-empty { fill: var(--surface); }
+.core-l1 { fill: var(--text); }
+.core-l2 { fill: color-mix(in srgb, var(--text) 60%, var(--accent)); }
+.core-l3 { fill: var(--accent); }
+/* Theme switch: a segmented control built by theme.js. */
+.theme-switch { display: inline-flex; align-items: center; gap: 0; margin: 0; padding: 0; border: var(--border-width) solid var(--line-control); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.theme-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.theme-switch label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--space-4); font: 700 var(--step--1)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); cursor: pointer; }
+.theme-switch label + label { border-left: var(--border-width) solid var(--line-control); }
+.theme-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* The checked segment is the accent fill, marked by an underline too: the fill alone is 1.3:1 against white. */
+.theme-switch label:has(input:checked) { background: var(--accent); color: var(--on-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.theme-switch label:has(input:focus-visible) { outline: var(--focus-width) solid var(--focus-color); outline-offset: calc(var(--focus-offset) * -1 - var(--focus-width)); }
+/* On the accent fill the ring takes the fill's own ink, in both themes. */
+.theme-switch label:has(input:checked:focus-visible) { outline-color: var(--on-accent); }

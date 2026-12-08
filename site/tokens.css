@@ -1,59 +1,77 @@
-/* Epsilon canonical token set. Pass 1, 2026-11-11.
+/* Epsilon canonical token set. Pass 2, 2026-12-08: the neobrutalism look
+ * (shared 0113, shared 0114).
  *
  * This file is the canonical vocabulary for every Epsilon surface. Each repo
  * ships a verbatim mirror of it (src/app.css, src/static/styles.css, the
  * plugins' inline <style>, the console's app.css) plus exactly one override
  * block from the [data-product] section below. Nothing else may define a
- * colour, a type size, a radius or a duration.
+ * colour, a type size, a radius, a border, a shadow or a duration.
  *
- * Reconciled from the three vocabularies found by the 2026-11-11 design audit
- * (F-06) without discarding any product's direction:
- *   LabelKit / label site  --text --soft --muted --on-accent   -> kept as canonical
- *   AudioKit               --panel --panel-deep --text-soft --faint --accent-ink
- *                          -> surface, surface-2, soft, muted, on-accent
- *   Plugins                --ink --accent-ink --code-bg --code-fg
- *                          -> text, on-accent, code-bg, code-fg (kept, now canonical)
+ * The look: a light ground tinted from the product's accent, white surfaces,
+ * 2 px black borders, 4 px hard black shadows with no blur, 5 px corners, the
+ * accent used as a flat fill under black ink. One type family on every site:
+ * Space Grotesk and JetBrains Mono. Light is the default for every visitor;
+ * dark is a choice made on the theme switch.
  *
- * Contrast: the pairs below are >= 4.5:1 for body text and >= 3:1 for UI in
- * both themes, computed from the sRGB relative-luminance formula (estimate,
- * re-verify in the axe pass of each PR). Accents change per theme because a
- * lime that sings on #0e0f11 disappears on paper.
+ * The token names are unchanged from pass 1, so mirrors keep working while
+ * they are restyled. New in pass 2: --border-width, --shadow, --shadow-x,
+ * --shadow-y, --weight-base, --weight-heading, --focus-color, and the state
+ * fills --ok-fill, --warn-fill, --danger-fill.
+ *
+ * Contrast (estimates from the sRGB relative-luminance formula; re-verify in
+ * each PR's axe pass): black ink on each accent is at least 9:1; --muted on
+ * --bg and on --surface is above 7:1 in both themes. The accent is never ink
+ * on a light ground: lime, amber, malachite and azurite all fail as text on
+ * white. Links take the text colour and an underline. In dark, a black border
+ * on the dark ground is below 3:1, so --line-control turns light there
+ * (shared 0054): inputs and secondary buttons stay findable.
  */
 
 @layer tokens {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+
+    /* brand; the product block sets --accent */
+    --accent: #c6f432;
+    --on-accent: #000000;
+    --accent-soft: color-mix(in srgb, var(--accent) 45%, #ffffff);
+    --accent-ink: var(--text);        /* kept for mirrors that read it: the accent is never ink */
+    --accent-border: var(--line);
 
     /* ground and surfaces */
-    --bg: #0e0f11;
-    --surface: #16181c;
-    --surface-2: #131519;
-    --line: #2c3036;          /* decorative only: cards, tables, dividers */
-    --line-control: #646a73;  /* control boundaries, ~3.5:1 on bg (shared 0054) */
-    --line-strong: #e8eaed;   /* the one loud rule on a page; use once */
+    --bg: color-mix(in srgb, var(--accent) 18%, #ffffff);
+    --surface: #ffffff;
+    --surface-2: var(--accent-soft);
+    --line: #000000;           /* every border */
+    --line-control: #000000;   /* control boundaries (shared 0054); light in dark */
+    --line-strong: #000000;
+    --border-width: 2px;
 
     /* text */
-    --text: #e8eaed;
-    --text-strong: #ffffff;
-    --soft: #c5c9cf;
-    --muted: #a6abb3;
+    --text: #000000;
+    --text-strong: #000000;
+    --soft: #1f1f1f;
+    --muted: #333333;
 
-    /* brand and state; accent and on-accent come from the product block */
-    --accent: #c6f432;
-    --on-accent: #0e0f11;
-    --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-    --ok: #7fd69a;
-    --warn: #ffd166;
-    --danger: #ff8a80;
+    /* state: ink colours for text and icons, fills for badges and banners under black ink */
+    --ok: #1c7a43;
+    --warn: #8a5a00;
+    --danger: #b3261e;
+    --ok-fill: #05e17a;
+    --warn-fill: #facc00;
+    --danger-fill: #ff4d50;
+    --on-danger: #000000;
 
-    /* code and specimens */
-    --code-bg: #0b0d0c;
-    --code-fg: #d6ded8;
+    /* code and specimens: always dark, in both themes */
+    --code-bg: #111111;
+    --code-fg: #f4f4f2;
 
-    /* type: one fluid scale, ratio ~1.2, body floor 16 px (audit F-09) */
-    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-    --font-display: var(--font-body);   /* products may override with one display face */
+    /* type: one family on every site (shared 0114). Fluid scale, ratio ~1.2, body floor 16 px (audit F-09) */
+    --font-body: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-display: var(--font-body);
+    --weight-base: 500;
+    --weight-heading: 700;
     --step--1: 0.833rem;
     --step-0: 1rem;
     --step-1: 1.2rem;
@@ -61,9 +79,9 @@
     --step-3: clamp(1.6rem, 1.4rem + 1vw, 1.73rem);
     --step-4: clamp(1.9rem, 1.5rem + 2vw, 2.07rem);
     --step-5: clamp(2.3rem, 1.6rem + 3.4vw, 2.49rem);
-    --step-6: clamp(2.7rem, 1.6rem + 5.4vw, 3.1rem);
+    --step-6: clamp(2.7rem, 1.6rem + 5.4vw, 3.75rem);
     --leading: 1.5;
-    --leading-tight: 1.15;
+    --leading-tight: 1.05;
     --measure: 68ch;
 
     /* space: 4/8 rhythm */
@@ -77,16 +95,20 @@
     --space-8: 64px;
     --space-9: 96px;
 
-    /* shape and depth: dark surfaces separate with lines, not shadows */
-    --radius-sm: 6px;
-    --radius: 10px;
+    /* shape and depth: hard offset shadows, no blur */
+    --radius-sm: 5px;
+    --radius: 5px;
     --radius-pill: 999px;
-    --elev-1: 0 1px 0 color-mix(in srgb, var(--line) 60%, transparent);
-    --elev-pop: 0 12px 32px rgb(0 0 0 / 0.45);
+    --shadow-x: 4px;
+    --shadow-y: 4px;
+    --shadow: var(--shadow-x) var(--shadow-y) 0 0 var(--line-strong);
+    --elev-1: var(--shadow);
+    --elev-pop: 8px 8px 0 0 var(--line-strong);
 
     /* focus: one ring everywhere, never removed (audit F-03, F-10) */
     --focus-width: 2px;
     --focus-offset: 3px;
+    --focus-color: var(--text);
 
     /* motion: four durations, three easings, one pulse.
      * --pulse is one beat at 124 BPM; micro-interactions may sit on it or on
@@ -103,48 +125,37 @@
     --pulse: 484ms;
   }
 
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme='dark']) {
-      color-scheme: light;
-      --bg: #f4f4f2;
-      --surface: #fbfbfa;
-      --surface-2: #ededeb;
-      --line: #d6d7d3;
-      --line-control: #7d8087;
-      --line-strong: #17181a;
-      --text: #17181a;
-      --text-strong: #000000;
-      --soft: #3c3e42;
-      --muted: #5c5f66;
-      --on-accent: #ffffff;
-      --ok: #1c7a43;
-      --warn: #8a5a00;
-      --danger: #b3261e;
-      --code-bg: #17181a;
-      --code-fg: #e6e8e4;
-      --elev-pop: 0 12px 32px rgb(20 20 18 / 0.18);
-    }
+  /* Dark: only when the visitor chooses it. The theme switch sets data-theme to
+   * 'dark', or to 'system' to follow the device. No attribute means light. */
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #17191d;
+    --surface: #2a2e36;
+    --surface-2: color-mix(in srgb, var(--accent) 22%, #2a2e36);
+    --line-control: #f4f4f2;
+    --text: #f4f4f2;
+    --text-strong: #ffffff;
+    --soft: #e2e4e8;
+    --muted: #d2d4d8;
+    --ok: #7fd69a;
+    --warn: #ffd166;
+    --danger: #ff8a80;
   }
-
-  :root[data-theme='light'] {
-    color-scheme: light;
-    --bg: #f4f4f2;
-    --surface: #fbfbfa;
-    --surface-2: #ededeb;
-    --line: #d6d7d3;
-    --line-control: #7d8087;
-    --line-strong: #17181a;
-    --text: #17181a;
-    --text-strong: #000000;
-    --soft: #3c3e42;
-    --muted: #5c5f66;
-    --on-accent: #ffffff;
-    --ok: #1c7a43;
-    --warn: #8a5a00;
-    --danger: #b3261e;
-    --code-bg: #17181a;
-    --code-fg: #e6e8e4;
-    --elev-pop: 0 12px 32px rgb(20 20 18 / 0.18);
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme='system'] {
+      color-scheme: dark;
+      --bg: #17191d;
+      --surface: #2a2e36;
+      --surface-2: color-mix(in srgb, var(--accent) 22%, #2a2e36);
+      --line-control: #f4f4f2;
+      --text: #f4f4f2;
+      --text-strong: #ffffff;
+      --soft: #e2e4e8;
+      --muted: #d2d4d8;
+      --ok: #7fd69a;
+      --warn: #ffd166;
+      --danger: #ff8a80;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -153,89 +164,20 @@
     }
   }
 
-  /* ---- product overrides: one block each, values are today's shipped values ---- */
+  /* ---- product overrides: one block each. A product sets its accent and nothing
+   * else; ground, type, borders and shadows are the family's (shared 0114). ---- */
 
-  /* LabelKit and the label site: lime on near-black, Plex, 6 px radii. */
+  /* LabelKit and the label site: lime. */
   :root[data-product='labelkit'],
-  :root[data-product='label-site'] {
-    --accent: #c6f432;
-    --on-accent: #0e0f11;
-    --radius: 6px;
-  }
-  /* Light: the label site turns lime into olive. LabelKit keeps lime as the fill under black ink
-   * and uses olive as the ink accent (the "lime highlighter", labelkit 0038): read the ink role as
-   * var(--accent-ink, var(--accent)) and the fill's border as var(--accent-border, var(--accent)). */
-  @media (prefers-color-scheme: light) {
-    :root[data-product='label-site']:not([data-theme='dark']) { --accent: #4d6b00; --on-accent: #ffffff; }
-    :root[data-product='labelkit']:not([data-theme='dark']) { --on-accent: #17181a; --accent-ink: #4d6b00; --accent-border: #17181a; --on-danger: #ffffff; }
-  }
-  :root[data-product='label-site'][data-theme='light'] { --accent: #4d6b00; --on-accent: #ffffff; }
-  :root[data-product='labelkit'][data-theme='light'] { --on-accent: #17181a; --accent-ink: #4d6b00; --accent-border: #17181a; --on-danger: #ffffff; }
+  :root[data-product='label-site'] { --accent: #c6f432; }
 
-  /* AudioKit site and console: amber on blue-black. The pair keeps its voices
-   * by override, not by a parallel vocabulary; moving it to Plex is a decision
-   * for Nate (audit F-06), not a silent swap. */
-  :root[data-product='audiokit'] {
-    --accent: #ffb547;
-    --on-accent: #14110a;
-    --bg: #0c0e11;
-    --surface: #14171c;
-    --surface-2: #0f1215;
-    --line: #262b33;
-    --line-strong: #e6e8eb;
-    --text: #e6e8eb;
-    --soft: #c3c9d1;
-    --muted: #b4bcc6;
-    --font-body: 'Space Grotesk', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  }
-  @media (prefers-color-scheme: light) {
-    :root[data-product='audiokit']:not([data-theme='dark']) { --accent: #9a5b00; --on-accent: #ffffff; }
-  }
-  :root[data-product='audiokit'][data-theme='light'] { --accent: #9a5b00; --on-accent: #ffffff; }
+  /* AudioKit site and console, and the billing surfaces that borrow its block
+   * (knowledge#74): amber. */
+  :root[data-product='audiokit'] { --accent: #ffb547; }
 
-  /* Plugins site: the label site's dark ground, IBM Plex only, square corners,
-   * malachite accent. Dark only, whatever the visitor's system says (epsilon-audio
-   * decision 0004). Every colour is restated here so the family light blocks
-   * above never reach it. Strata hues live in the product repo (content, not chrome). */
-  :root[data-product='plugins'] {
-    color-scheme: dark;
-    --accent: #5cc3a3;
-    --on-accent: #0e0f11;
-    --bg: #0e0f11;
-    --surface: #16181c;
-    --surface-2: #131519;
-    --line: #2c3036;
-    --line-strong: #3a3f46;
-    --text: #e8eaed;
-    --text-strong: #ffffff;
-    --soft: #c5c9cf;
-    --muted: #a6abb3;
-    --code-bg: #131519;
-    --code-fg: #c5c9cf;
-    --radius: 0;
-  }
+  /* Plugins site: malachite. Strata hues live in the product repo (content, not chrome). */
+  :root[data-product='plugins'] { --accent: #5cc3a3; }
 
-  /* Eurorack site (eurorack.epsilonrecords.com): the plugins site's design with
-   * the hardware line's own azurite accent (epsilon-audio 0008, 0009). Dark only. */
-  :root[data-product='eurorack'] {
-    color-scheme: dark;
-    --accent: #4fb3e8;
-    --on-accent: #0e0f11;
-    --bg: #0e0f11;
-    --surface: #16181c;
-    --surface-2: #131519;
-    --line: #2c3036;
-    --line-strong: #3a3f46;
-    --text: #e8eaed;
-    --text-strong: #ffffff;
-    --soft: #c5c9cf;
-    --muted: #a6abb3;
-    --code-bg: #131519;
-    --code-fg: #c5c9cf;
-    --radius: 0;
-  }
-
-  /* Billing surfaces: no override of their own yet. They take the audiokit
-   * block until Stripe's hosted chrome is measured (knowledge#74). */
+  /* Eurorack site (eurorack.epsilonrecords.com): azurite. */
+  :root[data-product='eurorack'] { --accent: #4fb3e8; }
 }
