@@ -5,7 +5,7 @@ This file is the single source of truth for every coding agent working in this r
 ## Project rules
 
 - The Epsilon Audio plugins index and its site, plugins.epsilonrecords.com (`site/`), owned by the Growth orchestrator (paused) and worked on by Codex (shared 0099). Decisions live in the private `epsilon-records/knowledge` repo, under `epsilon-audio/decisions/` and `shared/decisions/`. Read them before proposing changes; record new decisions there, not here.
-- Design: the shared canon, `knowledge/shared/design/tokens.css` with `data-product='plugins'` and `components.md` (epsilon-audio 0004, 0005): dark only, IBM Plex only, square corners, malachite accent. No new tokens or fonts; anything missing goes into the shared canon first. Public copy names no other vendor's products and DAW names only in install guides (epsilon-audio 0003, 0006).
+- Design: the shared canon, `knowledge/shared/design/tokens.css` with `data-product='plugins'` and `components.md` (shared 0113, 0114; epsilon-audio 0005): the neobrutalism look, light by default with the theme switch for dark, Space Grotesk and JetBrains Mono only, 2 px black borders and hard shadows, malachite accent as a fill under black ink. No new tokens or fonts; anything missing goes into the shared canon first. Public copy names no other vendor's products and DAW names only in install guides (epsilon-audio 0003, 0006).
 - Copy: name no other vendor's products. Metric units, 24-hour time and European dates.
 - This repo is public: never describe a security hole in an issue, PR or commit here.
 
