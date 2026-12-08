@@ -373,6 +373,7 @@ body { font-weight: var(--weight-base); }
 .btn { box-shadow: var(--shadow); font-weight: 700; transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
 .btn:hover, .btn:active { transform: translate(var(--shadow-x), var(--shadow-y)); box-shadow: none; border-color: var(--line-control); color: var(--text); }
 .btn.primary, .btn.btn-primary { border-color: var(--line); }
+.btn.primary:hover, .btn.primary:active, .btn.btn-primary:hover, .btn.btn-primary:active { color: var(--on-accent); border-color: var(--line); }
 .site-footer .footer nav a { color: var(--text); }
 .site-footer .footer nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .footer-theme { grid-column: 1 / -1; }
@@ -386,7 +387,7 @@ body { font-weight: var(--weight-base); }
 .facts { border: var(--border-width) solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); padding: 0 20px; }
 .section-cut canvas { border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
 .chip { color: var(--text); font-weight: 700; }
-.chip:hover { background: var(--surface-2); border-color: var(--line-control); color: var(--text); }
+.chip:not([aria-pressed="true"]):hover { background: var(--surface-2); border-color: var(--line-control); color: var(--text); }
 .chip[aria-pressed="true"] { border-color: var(--line); }
 .grid { gap: 24px; border: 0; }
 .card { background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -410,6 +411,8 @@ body { font-weight: var(--weight-base); }
 .paths th { color: var(--text); font-weight: 700; }
 .code { border-radius: var(--radius); }
 .code .copy { border-radius: var(--radius); }
+/* Inside a code panel the ground is dark in both themes, so the focus ring takes the code ink. */
+.code { --focus-color: var(--code-fg); }
 .suite { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
 .signup input[type=email] { border-radius: var(--radius); }
 .release-list a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -419,8 +422,11 @@ body { font-weight: var(--weight-base); }
 .theme-switch label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--space-4); font: 700 var(--step--1)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); cursor: pointer; }
 .theme-switch label + label { border-left: var(--border-width) solid var(--line-control); }
 .theme-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.theme-switch label:has(input:checked) { background: var(--accent); color: var(--on-accent); }
+/* The checked segment is the accent fill, marked by an underline too: the fill alone is 1.3:1 against white. */
+.theme-switch label:has(input:checked) { background: var(--accent); color: var(--on-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .theme-switch label:has(input:focus-visible) { outline: var(--focus-width) solid var(--focus-color); outline-offset: calc(var(--focus-offset) * -1 - var(--focus-width)); }
+/* On the accent fill the ring takes the fill's own ink, in both themes. */
+.theme-switch label:has(input:checked:focus-visible) { outline-color: var(--on-accent); }
 </style>
 
 </head>
