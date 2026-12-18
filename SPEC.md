@@ -1,0 +1,715 @@
+# Epsilon Audio plugin index and distribution specification
+
+Baseline `epsilon-records/epsilon-plugins` • local `origin/HEAD → origin/main` • `705e7176574a91e43e6ede9a74f726442c53408f`. Paths refer to that tree. This is a reconstruction of existing behaviour. It makes no release or design decision.
+
+## What to rebuild
+
+Deliver a machine-readable index, a pre-generated public catalogue at https://plugins.epsilonrecords.com, three suite packagers that consume external release assets, and an offline measurement and reporting pipeline. The root README presents the catalogue with linked screenshots, lineage, downloads, source builds, measurements, clean-room statement and licence. Keep the MIT notice (© 2026 Nate Houk / Epsilon Records). Each plugin repository supplies its own third-party notices, including ISC for DPF and bundled NanoVG.
+
+The tracked tree has no plugin source, host wrappers, preset banks, binary releases or plugin unit tests. Evidence includes the repository links in `plugins.json`, separate clones in `benchmarks/build.sh`, remote ZIP inputs in `installers/fetch.py` and the ownership statement in `README.md`. The plugin descriptions and measured settings below specify the integrations this project can reproduce. Exact DSP coefficients, automation indices and complete ranges, default programs, sample-rate support, channel layouts, state chunk formats, preset paths, UI geometry and backward-compatible audio require the corresponding external sources, manuals and tests. Do not infer these from screenshots, an absent flag or a single render.
+
+## Catalogue contract
+
+Use UTF-8 JSON. Root fields are `brand="Epsilon Audio"`, `publisher="Epsilon Records"`, `license="MIT"`, `framework="DPF"`, `website` equal to the origin above without trailing slash, `repo="https://github.com/epsilon-records/epsilon-plugins"`, `platforms`, ordered `plugins` and ordered `tasks`. The platform object in insertion order is
+
+```json
+{"macos-universal":["VST3","AU","CLAP"],"windows-x64":["VST3","CLAP","VST2"],"linux-x64":["VST3","CLAP","VST2"]}
+```
+
+Each row expands like this example. Preserve case for filenames and display, lowercase the name for the slug in every URL and CLAP ID. Use `instrument` for category synth and `effect` otherwise. M and S mean include `accepts_midi:true` and `sidechain:true` respectively. Omit other optional keys. The final two columns belong to the presentation and asset layers.
+
+```json
+{
+  "name": "Slate",
+  "subtitle": "Gate and expander",
+  "repo": "https://github.com/epsilon-records/slate",
+  "releases": "https://github.com/epsilon-records/slate/releases/latest",
+  "screenshot": "https://raw.githubusercontent.com/epsilon-records/slate/main/screenshot.png",
+  "type": "effect",
+  "category": "dynamics",
+  "task": "mix",
+  "version": "2.1.0",
+  "summary": "Gate, expander and ducker with six styles, sidechain filters and MIDI triggering.",
+  "factory_presets": 39,
+  "accepts_midi": true,
+  "sidechain": true,
+  "uri": "https://plugins.epsilonrecords.com/slate",
+  "clap_id": "com.epsilonrecords.slate"
+}
+```
+
+| Name | Subtitle | Version | Factory presets | Category / task | Flags | Card colour | WebP px |
+|---|---|---|---:|---|---|---|---|
+| Monolith | Subtractive synth | 2.1.0 | 42 | synth / create | — | #e8a23a | 1060×600 |
+| Caldera | Multi-filter | 3.1.0 | 57 | filter / shape | M | #d8862e | 1100×660 |
+| Obsidian | Polysynth | 3.1.0 | 60 | synth / create | — | #a890f0 | 1240×780 |
+| Strata | Tape delay | 3.1.0 | 60 | delay / finish | M | #c49450 | 1240×780 |
+| Basalt | Live dual filter | 1.2.0 | 31 | filter / shape | — | #e8764a | 1000×640 |
+| Gneiss | Compressor | 2.1.0 | 46 | dynamics / mix | S | #b65a52 | 1040×660 |
+| Mica | Equalizer | 2.1.0 | 39 | eq / mix | — | #d6cf4e | 1100×680 |
+| Flint | Saturating filter | 1.1.0 | 24 | filter / shape | — | #c8862e | 900×600 |
+| Granite | Limiter | 2.1.0 | 40 | dynamics / finish | — | #9aa3ab | 1040×660 |
+| Slate | Gate and expander | 2.1.0 | 39 | dynamics / mix | MS | #7f8ea0 | 1060×760 |
+| Magma | Multiband distortion | 2.1.0 | 59 | distortion / distort | MS | #e2553a | 1200×800 |
+| Talc | De-esser | 1.1.0 | 22 | dynamics / mix | — | #c9d1c0 | 1000×660 |
+| Schist | Multiband dynamics | 2.1.0 | 41 | dynamics / mix | S | #9c8a6e | 1180×800 |
+| Geode | Reverb | 2.0.0 | 46 | reverb / finish | — | #a58fd0 | 1100×700 |
+| Malachite | Acid bass synth | 1.2.0 | 22 | synth / create | — | #3cd08c | 1060×720 |
+
+Task objects have string fields `id`, `name` (initial capital) and `blurb`. In order, use `create` “Synths and instruments”, `shape` “Filters and movement”, `distort` “Saturation and multiband distortion”, `mix` “EQ, compression, gating and de-essing”, `finish` “Space, echo and limiting”. All is a display-only choice. The following lines supply `name` and exact `summary` in order.
+
+- Monolith — Subtractive synthesizer, mono or 10-voice poly.
+- Caldera — Stereo filter effect with up to four filters, eleven styles and drag-and-drop modulation.
+- Obsidian — Polyphonic four-oscillator, four-filter synthesizer with effects and an arpeggiator, up to 64 voices.
+- Strata — Stereo tape delay with extra taps, filters in the feedback loop, lo-fi, ducking and pitch effects, and freeze.
+- Basalt — Stereo dual filter for live use.
+- Gneiss — Stereo compressor with 14 styles, lookahead, oversampling, a sidechain EQ and loudness metering.
+- Mica — 24-band stereo equalizer with dynamic and spectral EQ, EQ Match and three phase modes.
+- Flint — Small saturating filter with an envelope follower.
+- Granite — Stereo look-ahead brickwall limiter with true-peak limiting, oversampling, dither and loudness metering.
+- Slate — Gate, expander and ducker with six styles, sidechain filters and MIDI triggering.
+- Magma — Multiband distortion with 28 styles, linear-phase crossovers and drag-and-drop modulation.
+- Talc — De-esser with single-vocal detection and linear-phase split-band processing.
+- Schist — Multiband compressor and expander with freely placed bands and Inf:1 limiting and gating.
+- Geode — Algorithmic reverb with three algorithms, a decay rate EQ, a post EQ and impulse response import.
+- Malachite — Acid bass synthesizer with a sub oscillator, accent, slide and a 16-step pattern sequencer with 64 patterns and scales.
+
+### Plugin behaviour advertised by the index
+
+- **Monolith** — Morphing single oscillator + sub + noise, 12 dB SVF filter, mono or 10-voice poly, A/B, undo/redo, MIDI Learn, user presets, hover tips and a help window.
+- **Caldera** — Up to four filters in serial, parallel or paired routings, 11 styles from Clean to Raw, bell, shelf, notch and all-pass shapes, per-filter drive, delay and pan, mid/side, 4× oversampling, 50 drag-and-drop modulation slots with XLFOs, envelopes, envelope followers and XY pads.
+- **Obsidian** — Four oscillators with sync, ring modulation and noise, four filters with 4× HQ mode, reverb, delay, chorus, phaser, drive and compressor effects, an arpeggiator, up to 64 voices with unison, 100 drag-and-drop modulation slots.
+- **Strata** — Stereo delay with tape or stretch mode, 15 extra taps per line, six filters in the feedback loop, lo-fi, diffuse, ducking and pitch-shift effects, freeze, mid/side, tap tempo, 50 drag-and-drop modulation slots.
+- **Basalt** — Caldera stripped down for performance: big controls, large drag display, Link Filters, undo/redo, hover tips and a built-in help window.
+- **Gneiss** — 14 styles from Clean to Vari-Mu plus upward compression, ratio to Inf:1, optional lookahead, up to 32× oversampling, mid/side modes, 6-band sidechain EQ, MIDI triggering and EBU R128 loudness metering.
+- **Mica** — Up to 24 bands in ten shapes with slopes to 96 dB/oct or brickwall, zero-latency, natural- or linear-phase, dynamic and spectral EQ, EQ Match, mid/side and per-band channel, spectrum analyser.
+- **Flint** — Monolith's 12 dB filter as a lightweight low/high pass with input drive, self-oscillation and an envelope follower (±6 octaves).
+- **Granite** — Brickwall limiting with eight styles, true-peak limiting, up to 32× oversampling, look-ahead, external sidechain, dither with noise shaping and EBU R128 loudness metering.
+- **Slate** — Gate, expander and ducker with six styles (including upward and ducking), up to 100:1 and 80 dB range, lookahead, mid/side, external sidechain with 48 dB/oct filters, MIDI triggering.
+- **Magma** — Up to six bands with 28 tube, tape, amp, saturation and FX styles, linear-phase crossovers, up to 32× oversampling, 50 drag-and-drop modulation slots with XLFOs, envelopes, envelope followers and XY pads.
+- **Talc** — Single-vocal or allround detection, wide-band or linear-phase split-band, sidechain filters set over a live spectrum, up to 15 ms look-ahead, sibilance display.
+- **Schist** — Up to six freely placed bands that compress or expand, downward or upward, with ratios up to Inf:1 for limiting and gating, dynamic, linear or minimum phase, per-band sidechain and custom detection range.
+- **Geode** — Modern, Vintage and Plate algorithms, a stepless space control across fourteen room models, decay rate EQ and post EQ, thickness, ducking, auto gate, freeze and impulse-response import, zero latency.
+- **Malachite** — Saw or square oscillator with a sub oscillator, squelchy resonant filter, accent with build-up, slide, and a 16-step sequencer with 64 patterns and scales that follows the host tempo.
+
+The shared design uses published PolyBLEP oscillators, topology-preserving state-variable filters and one-pole envelopes where applicable. Monolith's filter feeds the family including Flint, Caldera, Obsidian, Strata and Basalt (Fat). Strata combines Caldera filtering with Obsidian modulation. Basalt removes modulation. Factory browser in the header searches names and categories while typing and stars favourites. MIDI Learn and user presets use portable small text files. Previous-major sessions are described as rendering bit-identically for Gneiss, Mica, Granite, Magma and Geode v2 and Caldera, Obsidian and Strata v3. Those regression fixtures belong in each upstream `tests/`.
+
+For `scripts/catalogue-display.json`, use `plugins[slug]={kind,color,hl,midi?,sidechain?}`. Kind is subtitle plus “ · ” and type, shortening Monolith to Synth, Slate to Gate and Malachite to Acid synth. Use one-line highlights as below. Route the four M effects via MIDI-controlled AU or a MIDI track. The optional card rows are distinct from catalogue flags. In particular Caldera and Strata show sidechains, while Gneiss MIDI and Granite sidechain appear in highlights only.
+
+- **monolith** — Morphing single oscillator plus sub and noise, a 12 dB SVF filter, mono or 10-voice poly, with A/B, undo/redo and MIDI Learn.
+- **caldera** — Up to four filters with eleven styles, bell, shelf and notch shapes, per-filter drive and delay, 4× oversampling and 50 drag-and-drop modulation slots. MIDI — Key tracking, triggered envelopes, MIDI Learn. Sidechain — External, with detector filters.
+- **obsidian** — Four oscillators, four filters, built-in effects, an arpeggiator, up to 64 voices and 100 drag-and-drop modulation slots.
+- **strata** — Stereo delay with tape or stretch mode, 15 extra taps per line, six loop filters, lo-fi, diffuse, ducking and pitch-shift effects, freeze and 50 modulation slots. MIDI — Key tracking, triggered envelopes, MIDI Learn. Sidechain — External, with detector filters.
+- **basalt** — Caldera stripped down for performance: big controls, a large drag display, Link Filters, undo/redo, hover tips and built-in help.
+- **gneiss** — 14 styles plus upward compression, ratio to Inf:1, optional lookahead, up to 32× oversampling, a 6-band sidechain EQ, MIDI triggering and loudness metering. Sidechain — External, with detector filters.
+- **mica** — Up to 24 bands in ten shapes, slopes to 96 dB/oct, zero-latency, natural or linear phase, dynamic and spectral EQ, EQ Match and a spectrum analyser.
+- **flint** — Monolith's 12 dB filter as a light low/high pass with input drive, self-oscillation and a ±6-octave envelope follower.
+- **granite** — Eight styles, true-peak limiting, up to 32× oversampling, look-ahead, external sidechain, dither and EBU R128 loudness metering.
+- **slate** — Gate, expander and ducker with six styles, up to 100:1 and 80 dB range, lookahead, mid/side, sidechain filters and MIDI triggering. MIDI — Held notes open the gate. Sidechain — External, with detector filters.
+- **magma** — Up to six bands with 28 tube, tape, amp, saturation and FX styles, linear-phase crossovers and 50 drag-and-drop modulation slots with XLFOs, envelopes and XY pads. MIDI — Velocity, key, wheel and aftertouch as modulation sources. Sidechain — External, into the envelope followers.
+- **talc** — Single-vocal or allround detection, wide-band or linear-phase split-band, sidechain filters over a live spectrum and up to 15 ms look-ahead.
+- **schist** — Up to six freely placed bands that compress or expand, up or down, to Inf:1 for limiting and gating, with dynamic, linear or minimum phase. Sidechain — External, per band.
+- **geode** — Modern, Vintage and Plate algorithms, a stepless space control, decay rate and post EQs, ducking, freeze and impulse response import, at zero latency.
+- **malachite** — A squelchy resonant filter with accent, slide and a sub oscillator, driven by a 16-step sequencer with 64 patterns and scales that follows the host tempo.
+
+Use the following remaining display keys. Each install row is [format, file, destination]. Substitute the case-sensitive catalogue names joined by a pipe for `{names}` in displayed text.
+
+```json
+{
+  "tasks": {
+    "all": "All fifteen, in release order.",
+    "create": "Synths and instruments: a subtractive synth, a polysynth and an acid bass synth with its own sequencer.",
+    "shape": "Filters and movement: resonant multi-filters, a live performance filter and a light saturating filter.",
+    "distort": "Saturation and multiband distortion, from warm tape to broken.",
+    "mix": "EQ, compression, gating, multiband dynamics and de-essing.",
+    "finish": "Space, echo and loudness: a reverb, a tape delay and a limiter."
+  },
+  "install": {
+    "mac": {
+      "label": "macOS",
+      "zip": "macOS 10.13+ (Apple Silicon + Intel)",
+      "platform": "macos-universal",
+      "rows": [
+        [
+          "VST3",
+          ".vst3",
+          "~/Library/Audio/Plug-Ins/VST3"
+        ],
+        [
+          "AU",
+          ".component",
+          "~/Library/Audio/Plug-Ins/Components"
+        ],
+        [
+          "CLAP",
+          ".clap",
+          "~/Library/Audio/Plug-Ins/CLAP"
+        ]
+      ],
+      "extra": {
+        "title": "Clear the quarantine flag",
+        "text": "Plugins copied from a zip are quarantined by macOS until the builds are notarized. Once the collection installer is out it will avoid this step; for zips, one command clears the flag for every Epsilon plugin:",
+        "command": "find -E ~/Library/Audio/Plug-Ins -maxdepth 2 -regex '.*/({names})\\.(vst3|vst|component|clap)' -exec xattr -dr com.apple.quarantine {} +"
+      }
+    },
+    "win": {
+      "label": "Windows",
+      "zip": "Windows x64",
+      "platform": "windows-x64",
+      "rows": [
+        [
+          "VST3",
+          ".vst3 (folder)",
+          "C:\\Program Files\\Common Files\\VST3\\"
+        ],
+        [
+          "CLAP",
+          ".clap",
+          "C:\\Program Files\\Common Files\\CLAP\\"
+        ]
+      ],
+      "extra": {
+        "title": "Rescan in your DAW",
+        "text": "Open your DAW's plugin manager and rescan. VST2 builds go in your DAW's VST2 folder."
+      }
+    },
+    "linux": {
+      "label": "Linux",
+      "zip": "Linux x64",
+      "platform": "linux-x64",
+      "rows": [
+        [
+          "VST3",
+          ".vst3",
+          "~/.vst3/"
+        ],
+        [
+          "CLAP",
+          ".clap",
+          "~/.clap/"
+        ]
+      ],
+      "extra": {
+        "title": "Rescan in your DAW",
+        "text": "Open your DAW's plugin manager and rescan. VST2 builds go in your DAW's VST2 folder."
+      }
+    }
+  }
+}
+```
+
+## Static site and generation
+
+Create the authored HTML, assets and marker pairs before generating. No runtime catalogue fetch, application server or deploy build. From the repository root with Node 22 and Git, use the same sequence as `.github/workflows/site.yml` (pull requests and main pushes). For the first reconstruction establish the generated snapshot before testing for drift.
+
+```sh
+node scripts/generate-plugin-pages.mjs
+git diff --exit-code
+node scripts/check-catalogue.mjs
+python3 -m http.server 8000 --directory site
+```
+
+The last line is an optional preview, using explicit .html paths locally. Production `netlify.toml` publishes `site` with empty command and status 200 rewrites from /install, /made and each /slug to matching .html files. Set `Cache-Control: public, max-age=31536000, immutable` on /img/*. Preserve the following generator behaviour.
+
+1. Read both catalogues. Escape ampersand, angle brackets and double quotes for HTML. Escape closing tags in embedded JSON. For each plugin write `site/<slug>.html` with canonical URI, “Name: free lowercase-subtitle plugin · Epsilon Audio” title, description, website Open Graph and large-image social metadata using absolute screenshot URL, dimensions and “Name interface” alt. Read `site/img/<slug>.webp` locally. Require ASCII `VP8 ` at offset 12 and read little-endian 16-bit width and height at offsets 26 and 28 masked by 0x3fff. Missing files and other codecs fail generation.
+2. Product page shows task and type, name, subtitle, summary, full version, presets, compatibility and licence, latest download, manual (`repo/blob/main/docs/MANUAL.md`) and source in new tabs with noopener. Include the full screenshot, scrollable facts table with per-platform formats and CLAP ID, install link and other products in the same task in catalogue order. Use schema.org SoftwareApplication at `uri#software`, name, url, summary as description, image, MultimediaApplication category, subtitle subcategory, operatingSystem “macOS, Windows, Linux”, full softwareVersion, isAccessibleForFree true, MIT licence URL at index repo /blob/main/LICENSE, publisher Organization Epsilon Records at https://epsilonrecords.com/, isPartOf `website/#plugins` and Offer price “0” EUR. Home has an authored @graph with ItemList at that ID, positions 1–15 pointing to those applications, plus application entries with short versions and descriptive highlights. Keep this graph in sync separately.
+3. Write `site/sitemap.xml` with 18 absolute locs (root with slash, install, made, plugins in order), `site/llms.txt` with free suite overview, three page links, plugin links and summaries, index and label sources. `site/robots.txt` allows * at / and points to the sitemap. Replace only the plugin rewrite section between `# generated:plugins` and `# /generated:plugins`.
+4. In `site/index.html` replace content between `<!-- generated:catalogue -->` and `<!-- /generated:catalogue -->` and the corresponding install pair. Missing or reversed markers, missing plugin display entries or missing numeric `id="preset-total"` fail. Set that total to 628. Each task needs a matching plugin. Output “wrote 15 pages”. Re-running is idempotent.
+5. Without scripts, #filters contains links All → #grid, Create → #monolith, Shape → #caldera, Distort → #magma, Mix → #gneiss, Finish → #strata with counts 15/3/3/1/5/3. Explain jumps. Put [id,label,display blurb] triples including All in #task-blurb data-tasks. Render 15 article.card elements with slug ID, data-cat set to the task ID, data-kind, data-version (strip one trailing .0), data-presets and --c colour. Lazy 760×475 card image cropped top centre, two-digit sequence, task, linked name covering card, v prefix, subtitle, highlight, factory count, ordered format union VST3 · AU · CLAP · VST2, optional rows and CLAP ID. Place actions above link overlay. Download jumps to #download, Manual and Source open externally. In closed details#zips include all three labelled ordered lists #steps-mac/win/linux, download, folder table and extra step, and all 15 direct latest-release links with short versions.
+
+### Presentation and interaction
+
+Follow `AGENTS.md`, shared decisions 0113/0114 and epsilon-audio 0003/0005/0006. Plain HTML/CSS and small scripts. Retain the shared `site/tokens.css` mirror, `data-product="plugins"`, no extra fonts or tokens. Public copy avoids other vendors' products, keeps OS and format compatibility facts, confines host names to install guides, uses metric units, European dates and 24-hour time.
+
+- Default light even on a dark device. Black text on white cards and 18% malachite (#5cc3a3) mixed with white ground. Dark ground #17191d, surface #2a2e36, text #f4f4f2. Accent fills take black ink. Use 2 px black outlines, 4 px hard shadows, 5 px corners, contrasting control outlines in dark, visible keyboard focus and skip link. Home uses inline styles, secondary pages share `site/pages.css`. Home wrap 1200 px, 32 px gutters (20 at ≤640, respect safe area), 7:5 hero from 1000 px, auto-fill 330 px minimum cards capped at available width with 24 px gaps. Collapse platform, build and lineage columns below 860, 900 and 980 px respectively.
+- Load `site/theme.js` synchronously before paint. Read localStorage.theme, set root data-theme for dark or system (follow colour preference), otherwise remove it. On DOM ready mount Theme fieldset radios Light/Dark/System at [data-theme-switch]. Write lowercase choice only on change. Storage failures allow page-only choice.
+- Self-host `site/fonts.css` and eight files `fonts/{space-grotesk,jetbrains-mono}-{500,700}-{latin,latin-ext}.woff2` from corresponding @fontsource packages 5.3.1 with unicode ranges, swap and OFL 1.1 notice. Use Space Grotesk for headings/body and JetBrains Mono for labels and figures. `scripts/selfhost-fonts.mjs` is historical. Keep the malachite E on dark rounded square favicon.svg, favicon.ico, apple-touch-icon.png and icon-192.png/icon-512.png. site.webmanifest uses Epsilon Audio, browser display and #1b1f1d theme/background. Use img/og-epsilon-audio.svg and 1200×630 PNG with headline and layers for sharing. Exact artwork, fonts and screenshot pixels require the baseline assets. Remote main screenshots may change.
+- Header brand and links to Plugins, Install guides, How they're made and Download. Hero “Free plugins for producers who make their own sound.”, explore/download/source actions and four facts (counts, presets, formats, platforms), strata figure, #plugins, #download, #news, #lineage, #build, footer with source, discussions, privacy, label and theme. Show family diagram and descriptions, common features and build commands. Copy controls write target textContent, report Copied or select text and report Selected on failure, reset after 1600 ms.
+- Enhance filters into buttons with aria-pressed, All initially pressed, hide jump hint, hide nonmatching cards and update polite blurb. No URL or stored filter. Recompute total from all cards. Turn OS instructions into one tabpanel, hide static labels, choose mac for Mac/iPhone/iPad, else win for Win, else linux for Linux/X11, fallback mac. Mark detected “yours”. Click or wrap Left/Right with focus, selected tabIndex 0, others −1, aria-selected, aria-labelledby and only chosen list visible.
+- /install retains ZIP-first notice, suite steps and paths below, #macos, #windows, #linux, host rescan guides #live (enable system folders), #logic (AU instrument/effect and MIDI-controlled slots), #fl (scan, star and use rack/mixer), #reaper (separate VST/CLAP scans), #bitwig (locations), #trouble disclosures for missing plugins, quarantine, validation, unsigned installer, blank Linux UI, MIDI routing, checksum and support. /made explains original DSP, interfaces and presets from public descriptions, open foundations and testing. Unknown pages use static noindex `site/404.html` with empty core sample, “Nothing at this depth”, catalogue and install links, theme and no analytics.
+
+### Strata figure
+
+In #strata-section render all 15 layers independent of filtering. Draw top down to canvas bottom at 2 px x increments, oldest at base. Cap device pixel ratio at 2. For zero-based catalogue index i, band b=h/15.6, phase t=x/w·max(3,w/140)+0.37i plus 0.04 cycles/s for odd i or minus for even i. Boundary y=b·(14.6−i)−1.2b·(1−a)+min(0.32b,16)·wave(t). Use these colours in catalogue order.
+
+```text
+#6f523a #85613f #3a3446 #8a7759 #3f3e3b #5f433f #857f60 #4d3f33
+#4b4e52 #353b44 #6a3529 #6e7466 #574a3e #4a4260 #2c5e46
+```
+
+With S(k)=sin(2πkt), F fractional part, T=tanh, the ordered wave functions are
+
+```text
+2F(t)-1
+.6S(1)+.3S(3)
+.5(S(1)+S(1.5))
+exp(-4F(t/2)) S(4)
+.7 sign(S(1))
+.6T(3S(1))
+.35S(1)+.5S(.25)
+.8T(1.8S(1))
+clamp(1.4S(1),-.55,.55)
+S(1) times (.8 if abs(S(1))>.5 else .15)
+.75T(2.4(S(1)+.6S(3.1)))
+.5S(1)+.12S(7)
+.45T(1.5S(.5))+.25T(2S(2.3))
+.35(S(1)+.6S(1.37)+.3S(2.11))
+.35(2p-1)exp(-2.5p)+.22S(6)exp(-4p) where p=(2t)%1 (signed remainder)
+```
+
+Clip three faint quarter-band sediment lines to each fill. Label uppercase at left (#efe9dd, 13 px or 16 above 560 px), add right sequence/kind/version above 560 px. On first intersection (observer threshold 0.25), set sessionStorage strata-settled to “1”. Opacity a starts at 0 then follows 1−(1−clamp((elapsed_ms−40i)/300,0,1))³. Repeat visits or unavailable session storage use a=1. Pause animation offscreen. Reduced motion skips settle and drift. Redraw on resize, fonts ready and motion preference changes.
+
+### External browser interfaces
+
+- GET `https://api.github.com/repos/epsilon-records/epsilon-plugins/releases?per_page=20` once. First non-draft tag starting suite- wins in returned order, including prereleases. Show stripped version, html_url notes, optional SHA256SUMS.txt link and first asset ending .pkg, .exe, .tar.gz per platform via browser_download_url, detected first and primary then remaining mac/win/linux. Round size/1048576 to whole MB. Missing assets omit buttons. Example response on Win yields “Windows (yours) · 2 MB” and version 2026.10.26.
+
+```json
+[{"draft":false,"tag_name":"suite-2026.10.26","html_url":"https://example.org/r","assets":[{"name":"suite.exe","size":2097152,"browser_download_url":"https://example.org/suite.exe"}]}]
+```
+
+- Success changes heading to “One installer, all fifteen plugins” with OS-specific advice (macOS notarized flag false, Windows unsigned warning, Linux unpack and run). Empty list opens ZIP details and points to newsletter. HTTP/network/JSON failure opens ZIP details and points to releases. README describes suite downloads while install guide says pending. Availability and signing are external and unverified.
+- Plain required email form POST `https://app.kit.com/forms/10170855/subscriptions`, target _blank noopener, body e.g. `email_address=reader%40example.org`. External confirmation then epsilonrecords.com/subscribed. No embedded form script. Link https://epsilonrecords.com/privacy/.
+- Defer `site/analytics.js`. Require 32 hex public identifier (empty disables), both location and sole navigation entry clean HTTPS on production origin with exact path /, /install or /made. Reject credentials, ? or #. Referrer must be empty or clean HTTPS with one of those paths or /about/, /contact/, /erms/, /audiokit/, /epsilon-audio/, /nieuwe-groove-collectief/, /diverse-records/, /collective/, /partners/, /anr-guide/ (path check only). Fail closed on exceptions or duplicates. Append deferred https://static.cloudflareinsights.com/beacon.min.js with no-referrer and data-cf-beacon JSON containing configured public token and spa false. No cookies, custom events or analytics storage. Product routes and local previews never qualify.
+
+## Suite assembly
+
+Requires Python 3 (use 3.9+ throughout), network access to public releases or equivalent fixtures, and platform-specific packaging tools. Commands below describe separate builds on their respective systems. Use disposable staging because fetch replaces the platform directory. No plugin compilation occurs here.
+
+```sh
+python3 installers/fetch.py linux-x64
+python3 installers/build-linux.py 2026.10.26
+python3 installers/fetch.py macos-universal
+python3 installers/build-macos.py 2026.10.26
+python installers/fetch.py windows-x64
+python installers/build-windows.py 2026.10.26
+```
+
+### Fetch protocol
+
+Recreate `installers/build/<platform>/{zips,stage}`. Iterate catalogue order. GET `https://api.github.com/repos/epsilon-records/<slug>/releases/latest` using repo owner/path, Accept application/vnd.github+json, User-Agent epsilon-installers and optional Bearer GH_TOKEN falling back to GITHUB_TOKEN. Use asset **url** for bytes with Accept application/octet-stream. Example response fragment follows.
+
+```json
+{"tag_name":"v2.1","assets":[{"name":"Mica-linux-x64.zip","url":"https://example.org/a"},{"name":"SHA256SUMS.txt","url":"https://example.org/b"}]}
+```
+
+Require exact `<Name>-<platform>.zip`, save under zips and compute lowercase SHA-256. For nonblank checksum lines split whitespace into digest and filename stripping leading * from filename. Missing entry or difference stops with `checksum mismatch for Mica-linux-x64.zip`. Missing ZIP stops with `Mica v2.1: no Mica-linux-x64.zip`. Missing sums file alone warns and continues. Extract under stage/Name, flatten one immediate platform folder if present, restore 0755 on files under /MacOS and .so or .clap files. After all succeed write versions.json array of records like `{"name":"Mica","tag":"v2.1","sha256":"<64 lowercase hex characters>","check":"verified"}`. Alternate check is “no SHA256SUMS.txt in this release”. Latest may differ from catalogue and benchmark tags.
+
+### Package contracts
+
+All outputs go under `installers/build/out/Epsilon-Audio-Suite-<version>-<suffix>`. N is the exact capitalised name. Include N-Manual.html when present.
+
+- **linux-x64.tar.gz** — copy sorted staged trees preserving symlinks under archive basename without .tar.gz, in plugins/N alongside root README.txt and executable install.sh. Remove temporary tree after archiving. POSIX sh with fail-fast, relative to script folder. No names selects all, otherwise process supplied names in order. Unknown name exits 1 listing available names. Create all destination folders. Replace N.vst3 recursively and copy N.clap and N-vst.so into ~/.vst3, ~/.clap and ~/.vst respectively. --system uses /usr/local/lib/{vst3,clap,vst} with appropriate rights. --uninstall removes those three paths for selected names and scope. No format switch. Print installed/removed N then rescan and manual location. Manuals remain in extracted tree.
+- **macos.pkg** — macOS 10.13+, arm64 and x86_64. Recreate macos-universal/pkg. In catalogue order create a parent choice labelled with name, tag stripped of v (fallback 0) and summary. Only existing children, using ditto for bundles. Under /Library/Audio/Plug-Ins map vst3 → VST3/N.vst3, au → Components/N.component, clap → CLAP/N.clap, vst2 → VST/N.vst. manual → /Library/Documentation/Epsilon Audio/N-Manual.html. All initially selected except optional vst2, which is outside the advertised macOS matrix. Use pkgbuild --analyze, set BundleIsRelocatable false and BundleOverwriteAction upgrade, build components at / with plugin version and identifier `com.epsilonrecords.audio.<slug>.<key>`. productbuild joins distribution.xml with nested choices, always customize, local system, welcome and LICENSE. Without MACOS_INSTALLER_IDENTITY warn and copy unsigned. Otherwise productsign with timestamp. Only then, given NOTARY_KEY_PATH, NOTARY_KEY_ID and NOTARY_ISSUER, submit via xcrun notarytool --wait and staple. External installer identity and hardened signed plugin builds are prerequisites for notarization.
+- **windows-x64.exe** — generate UTF-8 windows-x64/suite.iss, compile via iscc on PATH or Inno Setup 6 ISCC.exe under Program Files (x86) or Program Files. Missing compiler leaves script only, exit 1 on Windows and 0 elsewhere. Windows 10/11 x64 admin, modern wizard, solid lzma2/max, AppId `{6E1F4C2A-5B7D-4C1E-9A3F-E95110A0D10E}`, Epsilon Audio Suite, publisher Epsilon Records, root LICENSE. Fixed {commonpf64}\Epsilon Audio. Catalogue-ordered staged plugins, parent slug labelled name, stripped tag and lowercase subtitle. Include only present files with ignoreversion. Recommended and custom start with recursive N.vst3 directory in {commoncf64}\VST3 and N.clap in {commoncf64}\CLAP. Full adds N-vst.dll renamed N.dll in {commonpf64}\Steinberg\VSTPlugins. Parent includes manual under {app}\Manuals. Add group shortcuts to manuals, /install guide and uninstall. Finish with rescan prompt. No signing step.
+
+`.github/workflows/installers.yml` runs on main pushes touching installers/**, plugins.json or that workflow and on manual dispatch. Version defaults to UTC YYYY.MM.DD and must match `^[0-9A-Za-z._-]+$` (2026.10.26 passes, 1/2 fails). Parallel ubuntu-24.04, macos-15 and windows-2022 jobs stage independently, test and upload suite-linux, suite-macos and suite-windows. Optional temporary keychain uses MACOS_INSTALLER_P12/PASSWORD or MACOS_CERT_P12/PASSWORD and optional NOTARY_KEY. Only a manual run with publish=true and successful builds may merge artifacts, generate SHA256SUMS.txt and attach all four files to suite-<version> at workflow SHA with contents write permission. Default false. Production release, signing and deployment remain external operations.
+
+## Measurement and reporting
+
+### Build and file interfaces
+
+On Linux x64 provision Git, Bash, GNU utilities, make, C++ compiler, X11/Cairo development headers, Python with pedalboard (reference 0.9.26), numpy, scipy and mido. For a single external plugin, e.g. Mica, inside its cloned repository use `git clone --recursive https://github.com/DISTRHO/DPF.git dpf` then `make -C plugins/Mica` (includes AU on macOS), or append `WINDOWS=true CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++` with that cross-toolchain. For the suite use a disposable absolute build directory.
+
+```sh
+benchmarks/build.sh /tmp/epsilon-build
+python3 benchmarks/bench.py /tmp/epsilon-build Mica Strata
+python3 benchmarks/bench.py /tmp/epsilon-build
+python3 benchmarks/report.py
+```
+
+`build.sh` defaults to root bench-build, clones shallow recursive DPF if absent, truncates versions.txt, takes highest version-sorted remote v* tag per lowercase repository, replaces its clone with a shallow tag checkout, symlinks shared dpf and runs `make -C <slug>/plugins/<Name> vst3 -j"$(nproc)"` logging to <slug>/build.log. Append whitespace lines like `Mica v2.1 7347085`. Tags and DPF float. For historical measurements use the tag and short revision below. Exact toolchain and DPF commits are unrecorded.
+
+`benchmarks/bench.py <build-dir> [Name ...]` loads <build-dir>/<slug>/bin/Name.vst3 once per named suite or runs all if omitted. Write one indented Python JSON file per name in benchmarks/results for tags beginning v, otherwise results/unreleased (missing version and commit become “?”). Catch measurement exceptions into error traceback limited to three frames instead of results and continue. Example envelope, with abbreviated metrics, is
+
+```json
+{"plugin":"Mica","version":"v2.1","commit":"7347085","host":"pedalboard 0.9.26","sample_rate":48000,"block":512,"machine":"x86_64","results":{"latency_samples":0}}
+```
+
+### Signal and host contract
+
+Reproduce `benchmarks/measure.py` and `benchmarks/README.md`. Stereo channel-major float32 at 48,000 Hz, blocks 512. Reset plugin then render with reset=True, except effect CPU calls use reset=False. Set attributes by host parameter name in display units via setattr. Unknown keys raise KeyError. Boolean setters retry as float then On/Off. Read trimmed string_value for settings and valid_values for enumerations. Only Geode space below uses normalized raw_value. Render 0.2 s unit impulse before reading integer reported_latency_samples for effects with latency probes. Host compensates during render. Geode measures dry onset separately, Malachite reads after CPU, and missing latency stays unknown.
+
+- Frames floor(seconds × 48000). Impulse both channels at frame 4800, zero elsewhere. Sine both channels at sample n equals √2 × 10^(level/20) × sin(2πfn/48000). Level is RMS dBFS. Gain uses last 0.5 s of 2 s divided by reference 0.5 s RMS. RMS in float64, dB(x)=20 log10(max(abs(x),1e−12)). Thus silence gives −240 dB. Pink uses NumPy default_rng(1) standard normal (2,N), rFFT per channel divided by sqrt(max(bin Hz,20)), inverse to N, normalize joint RMS to requested level then cast. Default null compares 4 s pink −18 dBFS excluding last 4800 frames, dB of residual/input RMS, exact null emits Python `-Infinity` (non-standard JSON).
+- CPU percent = 100 × best elapsed of three 10 s renders / 10 s, including host overhead. Effects use pink −18. Synths reset and hold note_on events at 0.05 s velocity 100 until render ends. Hardware-dependent CPU is descriptive. Round CPU to two decimals.
+- Spectrum is squared absolute rFFT of last second channel 0 with symmetric Blackman-Harris window. Estimate fundamental at maximum bin from 90% to below 110% of guess with parabolic interpolation of log powers (add 1e−30). Sum ±4 bins around rounded multiples through Nyquist, excluding bins 0–4. THD+N = 10 log10((higher harmonics + other)/fundamental). Inharmonic = 10 log10(max(other,1e−30)/all harmonic energy including fundamental). Below 10 kHz restrict only numerator. Aliasing includes noise.
+- Response is dB of channel 0 rFFT from impulse onward divided by amplitude 0.01, duration 2 s unless stated. Linear interpolation in dB. Low-pass cutoff is first crossing 3 dB below 100 Hz reference above 100 Hz, slope gain at 8 kHz minus 4 kHz. True peak uses max absolute after scipy.signal.resample_poly 4:1 along time. RT60 uses channel 0 squared from impulse, reverse cumulative sum normalized by total, 10 log10 floored in power at 1e−30. Fit dB vs seconds from first ≤−5 to before first ≤−35, return −60/slope or NaN if invalid.
+
+### Render sequences
+
+Use fresh plugin defaults at suite start. Explicit assignments below are probes. Unchanged settings recorded in the fixtures are observed values at measurement time. Preserve assignment order across successive tests. Unless specified, measure default CPU then default latency. Exact output keys, units, rounding examples and reference results follow.
+
+1. Synths measure CPU then A6 (MIDI 93, 1760 Hz, 2 s) total and below-10-kHz inharmonic dB and peak dBFS. Monolith plays 48, then voice_mode Poly on 48 through 66 step 2. For A6 set voice_mode Mono, cutoff_hz 20000, resonance, filter_env_amt, drive and key_track all 0. Obsidian plays 48 then 48 through 62 step 2. For A6 disable filter_1_on and filter_2_on and set available slot_1_bypass through slot_8_bypass true. Malachite first selects sequencer “Off (MIDI)”, plays 36, reads latency then sets waveform Saw, cutoff 100, resonance and env_mod 0 for A6.
+2. Caldera, Basalt and Flint use the exact Low Pass setters in their settings objects below (numeric strings as numbers). Measure impulse response then THD+N for 200 Hz at −12 dBFS, 2 s.
+3. Gneiss set threshold_db −30, ratio 4, knee_db 0, attack_ms 1, release_ms 50, gain_db 0. Measure 1 kHz from −60 through 0 dBFS step 6. Output = input + gain, ratio reciprocal of fitted output slope for inputs ≥−18. Below-threshold error is gain at −60. Slate threshold_db −40, gain at 1 kHz −20 and −60. Talc defaults, gain at 500 and 7000 Hz −12.
+4. Granite starts 6 s pink −20. With separate default_rng(3) draw 120 integer offsets in [0,N−2000) together. In order add 400 float32 samples exp(−n/60) × one uniform(0.3,0.5) per offset to both channels. Scale to −6 dBFS peak. Set gain_db 12, read output_level_db. For every oversampling choice ignore first 0.5 s, measure sample/true peak and recheck latency.
+5. Schist and Mica run default nulls. Schist enable band_1_enabled through band_6_enabled and measure CPU. Mica set band_1_used true, band_1_shape Bell, band_1_frequency_hz 1000, band_1_gain_db 6 and band_1_q 1. Find highest response strictly between 100 and 10000 Hz. Change shape to Low Cut, frequency 100, band_1_slope “48 dB/oct”, gain 0. Measure 4 s response at 100 and difference 50 minus 25 Hz. Restore Bell +6 at 1000. Enable available bands b=2…24 via band_b_used with frequency_hz 30×1.3^b and gain_db (b mod 3)−1 under that band prefix. Measure CPU. Both iterate processing_mode latency afterwards.
+6. Magma defaults, 2500 Hz at −6 dBFS for 2 s, THD+N and inharmonic dB.
+7. Strata CPU then left_sync and right_sync Free, left_time_ms 250 and right_time_ms 375, left_feedback and right_feedback 0, mix 1, filter_1_on and filter_2_on false, smoothing_s 0.001. For every mode send 1.5 s impulse amplitude 0.25. Compare each channel absolute peak offset from 4800 divided by 48 to displayed ms. Requested 375 quantizes to 376.906. Echo time is separate from processing latency.
+8. Geode CPU then 1 s impulse amplitude 0.5, first channel 0 absolute value above 1e−6 minus 4800 in frames. With mix 100 and predelay_ms 0, send 14 s impulses amplitude 0.5 at space raw 0, 0.5 and 1, measuring RT60 in seconds.
+
+### Reference results
+
+Each heading supplies plugin, version and commit. Insert the following results objects into the envelope above to restore the baseline dataset in `benchmarks/results/<Name>.json`. Use a Python-compatible decoder for infinities. Values are historical observations at the displayed precision. There is no automatic tolerance gate for new renders.
+
+#### Monolith v2.1 · 97dcd96
+
+```text
+{
+  "cpu_1_voice_pct": 1.67,
+  "cpu_10_voices_pct": 6.5,
+  "aliasing_A6": {
+    "total_db": -31.2,
+    "below_10khz_db": -38.2,
+    "peak_dbfs": -12.6
+  },
+  "settings": {
+    "osc_shape": "0.660000",
+    "cutoff_hz": "20000.000000",
+    "resonance": "0.000000",
+    "drive": "0.000000"
+  }
+}
+```
+
+#### Caldera v3.1 · a76e3a8
+
+```text
+{
+  "cpu_default_pct": 1.93,
+  "latency_samples": 0,
+  "lowpass_1khz": {
+    "set_cutoff_hz": 1000,
+    "gain_at_cutoff_db": -4.68,
+    "measured_3db_hz": 1005.7,
+    "passband_db": -1.78,
+    "slope_db_per_oct": -26.7
+  },
+  "thd_n_200hz_-12dbfs_db": -36.9,
+  "settings": {
+    "filter_1_type": "Low Pass",
+    "filter_1_freq_hz": "1000.000000",
+    "filter_1_peak": "0.000000"
+  }
+}
+```
+
+#### Obsidian v3.1 · b961961
+
+```text
+{
+  "cpu_1_voice_pct": 1.75,
+  "cpu_8_voices_pct": 7.27,
+  "aliasing_A6": {
+    "total_db": -28.9,
+    "below_10khz_db": -52.3,
+    "peak_dbfs": -17.9
+  },
+  "settings": {
+    "osc_1_wave": "Saw",
+    "voices": "8",
+    "filter_1_on": "0"
+  }
+}
+```
+
+#### Strata v3.1 · dee353b
+
+```text
+{
+  "cpu_default_pct": 1.55,
+  "echo_tape": {
+    "left": {
+      "displayed_ms": 250.0,
+      "measured_ms": 250.0,
+      "error_ms": 0.0
+    },
+    "right": {
+      "displayed_ms": 376.906,
+      "measured_ms": 376.896,
+      "error_ms": -0.01
+    }
+  },
+  "echo_stretch": {
+    "left": {
+      "displayed_ms": 250.0,
+      "measured_ms": 250.0,
+      "error_ms": 0.0
+    },
+    "right": {
+      "displayed_ms": 376.906,
+      "measured_ms": 376.896,
+      "error_ms": -0.01
+    }
+  }
+}
+```
+
+#### Basalt v1.2 · 949ee2c
+
+```text
+{
+  "cpu_default_pct": 2.37,
+  "latency_samples": 0,
+  "lowpass_1khz": {
+    "set_cutoff_hz": 1000,
+    "gain_at_cutoff_db": -2.99,
+    "measured_3db_hz": 1000.5,
+    "passband_db": -0.0,
+    "slope_db_per_oct": -26.7
+  },
+  "thd_n_200hz_-12dbfs_db": -35.5,
+  "settings": {
+    "filter_1_type": "Low Pass",
+    "filter_1_freq_hz": "1000.000000",
+    "filter_1_resonance": "0.000000"
+  }
+}
+```
+
+#### Gneiss v2.1 · 6d38e4b
+
+```text
+{
+  "cpu_default_pct": 1.39,
+  "latency_samples": 0,
+  "static_curve": {
+    "-60": -60.0,
+    "-54": -54.0,
+    "-48": -48.0,
+    "-42": -42.0,
+    "-36": -36.0,
+    "-30": -32.02,
+    "-24": -30.38,
+    "-18": -28.82,
+    "-12": -27.29,
+    "-6": -25.77,
+    "0": -24.25
+  },
+  "measured_ratio": 3.95,
+  "gain_error_below_threshold_db": 0.0,
+  "settings": {
+    "style": "Clean",
+    "threshold_db": "-30.000000",
+    "ratio": "4.000000",
+    "knee_db": "0.000000",
+    "attack_ms": "1.009960",
+    "release_ms": "50.000004"
+  }
+}
+```
+
+#### Mica v2.1 · 7347085
+
+```text
+{
+  "cpu_default_pct": 0.72,
+  "latency_samples": 0,
+  "null_default_db": -Infinity,
+  "bell_1khz_+6db": {
+    "peak_hz": 1000.0,
+    "peak_db": 5.99
+  },
+  "low_cut_100hz_48db": {
+    "at_100hz_db": -0.0,
+    "slope_db_per_oct": 48.1
+  },
+  "cpu_24_bands_pct": 3.62,
+  "latency_zero_latency_samples": 0,
+  "latency_linear_phase_samples": 6144,
+  "latency_natural_phase_samples": 192
+}
+```
+
+#### Flint v1.1 · 52ad9e3
+
+```text
+{
+  "cpu_default_pct": 0.54,
+  "latency_samples": 0,
+  "lowpass_1khz": {
+    "set_cutoff_hz": 1000,
+    "gain_at_cutoff_db": -6.01,
+    "measured_3db_hz": 654.7,
+    "passband_db": -0.09,
+    "slope_db_per_oct": -12.9
+  },
+  "thd_n_200hz_-12dbfs_db": -42.2,
+  "settings": {
+    "response": "Low Pass",
+    "frequency_hz": "1000.000000",
+    "peak": "0.000000"
+  }
+}
+```
+
+#### Granite v2.1 · dc29fef
+
+```text
+{
+  "cpu_default_pct": 1.39,
+  "latency_samples": 96,
+  "oversampling_Off": {
+    "sample_peak_dbfs": -0.1,
+    "true_peak_dbfs": 1.0,
+    "latency_samples": 96
+  },
+  "oversampling_2x": {
+    "sample_peak_dbfs": -0.1,
+    "true_peak_dbfs": 0.11,
+    "latency_samples": 128
+  },
+  "oversampling_4x": {
+    "sample_peak_dbfs": -0.1,
+    "true_peak_dbfs": -0.02,
+    "latency_samples": 144
+  },
+  "oversampling_8x": {
+    "sample_peak_dbfs": -0.1,
+    "true_peak_dbfs": -0.02,
+    "latency_samples": 152
+  },
+  "oversampling_16x": {
+    "sample_peak_dbfs": -0.1,
+    "true_peak_dbfs": -0.02,
+    "latency_samples": 156
+  },
+  "oversampling_32x": {
+    "sample_peak_dbfs": -0.1,
+    "true_peak_dbfs": -0.02,
+    "latency_samples": 158
+  },
+  "ceiling": "-0.100000",
+  "settings": {
+    "style": "Clear",
+    "gain_db": "12.000000",
+    "lookahead_ms": "2.000000",
+    "attack_ms": "2.000000",
+    "release_ms": "80.000000"
+  }
+}
+```
+
+#### Slate v2.1 · 89209be
+
+```text
+{
+  "cpu_default_pct": 0.7,
+  "latency_samples": 0,
+  "gain_open_-20dbfs_db": -0.0,
+  "gain_closed_-60dbfs_db": -40.0,
+  "settings": {
+    "style": "Classic",
+    "threshold_db": "-40.000000",
+    "range_db": "40.000000",
+    "ratio": "10.000000"
+  }
+}
+```
+
+#### Magma v2.1 · b456677
+
+```text
+{
+  "cpu_default_pct": 1.5,
+  "latency_samples": 32,
+  "default_2_5khz_-6dbfs": {
+    "thd_n_db": -11.9,
+    "inharmonic_db": -63.6
+  },
+  "settings": {
+    "band_1_style": "Warm Tube",
+    "band_1_drive": "0.300000",
+    "band_1_mix": "1.000000"
+  }
+}
+```
+
+#### Talc v1.1 · 1b6c368
+
+```text
+{
+  "cpu_default_pct": 0.94,
+  "latency_samples": 0,
+  "gain_500hz_-12dbfs_db": 0.0,
+  "gain_7khz_-12dbfs_db": -8.0,
+  "settings": {
+    "mode": "Single Vocal",
+    "threshold_db": "-23.999998",
+    "range_db": "8.000000",
+    "processing": "Wide Band"
+  }
+}
+```
+
+#### Schist v2.1 · 97f95a2
+
+```text
+{
+  "cpu_default_pct": 0.28,
+  "latency_samples": 0,
+  "null_default_db": -Infinity,
+  "cpu_6_bands_pct": 6.84,
+  "settings": {
+    "processing_mode": "Dynamic Phase",
+    "band_1_threshold_db": "-24.000000",
+    "band_1_ratio": "3.000000"
+  },
+  "latency_dynamic_phase_samples": 0,
+  "latency_linear_phase_samples": 4096,
+  "latency_minimum_phase_samples": 0
+}
+```
+
+#### Geode v2.0 · 795c2f3
+
+```text
+{
+  "cpu_default_pct": 3.46,
+  "dry_latency_samples": 0,
+  "rt60_space_0.000000_s": 0.43,
+  "rt60_space_0.500000_s": 1.4,
+  "rt60_space_1.000000_s": 8.2,
+  "settings": {
+    "decay_rate": "100.000000",
+    "character": "25.000000",
+    "mix": "100.000000"
+  }
+}
+```
+
+#### Malachite v1.2.0 · 4f433b9
+
+```text
+{
+  "cpu_1_voice_pct": 1.9,
+  "latency_samples": 16,
+  "aliasing_A6": {
+    "total_db": -53.1,
+    "below_10khz_db": -53.1,
+    "peak_dbfs": -2.7
+  },
+  "settings": {
+    "waveform": "Saw",
+    "sequencer": "Off (MIDI)",
+    "cutoff": "100.000000",
+    "resonance": "0.000000"
+  }
+}
+```
+
+
+### Report contract
+
+`benchmarks/report.py` reads all named release files in catalogue order. Replace the inclusive `<!-- benchmarks:start -->` through `<!-- benchmarks:end -->` section of README.md, preserving markers. Seed markers in the new README because the legacy insertion fallback searches for “## Lineage and clean-room note”. Print the generated section. Table columns Plugin, Version, CPU, Latency, Key measurements. Prefer default CPU then one voice, one decimal percent. Latency uses reported then dry, zero as 0, unknown as —, otherwise e.g. “96 smp (2.0 ms)”. Strings/NaN as — in numeric formatting, −Infinity as bit-exact, suppress negative zero, use typographic minus. Errors show dashes and “not measured (suite error)”.
+
+Summarize synth extra voice CPU where present and aliasing, filters cutoff/roll-off/THD+N and passband if absolute ≥0.25 dB, Gneiss ratio/error, Mica null/bell/slope/CPU/phase latencies, Granite worst sample and each true peak, Slate and Talc gains, Schist null/CPU/linear latency, Magma distortion, Geode decay by space percent and Strata maximum absolute error. Append successful unreleased records as linked commit notes. Compare numeric versions after removing v and padding to three components. List older measurements separately. Thus v2.1 matches 2.1.0, while v2.0 against 2.1.0 produces a stale notice. Remove unreleased fixture once remeasured as released. No unreleased fixtures at baseline.
+
+## Parity checklist
+
+- [ ] Regenerate twice with zero tracked drift. Run check-catalogue after stripping scripts logically as the checker does. Expect “15 static cards/release links, 6 task links and three OS install guides verified without script execution.” Verify 18 sitemap entries, 17 rewrites, 628 presets and 15 application IDs shared with home. Remove a display key or substitute lossless WebP in a fixture and expect generation failure.
+- [ ] No JS still reaches every download and guide. With JS Mix shows Gneiss, Mica, Slate, Talc and Schist. All restores 15. Distort shows Magma with no peer. Linux Right wraps to macOS. Dark survives reload, fresh storage gives light, reduced motion leaves a still figure, later session visits skip settling. Mock successful, empty and failed suite responses. Keep form and beacon offline in tests.
+- [ ] Mock latest ZIP with platform wrapper and matching checksum. Expect flattened executable payload, verified record and ordered versions. Test absent sums and mismatched digest separately. Avoid depending on live latest for repeatability.
+- [ ] On disposable native runners only, match workflow smoke tests. Linux temporary HOME default gives exactly 15 VST3 folders. Selecting Obsidian Mica yields two of each format in a fresh HOME, uninstalling Mica leaves Obsidian. macOS expand package and default install, expect 15 each VST3, AU and CLAP, manuals, no Obsidian.vst or quarantine on Obsidian.vst3. AU enumeration is diagnostic. Windows /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=recommended returns 0, ≥15 each VST3 and CLAP, no Obsidian.dll, silent uninstall removes Obsidian.vst3.
+- [ ] Rebuild README from fixtures with zero drift. Check Mica and Schist bit-exact nulls, Granite latency 96→158 samples, Strata maximum timing error 0.010 ms and Geode middle RT60 1.40 s. Test missing parameter and a non-release version separately. Actual render equivalence needs external builds. Site CI alone exercises neither packaging nor audio.
+
+The baseline implements these workflows. Future release availability, Windows signing, macOS credential provisioning, new products and remeasurement of later tags are outside this snapshot. No live service state is implied.
