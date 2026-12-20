@@ -5,7 +5,7 @@
 
 Each plugin format becomes a component package installed to /Library/Audio/Plug-Ins/<format>; the manuals go
 to /Library/Documentation/Epsilon Audio. productbuild joins them with a distribution file that lists every
-plugin with its formats (VST3, AU and CLAP on; VST2 available but off).
+plugin with its formats (VST3 on, other formats optional).
 
 Files the Installer writes are not quarantined, so the plugins load without any Terminal step even while the
 package itself is unsigned. Signing and notarization run when these environment variables are set:
@@ -30,8 +30,8 @@ versions = {v["name"]: v["tag"] for v in json.load(open(os.path.join(build, "ver
 BID = "com.epsilonrecords.audio"
 
 # (key, label, bundle suffix, Plug-Ins folder, selected by default)
-FORMATS = [("vst3", "VST3", ".vst3", "VST3", True), ("au", "Audio Unit", ".component", "Components", True),
-           ("clap", "CLAP", ".clap", "CLAP", True), ("vst2", "VST2", ".vst", "VST", False)]
+FORMATS = [("vst3", "VST3", ".vst3", "VST3", True), ("au", "Audio Unit", ".component", "Components", False),
+           ("clap", "CLAP", ".clap", "CLAP", False), ("vst2", "VST2", ".vst", "VST", False)]
 
 def run(*cmd): print("+", " ".join(cmd)); subprocess.run(cmd, check=True)
 
@@ -73,7 +73,7 @@ for name in sorted(stage_names := os.listdir(stage), key=lambda n: list(catalog)
         subs.append(("manual", "Manual", True, component(f"{name.lower()}.manual", os.path.join(work, "roots", f"{name}-manual"), tag)))
     summary = catalog.get(name, {}).get("summary", "")
     lines.append(f'    <line choice="{name.lower()}">' + "".join(f'<line choice="{name.lower()}.{k}"/>' for k, _, _, _ in subs) + "</line>")
-    choices.append(f'  <choice id="{name.lower()}" title="{escape(name)} {escape(tag)}" description="{escape(summary)}"/>')
+    choices.append(f'  <choice id="{name.lower()}" title="{escape(name)} {escape(tag)}" description="{escape(summary, {chr(34): "&quot;"})}"/>')
     for k, label, on, pkg in subs:
         choices.append(f'  <choice id="{name.lower()}.{k}" title="{label}" start_selected="{"true" if on else "false"}">'
                        f'<pkg-ref id="{BID}.{name.lower()}.{k}"/></choice>')
@@ -83,7 +83,7 @@ res = os.path.join(work, "resources"); os.makedirs(res)
 open(os.path.join(res, "welcome.html"), "w").write(f"""<html><body style="font-family:-apple-system,Helvetica;font-size:13px">
 <h2>Epsilon Audio Suite {escape(version)}</h2>
 <p>Fifteen free instruments and effects from Epsilon Records.</p>
-<p>On the next pages you can choose which plugins and formats to install. VST3, Audio Unit and CLAP are selected;
+<p>On the next pages you can choose which plugins and formats to install. VST3 is selected. Audio Unit and CLAP are optional.
 VST2 is available for older hosts. Plugins go to /Library/Audio/Plug-Ins, manuals to /Library/Documentation/Epsilon Audio.</p>
 <p>After installing, rescan plugins in your DAW. Guides: <a href="https://plugins.epsilonrecords.com/install">plugins.epsilonrecords.com/install</a></p>
 </body></html>""")
