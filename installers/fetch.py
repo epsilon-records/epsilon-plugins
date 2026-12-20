@@ -9,6 +9,8 @@ build/<platform>/versions.json with each plugin's tag, for the installer's versi
 """
 import hashlib, json, os, shutil, sys, urllib.request, zipfile
 
+from notices import stage_notices
+
 here = os.path.dirname(os.path.abspath(__file__))
 platform = sys.argv[1]
 out = os.path.join(here, "build", platform)
@@ -41,7 +43,10 @@ for p in catalog["plugins"]:
         check = "no SHA256SUMS.txt in this release"
         print(f"::warning::{name} {rel['tag_name']}: {check}")
     dest = os.path.join(out, "stage", name)
-    with zipfile.ZipFile(zpath) as z: z.extractall(dest)
+    with zipfile.ZipFile(zpath) as z:
+        if len(set(z.namelist())) != len(z.namelist()):
+            sys.exit(f"{name}: duplicate ZIP entries")
+        z.extractall(dest)
     inner = os.path.join(dest, platform)          # the zips hold one folder named after the platform
     if os.path.isdir(inner):
         for f in os.listdir(inner): shutil.move(os.path.join(inner, f), dest)
@@ -50,7 +55,8 @@ for p in catalog["plugins"]:
     for root, _, files in os.walk(dest):
         for f in files:
             if "/MacOS" in root or f.endswith((".so", ".clap")): os.chmod(os.path.join(root, f), 0o755)
-    versions.append({"name": name, "tag": rel["tag_name"], "sha256": digest, "check": check})
+    notices = stage_notices(dest, name, rel["tag_name"], zname, digest)
+    versions.append({"name": name, "tag": rel["tag_name"], "sha256": digest, "check": check, "notices": notices})
     print(f"{name:10} {rel['tag_name']:8} {check}")
 json.dump(versions, open(os.path.join(out, "versions.json"), "w"), indent=1)
 print(f"staged {len(versions)} plugins in {out}/stage")

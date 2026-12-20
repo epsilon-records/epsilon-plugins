@@ -1,0 +1,137 @@
+{
+  "Monolith": {
+    "tag": "v2.1",
+    "commit": "97dcd96b52ecc687836c6d3b83a459ff61b45843",
+    "archives": {
+      "Monolith-linux-x64.zip": "sha256:e7ea7c3a2705d3168a05d192f3f29fb92d64e80156aa2a643cc8b2570cbe5382",
+      "Monolith-macos-universal.zip": "sha256:c4b0d4db549ce5cf72ca591f8b73c1e0637cab538b57a3a9100de984ca8b59d0",
+      "Monolith-windows-x64.zip": "sha256:79b0ffe1a57ed0396ce3b4a5820409317949ad1055fccada724b5f2a8e3d0525"
+    }
+  },
+  "Caldera": {
+    "tag": "v3.1",
+    "commit": "a76e3a8a743877e5626366b337bd8cdb2fde4b90",
+    "archives": {
+      "Caldera-macos-universal.zip": "sha256:49cedf16b12fd2083d5f6d5dc92da0356bf789c3b876727020c33e2d612721df",
+      "Caldera-windows-x64.zip": "sha256:5cbcf58c8906b84ae4560eb6581475a55f97f3e0a9e7b08041582ef7609b61e8",
+      "Caldera-linux-x64.zip": "sha256:3cf27c1cb72a4654d9dc36c821d148a812ee5486a866da65b33c8a84aeeebaf9"
+    }
+  },
+  "Obsidian": {
+    "tag": "v3.1",
+    "commit": "b961961bf66b5a3b2771d03b85b00ec2da7e8d42",
+    "archives": {
+      "Obsidian-macos-universal.zip": "sha256:c4f49ce23391e0de8771160b0636deb1c3d20e9dff07bba8c0e70c6c05c598a3",
+      "Obsidian-linux-x64.zip": "sha256:00c7ba4f10cb601592c3e8da7d441d4f38f58ed8663d74283b3745e5f1139e8b",
+      "Obsidian-windows-x64.zip": "sha256:0879480cc481e8fdf1ba773503a273c76a03d1c34130d3dca6bc5ff10a3ca8b4"
+    }
+  },
+  "Strata": {
+    "tag": "v3.1",
+    "commit": "dee353b8d78a215bd593287201fa320c233c2ee8",
+    "archives": {
+      "Strata-linux-x64.zip": "sha256:03c06f0fa1e298b14f51a3653f5df64491f41be5be5780cd0bc56d8b8a91ddfc",
+      "Strata-windows-x64.zip": "sha256:e0cd737556de615ec0fb91dab36a134d1d1dcb4d1ea4524dbcacd66260863f5c",
+      "Strata-macos-universal.zip": "sha256:4190e1255c8e3c46d6344dee5fbf8161614c02cb8562a898f57ea5ec1b648a9d"
+    }
+  },
+  "Basalt": {
+    "tag": "v1.2",
+    "commit": "949ee2c0d3ed00349dbf6021bcdbad1f8c0624e1",
+    "archives": {
+      "Basalt-macos-universal.zip": "sha256:91731f874b01fbb64138128b74dd78f1a88fa9590a9809c1f8d39e2ce26e88a5",
+      "Basalt-windows-x64.zip": "sha256:ebfd8f756f1433f547261fe659250dd7efc44855b96282511a67644ed9e321d7",
+      "Basalt-linux-x64.zip": "sha256:cf079cf9215dce9e01ebf2de298a49392b823b5b24052a0dfa8c4e7cd9b44bf0"
+    }
+  },
+  "Gneiss": {
+    "tag": "v2.1",
+    "commit": "6d38e4b69e58048940c0e515821f02d2fae7a144",
+    "archives": {
+      "Gneiss-windows-x64.zip": "sha256:201e977d67b150f24ee53bb806d5746252651dcdcef4e5c3d51c9da2160ff2c1",
+      "Gneiss-macos-universal.zip": "sha256:3d80f6b4c0499631c7ebc01cc98a29f7f0f0722bdc7d21e1c8c8ea7b4ab0f173",
+      "Gneiss-linux-x64.zip": "sha256:01ce9b15a29b16141e25382350d9c95206764697602b1eaff6e0ee7342e207cf"
+    }
+  },
+  "Mica": {
+    "tag": "v2.1",
+    "commit": "73470855fa6643312470a65a5021859cd6c12ed7",
+    "archives": {
+      "Mica-linux-x64.zip": "sha256:fd66b8274f5712a6b43734bbc3893ccee435697fadd3c4d580ef21642ae3c803",
+      "Mica-macos-universal.zip": "sha256:f88ea48e01d829a0b4a801683fa2c9c98c4ddc372ba863a950953738d4286ee0",
+      "Mica-windows-x64.zip": "sha256:12ec9950fdae45a372072b4de37d0ec1d8dbcbd3fdb07b6c969a45a7eddc77ba"
+    }
+  },
+  "Flint": {
+    "tag": "v1.1",
+    "commit": "52ad9e3b2811546bf129b3dde593375bb5dcfeab",
+    "archives": {
+      "Flint-windows-x64.zip": "sha256:c8695edcf7cf417499efd5efdaba5eb3cc73bb43bcc9d0292dad191e758385d6",
+      "Flint-macos-universal.zip": "sha256:3c129ee12fb44345e2a00a2b775760171391703da039fd8864fc8a49c6981eab",
+      "Flint-linux-x64.zip": "sha256:c391735b6730e495334539611d9c76333ac6f0145ff1322699db9f05f19b9075"
+    }
+  },
+  "Granite": {
+    "tag": "v2.1",
+    "commit": "dc29fef67a20dea0f63cc9fba82271a18849ff19",
+    "archives": {
+      "Granite-windows-x64.zip": "sha256:89a6d478ced0bcf53a01f6198de0b04f59cc401bf7f16b99b50c7693c80217fe",
+      "Granite-linux-x64.zip": "sha256:df555833a319bb4bce573cb6adea74ce9e8f932dab31e19eb38b294707fac45e",
+      "Granite-macos-universal.zip": "sha256:2d954f299693aaf55a21d379c960c65f0b1e459dff9d2dba03141c3e750d3e46"
+    }
+  },
+  "Slate": {
+    "tag": "v2.1",
+    "commit": "89209be7686e4f2ebeb20eabba8a65f6a1ed7520",
+    "archives": {
+      "Slate-linux-x64.zip": "sha256:f5775e0b9b157720b02d3b32686387b0b8652bc3f2509e7b2ba048728c2b5b10",
+      "Slate-macos-universal.zip": "sha256:d1eaf36d63d9eb10c40346aba5b3344731a50d3f9ab99058170eae79dc42c88c",
+      "Slate-windows-x64.zip": "sha256:82159a6db6c0a1e8f25039ac5818299f3481f6d375b6631bbd7fbcd080343ec1"
+    }
+  },
+  "Magma": {
+    "tag": "v2.1",
+    "commit": "b4566777ee8f13360ae63678bda15e10bef54664",
+    "archives": {
+      "Magma-linux-x64.zip": "sha256:a00018385783c8d872680219d507502825d6a209128dabf8b75163a3e8655bd1",
+      "Magma-windows-x64.zip": "sha256:d1c7b23439efd26f605c2151572ba106ef7b87ab6790c77303f0917a21301f1f",
+      "Magma-macos-universal.zip": "sha256:8b2b02d800a428209c7f01a08805db9e56b34a5cc85a7b45c3784491390c4df0"
+    }
+  },
+  "Talc": {
+    "tag": "v1.1",
+    "commit": "1b6c3680caefe578c202d6a3b1d0d8b3b022c9a1",
+    "archives": {
+      "Talc-windows-x64.zip": "sha256:1ea8d9c505970669757873a2f39fd70645e827a0193841ea599062320170a211",
+      "Talc-macos-universal.zip": "sha256:f6a8b0b524d791bb2730bc024bb2b47618ec4254fd20017b4fb6b2ffb1c2535c",
+      "Talc-linux-x64.zip": "sha256:f931bf0dd244a3f34cb7c9f34fe5b293606ebccb480ddd13efbddb8dcec378b1"
+    }
+  },
+  "Schist": {
+    "tag": "v2.1",
+    "commit": "97f95a23d13752ca91f0b9271cb5c2692fa48f94",
+    "archives": {
+      "Schist-macos-universal.zip": "sha256:f99037a4bcd8f5dc2e9c7aa66015bc39bd0a56bb6671da2ad65a0832ed89f81b",
+      "Schist-windows-x64.zip": "sha256:adb7e46b3941f0c6c45aa8d5b65694a76ecb1c87b5c0fac360decdb38ddd0bb6",
+      "Schist-linux-x64.zip": "sha256:7c69267b13deb7a5611341765d6eee83bc7a0ea136405b98a61076fc13b1b7c5"
+    }
+  },
+  "Geode": {
+    "tag": "v2.0",
+    "commit": "795c2f387ba2d480922861b570e1d91e898c8426",
+    "archives": {
+      "Geode-windows-x64.zip": "sha256:15905df3d12e9679b20f4a12e350107b36ef857c623937673044f831550d7463",
+      "Geode-macos-universal.zip": "sha256:313d7c389c882533cfee967d9b6a0e1487f063532340e3508d242eb538cc0a5f",
+      "Geode-linux-x64.zip": "sha256:e6c3a86823dad4ae6d53ca399cb9e44eb93129adae5d747e43a2bac9f4bc5108"
+    }
+  },
+  "Malachite": {
+    "tag": "v1.2.0",
+    "commit": "4f433b91db61015b815f1f79fb7c0b1bfffebb9e",
+    "archives": {
+      "Malachite-macos-universal.zip": "sha256:3cd925036b6136089488e9aa1cb12075dfc52c32e158f1e2f5b7aea804d90b34",
+      "Malachite-linux-x64.zip": "sha256:de41b4b7d52d40eb83ef45abb4294b5978f494e6f26379543cb24a0e72967efb",
+      "Malachite-windows-x64.zip": "sha256:818dad907a0de19d3ea6ec0671bac6d93b37df702ee4c5860552920d67b505b1"
+    }
+  }
+}

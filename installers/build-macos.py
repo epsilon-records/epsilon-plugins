@@ -17,6 +17,8 @@ plugin's own CI does once its signing secrets are set.
 import json, os, plistlib, shutil, subprocess, sys
 from xml.sax.saxutils import escape
 
+from notices import FILES, suite_notices
+
 here = os.path.dirname(os.path.abspath(__file__))
 version = sys.argv[1]
 build = os.path.join(here, "build", "macos-universal")
@@ -45,6 +47,7 @@ def component(ident, root, pkg_version):
         "--version", pkg_version, "--install-location", "/", pkg)
     return os.path.basename(pkg)
 
+license_path = suite_notices(stage)
 choices, lines = [], []
 for name in sorted(stage_names := os.listdir(stage), key=lambda n: list(catalog).index(n) if n in catalog else 99):
     src = os.path.join(stage, name); tag = versions.get(name, "").lstrip("v") or "0"
@@ -55,6 +58,12 @@ for name in sorted(stage_names := os.listdir(stage), key=lambda n: list(catalog)
         root = os.path.join(work, "roots", f"{name}-{key}", "Library", "Audio", "Plug-Ins", folder)
         os.makedirs(root)
         run("ditto", bundle, os.path.join(root, name + suffix))
+        # Include notices even when only one format and no manual is selected.
+        docs = os.path.join(work, "roots", f"{name}-{key}", "Library", "Documentation",
+                            "Epsilon Audio", "Licenses", name, key)
+        os.makedirs(docs)
+        for file in FILES:
+            shutil.copyfile(os.path.join(src, file), os.path.join(docs, file))
         pkg = component(f"{name.lower()}.{key}", os.path.join(work, "roots", f"{name}-{key}"), tag)
         subs.append((key, label, on, pkg))
     manual = os.path.join(src, f"{name}-Manual.html")
@@ -73,12 +82,12 @@ for name in sorted(stage_names := os.listdir(stage), key=lambda n: list(catalog)
 res = os.path.join(work, "resources"); os.makedirs(res)
 open(os.path.join(res, "welcome.html"), "w").write(f"""<html><body style="font-family:-apple-system,Helvetica;font-size:13px">
 <h2>Epsilon Audio Suite {escape(version)}</h2>
-<p>Fifteen free, open-source instruments and effects from Epsilon Records.</p>
+<p>Fifteen free instruments and effects from Epsilon Records.</p>
 <p>On the next pages you can choose which plugins and formats to install. VST3, Audio Unit and CLAP are selected;
 VST2 is available for older hosts. Plugins go to /Library/Audio/Plug-Ins, manuals to /Library/Documentation/Epsilon Audio.</p>
 <p>After installing, rescan plugins in your DAW. Guides: <a href="https://plugins.epsilonrecords.com/install">plugins.epsilonrecords.com/install</a></p>
 </body></html>""")
-shutil.copy(os.path.join(here, "..", "LICENSE"), os.path.join(res, "license.txt"))
+shutil.copy(license_path, os.path.join(res, "license.txt"))
 dist = f"""<?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
   <title>Epsilon Audio Suite {escape(version)}</title>
