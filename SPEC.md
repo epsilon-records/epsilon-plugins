@@ -4,19 +4,19 @@ Baseline `epsilon-records/epsilon-plugins` • local `origin/HEAD → origin/mai
 
 ## What to rebuild
 
-Deliver a machine-readable index, a pre-generated public catalogue at https://plugins.epsilonrecords.com, three suite packagers that consume external release assets, and an offline measurement and reporting pipeline. The root README presents the catalogue with linked screenshots, lineage, downloads, source builds, measurements, clean-room statement and licence. Keep the MIT notice (© 2026 Nate Houk / Epsilon Records). Each plugin repository supplies its own third-party notices, including ISC for DPF and bundled NanoVG.
+Deliver a machine-readable index, a pre-generated public catalogue at https://plugins.epsilonrecords.com, three suite packagers that consume external release assets, and an offline measurement and reporting pipeline. The root README presents the catalogue with linked screenshots, lineage, downloads, source builds, measurements, clean-room statement and licence. Keep the MITNC-1.0 notice (© 2026 Nate Houk / Epsilon Records). Each plugin repository supplies its own third-party notices, including ISC for DPF and bundled NanoVG.
 
 The tracked tree has no plugin source, host wrappers, preset banks, binary releases or plugin unit tests. Evidence includes the repository links in `plugins.json`, separate clones in `benchmarks/build.sh`, remote ZIP inputs in `installers/fetch.py` and the ownership statement in `README.md`. The plugin descriptions and measured settings below specify the integrations this project can reproduce. Exact DSP coefficients, automation indices and complete ranges, default programs, sample-rate support, channel layouts, state chunk formats, preset paths, UI geometry and backward-compatible audio require the corresponding external sources, manuals and tests. Do not infer these from screenshots, an absent flag or a single render.
 
 ## Catalogue contract
 
-Use UTF-8 JSON. Root fields are `brand="Epsilon Audio"`, `publisher="Epsilon Records"`, `license="MIT"`, `framework="DPF"`, `website` equal to the origin above without trailing slash, `repo="https://github.com/epsilon-records/epsilon-plugins"`, `platforms`, ordered `plugins` and ordered `tasks`. The platform object in insertion order is
+Use UTF-8 JSON. Root fields are `brand="Epsilon Audio"`, `publisher="Epsilon Records"`, `license="LicenseRef-MITNC-1.0"`, `framework="DPF"`, `website` equal to the origin above without trailing slash, `repo="https://github.com/epsilon-records/epsilon-plugins"`, `platforms`, ordered `plugins` and ordered `tasks`. The platform object in insertion order is
 
 ```json
 {"macos-universal":["VST3","AU","CLAP"],"windows-x64":["VST3","CLAP","VST2"],"linux-x64":["VST3","CLAP","VST2"]}
 ```
 
-Each row expands like this example. Preserve case for filenames and display, lowercase the name for the slug in every URL and CLAP ID. Use `instrument` for category synth and `effect` otherwise. M and S mean include `accepts_midi:true` and `sidechain:true` respectively. Omit other optional keys. The final two columns belong to the presentation and asset layers.
+Each plugin row also records the exact release_tag and its own license identifier. Verify both at that tag when changing version. Each row expands like this example. Preserve case for filenames and display, lowercase the name for the slug in every URL and CLAP ID. Use `instrument` for category synth and `effect` otherwise. M and S mean include `accepts_midi:true` and `sidechain:true` respectively. Omit other optional keys. The final two columns belong to the presentation and asset layers.
 
 ```json
 {
@@ -212,7 +212,7 @@ python3 -m http.server 8000 --directory site
 The last line is an optional preview, using explicit .html paths locally. Production `netlify.toml` publishes `site` with empty command and status 200 rewrites from /install, /made and each /slug to matching .html files. Set `Cache-Control: public, max-age=31536000, immutable` on /img/*. Preserve the following generator behaviour.
 
 1. Read both catalogues. Escape ampersand, angle brackets and double quotes for HTML. Escape closing tags in embedded JSON. For each plugin write `site/<slug>.html` with canonical URI, “Name: free lowercase-subtitle plugin · Epsilon Audio” title, description, website Open Graph and large-image social metadata using absolute screenshot URL, dimensions and “Name interface” alt. Read `site/img/<slug>.webp` locally. Require ASCII `VP8 ` at offset 12 and read little-endian 16-bit width and height at offsets 26 and 28 masked by 0x3fff. Missing files and other codecs fail generation.
-2. Product page shows task and type, name, subtitle, summary, full version, presets, compatibility and licence, latest download, manual (`repo/blob/main/docs/MANUAL.md`) and source in new tabs with noopener. Include the full screenshot, scrollable facts table with per-platform formats and CLAP ID, install link and other products in the same task in catalogue order. Use schema.org SoftwareApplication at `uri#software`, name, url, summary as description, image, MultimediaApplication category, subtitle subcategory, operatingSystem “macOS, Windows, Linux”, full softwareVersion, isAccessibleForFree true, MIT licence URL at index repo /blob/main/LICENSE, publisher Organization Epsilon Records at https://epsilonrecords.com/, isPartOf `website/#plugins` and Offer price “0” EUR. Home has an authored @graph with ItemList at that ID, positions 1–15 pointing to those applications, plus application entries with short versions and descriptive highlights. Keep this graph in sync separately.
+2. Product page shows task and type, name, subtitle, summary, full version, presets, compatibility and licence, latest download, manual (`repo/blob/main/docs/MANUAL.md`) and source in new tabs with noopener. Include the full screenshot, scrollable facts table with per-platform formats and CLAP ID, install link and other products in the same task in catalogue order. Use schema.org SoftwareApplication at `uri#software`, name, url, summary as description, image, MultimediaApplication category, subtitle subcategory, operatingSystem “macOS, Windows, Linux”, full softwareVersion, isAccessibleForFree true, plugin licence URL at its own repo /blob/{release_tag}/LICENSE, publisher Organization Epsilon Records at https://epsilonrecords.com/, isPartOf `website/#plugins` and Offer price “0” EUR. Home has an authored @graph with ItemList at that ID, positions 1–15 pointing to those applications, plus application entries with short versions and descriptive highlights. Keep this graph in sync separately.
 3. Write `site/sitemap.xml` with 18 absolute locs (root with slash, install, made, plugins in order), `site/llms.txt` with free suite overview, three page links, plugin links and summaries, index and label sources. `site/robots.txt` allows * at / and points to the sitemap. Replace only the plugin rewrite section between `# generated:plugins` and `# /generated:plugins`.
 4. In `site/index.html` replace content between `<!-- generated:catalogue -->` and `<!-- /generated:catalogue -->` and the corresponding install pair. Missing or reversed markers, missing plugin display entries or missing numeric `id="preset-total"` fail. Set that total to 628. Each task needs a matching plugin. Output “wrote 15 pages”. Re-running is idempotent.
 5. Without scripts, #filters contains links All → #grid, Create → #monolith, Shape → #caldera, Distort → #magma, Mix → #gneiss, Finish → #strata with counts 15/3/3/1/5/3. Explain jumps. Put [id,label,display blurb] triples including All in #task-blurb data-tasks. Render 15 article.card elements with slug ID, data-cat set to the task ID, data-kind, data-version (strip one trailing .0), data-presets and --c colour. Lazy 760×475 card image cropped top centre, two-digit sequence, task, linked name covering card, v prefix, subtitle, highlight, factory count, ordered format union VST3 · AU · CLAP · VST2, optional rows and CLAP ID. Place actions above link overlay. Download jumps to #download, Manual and Source open externally. In closed details#zips include all three labelled ordered lists #steps-mac/win/linux, download, folder table and extra step, and all 15 direct latest-release links with short versions.
@@ -789,13 +789,13 @@ For llms.txt use this LF-terminated template. Repeat the plugin line in catalogu
 ```text
 # Epsilon Audio
 
-> Epsilon Audio is a free, open-source series of fifteen audio plugins (3 instruments and 12 effects) from Epsilon Records, Amsterdam. They come in VST3, AU and CLAP formats for macOS (universal), Windows (x64) and Linux (x64), with VST2 on Windows and Linux. Every plugin is free, MIT-licensed and ships with factory presets and a manual.
+> Epsilon Audio is a free series of fifteen audio plugins (3 instruments and 12 effects) from Epsilon Records, Amsterdam. They come in VST3, AU and CLAP formats for macOS (universal), Windows (x64) and Linux (x64), with VST2 on Windows and Linux. Every plugin is free and ships with factory presets and a manual.
 
 ## Pages
 
 - [Epsilon Audio](https://plugins.epsilonrecords.com/): the full catalogue, download links and what each plugin does
 - [Install guides](https://plugins.epsilonrecords.com/install): where the plugin files go on macOS, Windows and Linux, and troubleshooting
-- [How they're made](https://plugins.epsilonrecords.com/made): clean-room designs written from scratch, open source under the MIT licence
+- [How they're made](https://plugins.epsilonrecords.com/made): clean-room designs written from scratch, with separate licences for each plugin
 
 ## Plugins
 
@@ -814,19 +814,19 @@ For each of 19 documents compare decoded head fields, ordered raw anchor hrefs (
 - Home, install and made use `https://plugins.epsilonrecords.com/img/og-epsilon-audio.png`, 1200 × 630, alt “Epsilon Audio: free plugins for producers who make their own sound, above fifteen rock layers whose boundaries are waveforms”. Their respective title and description pairs follow.
 
 ```text
-Epsilon Audio — free, open-source audio plugins · Epsilon Records
-Fifteen free, open-source instruments and effects from Epsilon Records: synths, filters, delay, reverb, distortion, EQ and dynamics. VST3, AU and CLAP for macOS, Windows and Linux.
+Epsilon Audio — free audio plugins · Epsilon Records
+Fifteen free instruments and effects from Epsilon Records: synths, filters, delay, reverb, distortion, EQ and dynamics. VST3, AU and CLAP for macOS, Windows and Linux.
 Install guides · Epsilon Audio
 Install the free Epsilon Audio plugins on macOS, Windows or Linux, and find them in Ableton Live, Logic Pro, FL Studio, Reaper and Bitwig Studio. Troubleshooting for plugins that don't show up.
 How they're made · Epsilon Audio
-How the Epsilon Audio plugins are made: clean-room designs written from scratch from public descriptions, with original interfaces, open source under the MIT licence.
+How the Epsilon Audio plugins are made: clean-room designs written from scratch from public descriptions, with original interfaces and separate licences for each plugin.
 ```
 
 - Product description template below uses lowercase subtitle, kind instrument only for type instrument (else effect), summary with one terminal period stripped and first three unique formats in platform order. Use `https://plugins.epsilonrecords.com/img/{slug}.webp` for social and schema image, `img/{slug}.webp` for body and card. Monolith must yield 1060 × 600. Use the existing title and alt patterns above.
 
 ```text
-{Name} is a free, open-source {subtitle} {kind} plugin from Epsilon Audio. {summary}. VST3, AU, CLAP for macOS, Windows and Linux.
-Monolith is a free, open-source subtractive synth instrument plugin from Epsilon Audio. Subtractive synthesizer, mono or 10-voice poly. VST3, AU, CLAP for macOS, Windows and Linux.
+{Name} is a free {subtitle} {kind} plugin from Epsilon Audio. {summary}. VST3, AU, CLAP for macOS, Windows and Linux.
+Monolith is a free subtractive synth instrument plugin from Epsilon Audio. Subtractive synthesizer, mono or 10-voice poly. VST3, AU, CLAP for macOS, Windows and Linux.
 ```
 
 - Product links in order: `#main / /#plugins install made /#download`, latest release, manual, repository, `install /#plugins`, bare peer slugs (none for Magma), `made / install https://epsilonrecords.com/privacy/`, index repository /discussions, index repository, `https://epsilonrecords.com/`. Main heading “Name: lowercase-subtitle”. Facts row labels What it is, Price, Version, Factory presets, macOS (Apple Silicon and Intel), Windows (x64), Linux (x64), CLAP ID.
@@ -850,7 +850,7 @@ Plugins
 Install guides
 How they're made
 Download
-Free · Open source · From Epsilon Records, Amsterdam
+Free · Source available · From Epsilon Records, Amsterdam
 Free plugins for producers who make their
 own sound.
 Fifteen instruments and effects for sound design, mixing and electronic music: synths, filters, a tape delay, a reverb, distortion, an EQ and dynamics. Three operating systems, and the source for every line.
@@ -858,7 +858,7 @@ Explore the plugins
 Download the plugins
 Developer?
 Read the source
-: MIT-licensed, built on DPF.
+: each plugin has its own license.
 15
 plugins, 3 instruments and 12 effects
 628
@@ -990,7 +990,7 @@ Need the catalogue in a script?
 plugins.json
 lists every plugin with its repo, type, version, formats and CLAP ID.
 Epsilon Audio
-© 2026 Nate Houk / Epsilon Records · MIT License
+© 2026 Nate Houk / Epsilon Records · Site license: MITNC-1.0
 Install guides
 How they're made
 Privacy
@@ -1257,7 +1257,7 @@ with your system, DAW and its version, and which plugin and format you installed
 Open an issue
 .
 Epsilon Audio
-© 2026 Nate Houk / Epsilon Records · MIT License
+© 2026 Nate Houk / Epsilon Records · Site license: MITNC-1.0
 Plugins
 How they're made
 Privacy
@@ -1281,7 +1281,7 @@ How they're made
 Download
 How they're made
 Written from scratch, in the open
-Every Epsilon Audio plugin is an original program with an original interface. The source code, tests and build scripts for each one are public under the MIT licence.
+Every Epsilon Audio plugin is an original program with an original interface. The source code, tests and build scripts for each one are public under the terms in that plugin’s repository.
 Clean-room designs
 Every plugin in the series is a clean-room design. Fourteen of the fifteen are original effects and instruments; the fifteenth, Malachite, starts a second line built around classic hardware instruments.
 Each plugin was written from scratch, working only from public press releases, product descriptions, manuals and contemporary reviews. The DSP, interface and presets are original work, and no code, binaries, firmware, presets, artwork or trademarks from other products were used. Third-party components, such as the DPF framework, are listed under License in each plugin's README. Each plugin's repository keeps the notes on what it was built from.
@@ -1292,7 +1292,7 @@ DPF
 epsilon-common
 . They use published DSP techniques: PolyBLEP oscillators, topology-preserving state-variable filters, half-band oversampling and EBU R128 loudness measurement. Every repository has a test suite, and new versions are checked to play older sessions the same way.
 Epsilon Audio
-© 2026 Nate Houk / Epsilon Records · MIT License
+© 2026 Nate Houk / Epsilon Records · Site license: MITNC-1.0
 Plugins
 Install guides
 Privacy
@@ -1321,7 +1321,7 @@ The page you were digging for isn't here. It may have moved, or the address has 
 Back to the plugins
 Install guides
 Epsilon Audio
-© 2026 Nate Houk / Epsilon Records · MIT License
+© 2026 Nate Houk / Epsilon Records · Site license: MITNC-1.0
 Plugins
 Install guides
 Privacy

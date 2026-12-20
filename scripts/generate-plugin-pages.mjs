@@ -21,6 +21,14 @@ function webpSize(file) {
   return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
 }
 
+function licenseUrl(p) {
+  const version = p.release_tag?.replace(/^v/, "");
+  if (!p.license || !version || (version !== p.version && version + ".0" !== p.version)) {
+    throw new Error(`Check release_tag and license for ${p.name} ${p.version}`);
+  }
+  return `${p.repo}/blob/${encodeURIComponent(p.release_tag)}/LICENSE`;
+}
+
 const formatsFor = os => data.platforms[os].join(", ");
 const allFormats = [...new Set(Object.values(data.platforms).flat())];
 
@@ -32,7 +40,7 @@ function page(p) {
   const kind = p.type === "instrument" ? "instrument" : "effect";
   const title = `${p.name}: free ${p.subtitle.toLowerCase()} plugin · Epsilon Audio`;
   const summary = p.summary.replace(/\.$/, "");
-  const desc = `${p.name} is a free, open-source ${p.subtitle.toLowerCase()} ${kind} plugin from Epsilon Audio. ${summary}. ${allFormats.slice(0, 3).join(", ")} for macOS, Windows and Linux.`;
+  const desc = `${p.name} is a free ${p.subtitle.toLowerCase()} ${kind} plugin from Epsilon Audio. ${summary}. ${allFormats.slice(0, 3).join(", ")} for macOS, Windows and Linux.`;
   const alt = `${p.name} interface`;
   const peers = data.plugins.filter(q => q.task === p.task && q.name !== p.name);
   const ld = {
@@ -42,14 +50,15 @@ function page(p) {
     name: p.name, url, description: p.summary, image: img,
     applicationCategory: "MultimediaApplication", applicationSubCategory: p.subtitle,
     operatingSystem: "macOS, Windows, Linux", softwareVersion: p.version,
-    isAccessibleForFree: true, license: `${data.repo}/blob/main/LICENSE`,
+    isAccessibleForFree: true, license: licenseUrl(p),
     publisher: { "@type": "Organization", name: "Epsilon Records", url: "https://epsilonrecords.com/" },
     isPartOf: { "@id": `${SITE}/#plugins` },
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   };
   const rows = [
     ["What it is", `${p.subtitle} (${kind})`],
-    ["Price", "Free, open source under the MIT licence"],
+    ["Price", "Free"],
+    ["Licence", p.license],
     ["Version", p.version],
     ["Factory presets", p.factory_presets],
     ...Object.keys(OS).map(k => [OS[k], formatsFor(k)]),
@@ -108,8 +117,8 @@ ${JSON.stringify(ld, null, 2).replace(/<\//g, "<\\/")}
   <div class="wrap">
     <p class="label">${esc(taskName[p.task].name)} · ${esc(kind)}</p>
     <h1>${esc(p.name)}: ${esc(p.subtitle.toLowerCase())}</h1>
-    <p class="lede">${esc(p.name)} is a free, open-source ${esc(kind)} plugin. ${esc(p.summary)}</p>
-    <p>Version ${esc(p.version)} comes with ${p.factory_presets} factory presets and a manual. It runs on macOS, Windows and Linux as ${esc(allFormats.slice(0, 3).join(", "))}, with VST2 on Windows and Linux. It costs nothing and the source is public under the MIT licence.</p>
+    <p class="lede">${esc(p.name)} is a free ${esc(kind)} plugin. ${esc(p.summary)}</p>
+    <p>Version ${esc(p.version)} comes with ${p.factory_presets} factory presets and a manual. It runs on macOS, Windows and Linux as ${esc(allFormats.slice(0, 3).join(", "))}, with VST2 on Windows and Linux. See the <a href="${esc(licenseUrl(p))}">licence for ${esc(p.release_tag)}</a>.</p>
     <p class="cta"><a class="btn btn-primary" href="${esc(p.releases)}" target="_blank" rel="noopener">Download ${esc(p.name)}</a> <a class="btn" href="${esc(p.repo)}/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a> <a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">Source</a></p>
     <p><img src="img/${id}.webp" alt="${esc(alt)}" width="${w}" height="${h}" style="height:auto"></p>
 
@@ -132,7 +141,7 @@ ${JSON.stringify(ld, null, 2).replace(/<\//g, "<\\/")}
   <div class="wrap footer">
     <div class="footer-brand">
       <strong>Epsilon Audio</strong>
-      <span>© 2026 Nate Houk / Epsilon Records · MIT License</span>
+      <span>© 2026 Nate Houk / Epsilon Records · Site license: MITNC-1.0</span>
     </div>
     <nav aria-label="Footer">
       <a href="/">Plugins</a>
@@ -168,13 +177,13 @@ ${urls.map(u => `  <url><loc>${u}</loc></url>\n`).join("")}</urlset>
 
 writeFileSync("site/llms.txt", `# Epsilon Audio
 
-> Epsilon Audio is a free, open-source series of fifteen audio plugins (3 instruments and 12 effects) from Epsilon Records, Amsterdam. They come in VST3, AU and CLAP formats for macOS (universal), Windows (x64) and Linux (x64), with VST2 on Windows and Linux. Every plugin is free, MIT-licensed and ships with factory presets and a manual.
+> Epsilon Audio is a free series of fifteen audio plugins (3 instruments and 12 effects) from Epsilon Records, Amsterdam. They come in VST3, AU and CLAP formats for macOS (universal), Windows (x64) and Linux (x64), with VST2 on Windows and Linux. Every plugin is free and ships with factory presets and a manual.
 
 ## Pages
 
 - [Epsilon Audio](${SITE}/): the full catalogue, download links and what each plugin does
 - [Install guides](${SITE}/install): where the plugin files go on macOS, Windows and Linux, and troubleshooting
-- [How they're made](${SITE}/made): clean-room designs written from scratch, open source under the MIT licence
+- [How they're made](${SITE}/made): clean-room designs written from scratch, with separate licences for each plugin
 
 ## Plugins
 
@@ -261,7 +270,13 @@ between("site/index.html", "<!-- generated:install -->", "<!-- /generated:instal
 {
   const t = readFileSync("site/index.html", "utf8");
   const total = data.plugins.reduce((a, p) => a + p.factory_presets, 0);
-  const u = t.replace(/(id="preset-total">)\d+(<)/, `$1${total}$2`);
+  // Keep the existing JSON-LD formatting while updating each product's licence.
+  const licensed = t.replace(/\{"@type": "SoftwareApplication", [^\n]+/g, line => {
+    const p = data.plugins.find(plugin => line.includes(`"@id": "${plugin.uri}#software"`));
+    if (!p) throw new Error("Unknown product in home page JSON-LD");
+    return line.replace(/"license": "[^"]+"/, `"license": "${licenseUrl(p)}"`);
+  });
+  const u = licensed.replace(/(id="preset-total">)\d+(<)/, `$1${total}$2`);
   if (u === t && !t.includes(`id="preset-total">${total}<`)) throw new Error("preset-total not found");
   writeFileSync("site/index.html", u);
 }

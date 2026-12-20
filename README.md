@@ -1,8 +1,8 @@
 # Epsilon Audio Plugins
 
-**Free, open-source audio plugins from Epsilon Records, for macOS, Windows and Linux (VST3 · AU · CLAP · VST2).**
+**Free audio plugins from Epsilon Records, for macOS, Windows and Linux (VST3 · AU · CLAP · VST2).**
 
-Every plugin is MIT-licensed, built on [DPF](https://github.com/DISTRHO/DPF), and ships as universal macOS, Windows x64 and Linux x64 builds from GitHub Actions. This repository is the index; each plugin lives in its own repo.
+Every plugin is built on [DPF](https://github.com/DISTRHO/DPF), and ships as universal macOS, Windows x64 and Linux x64 builds from GitHub Actions. This repository is the index; each plugin lives in its own repo.
 
 ## The plugins
 
@@ -153,4 +153,4 @@ The [`site/`](site) folder is a static website for the series (no build step): t
 
 ## License
 
-The plugins and this index are released under the [MIT License](LICENSE). © 2026 Nate Houk / Epsilon Records. Each plugin is built with [DPF](https://github.com/DISTRHO/DPF) and its bundled NanoVG, which are under the ISC license; the License section of each plugin's README lists its third-party components.
+This index uses the source-available [MITNC-1.0 license](LICENSE). Each plugin has its own license. Check the terms shipped with the specific plugin version. Earlier MIT grants remain unchanged. © 2026 Nate Houk / Epsilon Records. Each plugin is built with [DPF](https://github.com/DISTRHO/DPF) and its bundled NanoVG, which have their own notices; the License section of each plugin's README lists its third-party components.
