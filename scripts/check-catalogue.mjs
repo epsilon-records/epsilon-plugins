@@ -22,4 +22,9 @@ for (const [, target] of filters[2].matchAll(/href="#([^"]+)"/g)) {
 for (const os of ['mac', 'win', 'linux']) {
   assert(install.includes(`id="steps-${os}"`), `${os}: missing install instructions`);
 }
+// The .nl alias must redirect before any path rule can match (Netlify uses the first match).
+const [firstRule] = readFileSync('netlify.toml', 'utf8').split('[[redirects]]').slice(1);
+for (const line of ['from = "https://plugins.epsilonrecords.nl/*"', 'to = "https://plugins.epsilonrecords.com/:splat"', 'status = 301', 'force = true']) {
+  assert(firstRule.includes(`\n  ${line}\n`), `netlify.toml: first redirect must be the .nl host rule with ${line}`);
+}
 console.log(`${data.plugins.length} static cards/release links, ${data.tasks.length + 1} task links and three OS install guides verified without script execution.`);

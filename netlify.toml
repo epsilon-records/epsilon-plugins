@@ -8,6 +8,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# The .nl alias sends every path to the canonical domain. Keep this rule before all path rules: Netlify uses the first match.
+[[redirects]]
+  from = "https://plugins.epsilonrecords.nl/*"
+  to = "https://plugins.epsilonrecords.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/install"
   to = "/install.html"
