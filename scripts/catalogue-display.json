@@ -118,9 +118,8 @@
         ]
       ],
       "extra": {
-        "title": "Clear the quarantine flag",
-        "text": "Plugins copied from a zip are quarantined by macOS until the builds are notarized. Once the collection installer is out it will avoid this step; for zips, one command clears the flag for every Epsilon plugin:",
-        "command": "find -E ~/Library/Audio/Plug-Ins -maxdepth 2 -regex '.*/({names})\\.(vst3|vst|component|clap)' -exec xattr -dr com.apple.quarantine {} +"
+        "title": "Check the download",
+        "text": "If macOS blocks a plugin, stop and check its source and checksum before continuing."
       }
     },
     "win": {

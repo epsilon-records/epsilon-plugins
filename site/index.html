@@ -339,6 +339,12 @@ section.block { padding-block: 72px; border-top: var(--border-width) solid var(-
 .card audio { width: 100%; height: 36px; }
 
 /* Suite download */
+.downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.platform-note { flex-basis: 100%; }
+.downloads select { border: var(--border-width) solid var(--line); background: var(--surface); color: var(--text); font: inherit; padding: 6px; min-height: 44px; max-width: 100%; }
+.downloads .btn { white-space: normal; text-align: center; height: auto; padding: 12px; }
+.card .downloads { width: 100%; }
+.suite { grid-template-columns: minmax(0, 1fr); }
 .suite { display: grid; gap: 16px; background: var(--surface-2); border: var(--border-width) solid var(--line); padding: 28px; margin-bottom: 40px; }
 .suite h3 { font-weight: 700; font-size: 24px; letter-spacing: -0.01em; margin-top: 8px; }
 .suite p { color: var(--muted); }
@@ -453,8 +459,10 @@ body { font-weight: var(--weight-base); }
           <h1>Free plugins for producers who make their <em>own sound.</em></h1>
           <p class="lede">Fifteen instruments and effects for sound design, mixing and electronic music: synths, filters, a tape delay, a reverb, distortion, an EQ and dynamics. Three operating systems, and the source for every line.</p>
           <div class="cta">
-            <a class="btn btn-primary btn-lg" href="#plugins">Explore the plugins</a>
-            <a class="btn btn-lg" href="#download">Download the plugins</a>
+            <!-- generated:hero -->
+<a class="btn btn-primary btn-lg" href="#download">Download the plugins</a>
+<!-- /generated:hero -->
+            <a class="btn btn-lg" href="#plugins">Explore the plugins</a>
           </div>
           <p class="dev">Developer? <a href="https://github.com/epsilon-records/epsilon-plugins" target="_blank" rel="noopener">Read the source</a>: each plugin has its own license.</p>
         </div>
@@ -507,7 +515,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.monolith</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/monolith/releases/latest" aria-label="Download · Monolith">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/monolith/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/monolith" target="_blank" rel="noopener">Source</a>
         </div>
@@ -528,7 +536,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.caldera</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/caldera/releases/latest" aria-label="Download · Caldera">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/caldera/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/caldera" target="_blank" rel="noopener">Source</a>
         </div>
@@ -547,7 +555,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.obsidian</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/obsidian/releases/latest" aria-label="Download · Obsidian">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/obsidian/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/obsidian" target="_blank" rel="noopener">Source</a>
         </div>
@@ -568,7 +576,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.strata</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/strata/releases/latest" aria-label="Download · Strata">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/strata/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/strata" target="_blank" rel="noopener">Source</a>
         </div>
@@ -587,7 +595,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.basalt</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/basalt/releases/latest" aria-label="Download · Basalt">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/basalt/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/basalt" target="_blank" rel="noopener">Source</a>
         </div>
@@ -607,7 +615,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.gneiss</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/gneiss/releases/latest" aria-label="Download · Gneiss">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/gneiss/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/gneiss" target="_blank" rel="noopener">Source</a>
         </div>
@@ -626,7 +634,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.mica</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/mica/releases/latest" aria-label="Download · Mica">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/mica/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/mica" target="_blank" rel="noopener">Source</a>
         </div>
@@ -645,7 +653,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.flint</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/flint/releases/latest" aria-label="Download · Flint">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/flint/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/flint" target="_blank" rel="noopener">Source</a>
         </div>
@@ -664,7 +672,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.granite</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/granite/releases/latest" aria-label="Download · Granite">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/granite/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/granite" target="_blank" rel="noopener">Source</a>
         </div>
@@ -685,7 +693,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.slate</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/slate/releases/latest" aria-label="Download · Slate">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/slate/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/slate" target="_blank" rel="noopener">Source</a>
         </div>
@@ -706,7 +714,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.magma</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/magma/releases/latest" aria-label="Download · Magma">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/magma/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/magma" target="_blank" rel="noopener">Source</a>
         </div>
@@ -725,7 +733,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.talc</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/talc/releases/latest" aria-label="Download · Talc">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/talc/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/talc" target="_blank" rel="noopener">Source</a>
         </div>
@@ -745,7 +753,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.schist</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/schist/releases/latest" aria-label="Download · Schist">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/schist/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/schist" target="_blank" rel="noopener">Source</a>
         </div>
@@ -764,7 +772,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.geode</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/geode/releases/latest" aria-label="Download · Geode">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/geode/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/geode" target="_blank" rel="noopener">Source</a>
         </div>
@@ -783,7 +791,7 @@ body { font-weight: var(--weight-base); }
           <dt>CLAP ID</dt><dd><code>com.epsilonrecords.malachite</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+          <a class="btn primary" href="https://github.com/epsilon-records/malachite/releases/latest" aria-label="Download · Malachite">Download</a>
           <a class="btn" href="https://github.com/epsilon-records/malachite/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="https://github.com/epsilon-records/malachite" target="_blank" rel="noopener">Source</a>
         </div>
@@ -799,21 +807,16 @@ body { font-weight: var(--weight-base); }
       <div class="block-head">
         <p class="label">Download &amp; install</p>
         <h2>Get them running</h2>
-        <p id="download-intro">Each plugin installs from its own zip today, and one installer for all fifteen is on its way. Then rescan in your DAW; the <a href="install">install guides</a> show where to look.</p>
+        <p>After installation, rescan in your DAW. See the <a href="install">install guides</a> for help.</p>
       </div>
-
       <div class="suite" id="suite">
-        <div>
-          <p class="label">The collection</p>
-          <h3 id="suite-heading">Install the plugins</h3>
-        </div>
-        <p id="suite-text">Each plugin has its own zip for macOS, Windows and Linux, below.</p>
-        <div class="row" id="suite-buttons"></div>
-        <p class="meta" id="suite-meta"></p>
+        <!-- generated:suite -->
+<h3>Individual downloads</h3><p>Choose a plugin on <a href="#plugins">its card</a> and select the ZIP for your computer on the release page.</p>
+<!-- /generated:suite -->
       </div>
 
       <details class="zips" id="zips">
-      <summary>Install from the individual zips instead</summary>
+      <summary>Individual ZIPs, other formats and installation folders</summary>
       <div class="tabs" role="tablist" aria-label="Platform" id="tabs" hidden>
         <button class="tab" role="tab" id="tab-mac" aria-controls="panel" data-os="mac">macOS</button>
         <button class="tab" role="tab" id="tab-win" aria-controls="panel" data-os="win">Windows</button>
@@ -825,20 +828,19 @@ body { font-weight: var(--weight-base); }
         <div class="os-steps">
           <p class="label os-label" data-os="mac">macOS</p>
         <ol class="steps" id="steps-mac" data-os="mac" aria-label="macOS">
-          <li><div><h3>Download the macOS 10.13+ (Apple Silicon + Intel) zip</h3><p>From the plugin's Releases page. It contains:</p><div class="formats"><span class="fmt">VST3</span><span class="fmt">AU</span><span class="fmt">CLAP</span></div></div></li>
+          <li><div><h3>Download the macOS 10.13+ (Apple Silicon + Intel) zip</h3><p>Visit the plugin release page for the complete ZIP. Copy only the formats you need.</p><div class="formats"><span class="fmt">VST3</span><span class="fmt">AU</span><span class="fmt">CLAP</span></div></div></li>
           <li><div><h3>Copy each format to its folder</h3>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Where each macOS plugin format lives"><table class="paths"><thead><tr><th>Format</th><th>File</th><th>Folder</th></tr></thead><tbody>
               <tr><td>VST3</td><td><code>.vst3</code></td><td><code>~/Library/Audio/Plug-Ins/VST3</code></td></tr>
               <tr><td>AU</td><td><code>.component</code></td><td><code>~/Library/Audio/Plug-Ins/Components</code></td></tr>
               <tr><td>CLAP</td><td><code>.clap</code></td><td><code>~/Library/Audio/Plug-Ins/CLAP</code></td></tr>
             </tbody></table></div></div></li>
-          <li><div><h3>Clear the quarantine flag</h3><p>Plugins copied from a zip are quarantined by macOS until the builds are notarized. Once the collection installer is out it will avoid this step; for zips, one command clears the flag for every Epsilon plugin:</p>
-            <div class="code"><pre id="os-code" tabindex="0" aria-label="Install command for macOS">find -E ~/Library/Audio/Plug-Ins -maxdepth 2 -regex '.*/(Monolith|Caldera|Obsidian|Strata|Basalt|Gneiss|Mica|Flint|Granite|Slate|Magma|Talc|Schist|Geode|Malachite)\.(vst3|vst|component|clap)' -exec xattr -dr com.apple.quarantine {} +</pre><button class="copy" data-copy="os-code" type="button">Copy</button></div>
+          <li><div><h3>Check the download</h3><p>If macOS blocks a plugin, stop and check its source and checksum before continuing.</p>
           </div></li>
         </ol>
           <p class="label os-label" data-os="win">Windows</p>
         <ol class="steps" id="steps-win" data-os="win" aria-label="Windows">
-          <li><div><h3>Download the Windows x64 zip</h3><p>From the plugin's Releases page. It contains:</p><div class="formats"><span class="fmt">VST3</span><span class="fmt">CLAP</span><span class="fmt">VST2</span></div></div></li>
+          <li><div><h3>Download the Windows x64 zip</h3><p>Visit the plugin release page for the complete ZIP. Copy only the formats you need.</p><div class="formats"><span class="fmt">VST3</span><span class="fmt">CLAP</span><span class="fmt">VST2</span></div></div></li>
           <li><div><h3>Copy each format to its folder</h3>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Where each Windows plugin format lives"><table class="paths"><thead><tr><th>Format</th><th>File</th><th>Folder</th></tr></thead><tbody>
               <tr><td>VST3</td><td><code>.vst3 (folder)</code></td><td><code>C:\Program Files\Common Files\VST3\</code></td></tr>
@@ -849,7 +851,7 @@ body { font-weight: var(--weight-base); }
         </ol>
           <p class="label os-label" data-os="linux">Linux</p>
         <ol class="steps" id="steps-linux" data-os="linux" aria-label="Linux">
-          <li><div><h3>Download the Linux x64 zip</h3><p>From the plugin's Releases page. It contains:</p><div class="formats"><span class="fmt">VST3</span><span class="fmt">CLAP</span><span class="fmt">VST2</span></div></div></li>
+          <li><div><h3>Download the Linux x64 zip</h3><p>Visit the plugin release page for the complete ZIP. Copy only the formats you need.</p><div class="formats"><span class="fmt">VST3</span><span class="fmt">CLAP</span><span class="fmt">VST2</span></div></div></li>
           <li><div><h3>Copy each format to its folder</h3>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Where each Linux plugin format lives"><table class="paths"><thead><tr><th>Format</th><th>File</th><th>Folder</th></tr></thead><tbody>
               <tr><td>VST3</td><td><code>.vst3</code></td><td><code>~/.vst3/</code></td></tr>
@@ -1056,9 +1058,27 @@ make -C plugins/&lt;Name&gt; WINDOWS=true \
   });
 
 
-  // Platform tabs: the static markup lists all three systems; show the one for the visitor's OS.
+  // Changing the selection only changes visible links. Downloads always require a click.
   const ua = navigator.userAgent || "";
-  const detected = /Mac|iPhone|iPad/.test(ua) ? "mac" : /Win/.test(ua) ? "win" : /Linux|X11/.test(ua) ? "linux" : "mac";
+  const mobile = /Android|iPhone|iPad|iPod|Mobile|CrOS/i.test(ua) ||
+    (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+  const detected = mobile ? "" : /Macintosh|Mac OS X/.test(ua) ? "mac"
+    : /arm|aarch64|i[3-6]86/i.test(ua) ? ""
+    : /Windows/.test(ua) && /Win64|WOW64|x64/.test(ua) ? "win"
+    : /Linux/.test(ua) && /x86_64|amd64/i.test(ua) ? "linux" : "";
+  const selectors = document.querySelectorAll(".downloads select");
+  function choose(system) {
+    document.querySelectorAll(".platform-note").forEach(note => { note.hidden = Boolean(system); });
+    selectors.forEach(select => { select.value = system; });
+    document.querySelectorAll(".downloads a").forEach(link => {
+      link.hidden = Boolean(system && link.dataset.system !== system);
+    });
+    if (system) show(system);
+  }
+  selectors.forEach(select => {
+    select.hidden = false;
+    select.addEventListener("change", () => choose(select.value));
+  });
   const tabs = document.getElementById("tabs");
   const panel = document.getElementById("panel");
   tabs.hidden = false; panel.setAttribute("role", "tabpanel");
@@ -1071,55 +1091,14 @@ make -C plugins/&lt;Name&gt; WINDOWS=true \
     panel.setAttribute("aria-labelledby", "tab-" + os);
     panel.querySelectorAll(".steps").forEach(ol => { ol.hidden = ol.dataset.os !== os; });
   }
-  tabs.querySelector(`[data-os="${detected}"]`).insertAdjacentHTML("beforeend", '<span class="you">yours</span>');
   tabs.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) show(t.dataset.os); });
   tabs.addEventListener("keydown", e => {
     const list = [...tabs.querySelectorAll(".tab")]; const i = list.indexOf(document.activeElement);
     if (i < 0 || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
     const n = list[(i + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length]; n.focus(); show(n.dataset.os);
   });
-  show(detected);
-
-  // Collection installer: the newest "suite-*" release of the index repo, read from the GitHub API at load.
-  // Until the macOS package is notarized, Mac users are told how to open it.
-  const SUITE_NOTARIZED = false;
-  const SUITE_ASSET = { mac: [".pkg", "macOS 10.13+ · Apple Silicon and Intel"], win: [".exe", "Windows 10 and 11 · x64"], linux: [".tar.gz", "Linux · x86_64"] };
-  const OS_NAME = { mac: "macOS", win: "Windows", linux: "Linux" };
-  const MB = n => (n / 1048576).toFixed(0) + " MB";
-  let suiteChecked = false;
-  fetch("https://api.github.com/repos/epsilon-records/epsilon-plugins/releases?per_page=20")
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(list => {
-      suiteChecked = true;
-      const rel = list.find(r => !r.draft && /^suite-/.test(r.tag_name));
-      if (!rel) throw new Error("no suite release");
-      document.getElementById("suite-heading").textContent = "One installer, all fifteen plugins";
-      document.getElementById("download-intro").innerHTML = 'One installer puts any or all fifteen plugins in the right folders. Then rescan in your DAW; the <a href="install">install guides</a> show where to look.';
-      document.getElementById("suite-text").textContent = "Choose the plugins and formats you want; VST3, AU and CLAP are selected for you.";
-      const order = [detected, ...["mac", "win", "linux"].filter(o => o !== detected)];
-      const buttons = order.map(os => {
-        const a = rel.assets.find(x => x.name.endsWith(SUITE_ASSET[os][0])); if (!a) return "";
-        return `<a class="btn${os === detected ? " primary" : ""}" href="${a.browser_download_url}" title="${esc(SUITE_ASSET[os][1])}">${OS_NAME[os]}${os === detected ? " (yours)" : ""} · ${MB(a.size)}</a>`;
-      }).join("");
-      document.getElementById("suite-buttons").innerHTML = buttons;
-      const sums = rel.assets.find(x => x.name === "SHA256SUMS.txt");
-      document.getElementById("suite-meta").innerHTML = `Version ${esc(rel.tag_name.replace(/^suite-/, ""))} · <a href="${rel.html_url}" target="_blank" rel="noopener">release notes</a>` +
-        (sums ? ` · <a href="${sums.browser_download_url}">SHA-256 checksums</a>` : "");
-      if (!SUITE_NOTARIZED && detected === "mac")
-        document.getElementById("suite-text").innerHTML = 'Choose the plugins and formats you want; VST3, AU and CLAP are selected for you. Until the installer is notarized, macOS may say it cannot check it: open <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b> (<a href="install#macos">step by step</a>). The installed plugins need no further steps.';
-      if (detected === "win")
-        document.getElementById("suite-text").innerHTML = 'Choose the plugins and formats you want; VST3 and CLAP are selected for you. If Windows SmartScreen warns about an unknown publisher, click <b>More info › Run anyway</b> (<a href="install#windows">step by step</a>).';
-      if (detected === "linux")
-        document.getElementById("suite-text").textContent = "Unpack the archive and run ./install.sh to install every plugin for your user, or name the ones you want.";
-    })
-    .catch(() => {
-      document.getElementById("suite-text").innerHTML = suiteChecked
-        ? 'The collection installer is on its way. Until then, install from the individual zips below. Want to know when it is out? <a href="#news">The newsletter</a> says so first.'
-        : 'We could not check for the collection installer just now. Install from the individual zips below, or see the <a href="https://github.com/epsilon-records/epsilon-plugins/releases">releases page</a>.';
-      if (!suiteChecked)
-        document.getElementById("download-intro").innerHTML = 'Install each plugin from its own zip, then rescan in your DAW; the <a href="install">install guides</a> show where to look.';
-      document.getElementById("zips").open = true;
-    });
+  show(detected || "mac");
+  choose(detected);
 
   // Newsletter: the form is a plain HTML POST to Kit (no Kit script, no cookies from this page). Kit shows its
   // own confirmation page, emails the subscriber, and redirects to epsilonrecords.com/subscribed once they confirm.
