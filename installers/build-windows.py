@@ -99,7 +99,7 @@ Name: "{{group}}\\Install guides"; Filename: "https://plugins.epsilonrecords.com
 Name: "{{group}}\\Uninstall Epsilon Audio Suite"; Filename: "{{uninstallexe}}"
 
 [Messages]
-FinishedLabel=The plugins are installed. Rescan plugins in your DAW to find them under Epsilon Audio.
+FinishedLabel=The plugins are installed. Rescan plugins in your DAW to find them under Epsilon Audio. Before reverting to an older suite without license notices, uninstall this suite to avoid leaving mismatched notices.
 """
 iss_path = os.path.join(build, "suite.iss")
 with open(iss_path, "w", encoding="utf-8") as output:

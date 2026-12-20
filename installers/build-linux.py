@@ -3,7 +3,7 @@
 
     python3 installers/build-linux.py <suite version>     (after fetch.py linux-x64)
 """
-import os, shutil, stat, sys, tarfile
+import json, os, shutil, sys, tarfile
 
 from notices import suite_notices
 
@@ -14,6 +14,12 @@ name = f"Epsilon-Audio-Suite-{version}-linux-x64"
 root = os.path.join(here, "build", "out", name)
 shutil.rmtree(root, ignore_errors=True); os.makedirs(root)
 shutil.copyfile(suite_notices(stage), os.path.join(root, "LICENSES.txt"))
+# Retain the tag and notice hashes with each installed release.
+os.mkdir(os.path.join(root, "versions"))
+with open(os.path.join(stage, "..", "versions.json"), encoding="utf-8") as manifest:
+    for entry in json.load(manifest):
+        with open(os.path.join(root, "versions", entry["name"] + ".json"), "w") as record:
+            json.dump(entry, record, sort_keys=True)
 for plugin in sorted(os.listdir(stage)):
     shutil.copytree(os.path.join(stage, plugin), os.path.join(root, "plugins", plugin), symlinks=True)
 
@@ -38,13 +44,37 @@ for n in $names; do
   [ -d "$n" ] || { echo "no plugin called $n (have: $(ls | tr '\n' ' '))"; exit 1; }
   if [ $mode = install ]; then
     mkdir -p "$docs/$n"
-    cp "$n/LICENSE" "$n/THIRD-PARTY-NOTICES.txt" "$docs/$n/"
+    # A failed upgrade can leave formats from different releases installed.
+    # Publish a complete notice pair before copying any of the new binaries.
+    record="../versions/$n.json"
+    digest=$(sha256sum < "$record")
+    release="$docs/$n/release-${digest%% *}"
+    if [ -d "$release" ]; then
+      cmp "$record" "$release/version.json"
+      cmp "$n/LICENSE" "$release/LICENSE"
+      cmp "$n/THIRD-PARTY-NOTICES.txt" "$release/THIRD-PARTY-NOTICES.txt"
+    else
+      tmp=$(mktemp -d "$docs/$n/.notices.XXXXXXXX")
+      trap 'rm -rf "$tmp"' EXIT
+      cp "$record" "$tmp/version.json"
+      cp "$n/LICENSE" "$n/THIRD-PARTY-NOTICES.txt" "$tmp/"
+      chmod 755 "$tmp"
+      mv -T "$tmp" "$release"
+      trap - EXIT
+    fi
     rm -rf "$vst3/$n.vst3"; cp -R "$n/$n.vst3" "$vst3/"
     cp "$n/$n.clap" "$clap/"; cp "$n/$n-vst.so" "$vst/"
     echo "installed $n"
   else
+    rm -rf "$vst3/$n.vst3" "$clap/$n.clap" "$vst/$n-vst.so"
+    # set -e keeps every notice if any binary removal fails.
+    for release in "$docs/$n"/release-*; do
+      [ -f "$release/version.json" ] || continue
+      rm -f "$release/LICENSE" "$release/THIRD-PARTY-NOTICES.txt" "$release/version.json"
+      rmdir "$release"
+    done
     rm -f "$docs/$n/LICENSE" "$docs/$n/THIRD-PARTY-NOTICES.txt"
-    rm -rf "$vst3/$n.vst3" "$clap/$n.clap" "$vst/$n-vst.so"; echo "removed $n"
+    echo "removed $n"
   fi
 done
 echo "Done. Rescan plugins in your DAW. Manuals: $(pwd)/<plugin>/<plugin>-Manual.html"
