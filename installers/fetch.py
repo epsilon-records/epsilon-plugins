@@ -25,6 +25,9 @@ def get(url, accept="application/vnd.github+json"):
 
 # Bound prefix storage before constructing any tuples for a member.
 MAX_ZIP_DEPTH = 64
+WINDOWS_DEVICES = {"con", "prn", "aux", "nul", "conin$", "conout$"} | {
+    prefix + digit for prefix in ("com", "lpt") for digit in "123456789¹²³"
+}
 
 
 def validate_paths(archive, platform):
@@ -37,6 +40,8 @@ def validate_paths(archive, platform):
         if part in ("", ".", "..") or (windows and (
                 part.endswith((" ", ".")) or any(c in part for c in ':<>|"?*\\'))):
             sys.exit(f"Ambiguous ZIP path component: {part!r}")
+        if windows and part.partition(".")[0].rstrip(" ").casefold() in WINDOWS_DEVICES:
+            sys.exit(f"Reserved Windows ZIP device name: {part!r}")
         if mac:
             part = unicodedata.normalize("NFD", part)
         return part.casefold() if windows or mac else part

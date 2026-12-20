@@ -39,13 +39,34 @@ names=""
 for a in "$@"; do case "$a" in --*) ;; *) names="$names $a";; esac; done
 [ -n "$names" ] || names="$(ls)"
 # Lock the stable scope directory through both binary and notice changes.
-mkdir -p "$docs"
-exec 9<"$docs"
-flock -n 9 || { echo "Cannot lock $docs for installation or removal" >&2; exit 1; }
+if [ "$scope" = system ]; then
+  # The documentation is public. Keep the system lock under a private
+  # directory in /run so readers cannot hold it across a system upgrade.
+  lock=/run/epsilon-audio-installer
+  mkdir -m 700 "$lock" 2>/dev/null || {
+    [ -d "$lock" ] && [ ! -L "$lock" ] && [ "$(stat -c '%u:%a' "$lock")" = "$(id -u):700" ] ||
+      { echo "Invalid system lock directory: $lock" >&2; exit 1; }
+  }
+else
+  lock=$docs
+  mkdir -p "$lock"
+fi
+exec 9<"$lock"
+flock -n 9 || { echo "Cannot lock $lock for installation or removal" >&2; exit 1; }
+
+clean_retired() {
+  for dir in "$docs/$n"/.removing.????????; do
+    [ -d "$dir" ] && [ ! -L "$dir" ] || continue
+    rm -f "$dir/LICENSE" "$dir/THIRD-PARTY-NOTICES.txt" "$dir/version.json"
+    rmdir "$dir"
+  done
+}
 mkdir -p "$vst3" "$clap" "$vst"
 for n in $names; do
   case "$n" in *[!A-Za-z0-9_-]*) echo "invalid plugin name"; exit 1;; esac
   [ -d "$n" ] || { echo "no plugin called $n (have: $(ls | tr '\n' ' '))"; exit 1; }
+  # A previous removal may have stopped after moving the notice directory.
+  clean_retired
   if [ $mode = install ]; then
     mkdir -p "$docs/$n"
     # A failed upgrade can leave formats from different releases installed.
@@ -83,9 +104,8 @@ for n in $names; do
       # An interruption can only leave an inactive cleanup directory.
       retired=$(mktemp -d "$docs/$n/.removing.XXXXXXXX")
       mv -T "$release" "$retired"
-      rm -f "$retired/LICENSE" "$retired/THIRD-PARTY-NOTICES.txt" "$retired/version.json"
-      rmdir "$retired"
     done
+    clean_retired
     rm -f "$docs/$n/LICENSE" "$docs/$n/THIRD-PARTY-NOTICES.txt"
     echo "removed $n"
   fi

@@ -82,6 +82,8 @@ Each plugin's **Releases** page also has three zips, plus `SHA256SUMS.txt`:
 
 ### Install
 
+For a fresh ZIP install, keep the license and third-party notices for that exact release. If the suite already manages the same files on Windows or in your Linux user folders, use the suite to upgrade. To switch to ZIPs, uninstall the suite-managed copies first. Copying binaries over them leaves the old notices behind.
+
 | Platform | Copy | To |
 |---|---|---|
 | macOS | `.vst3` / `.component` / `.clap` | `~/Library/Audio/Plug-Ins/VST3` / `Components` / `CLAP` |

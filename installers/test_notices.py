@@ -55,7 +55,9 @@ class Notices(unittest.TestCase):
         shutil.copyfile(Path(__file__).with_name(script.name), script)
         (self.build / "plugins.json").write_text(json.dumps({"plugins": [{"name": "Mica"}]}))
         installed = {}
-        for tag, selected in [("v1", ("vst3", "clap", "vst2")), ("v2", ("clap",))]:
+        destinations = {}
+        for tag, selected in [("v1", ("vst3", "clap", "vst2")), ("v2", ("clap",)),
+                              ("v3", ("vst3", "clap", "vst2"))]:
             for file in FILES:
                 (src / file).write_text(tag + file)
             notices = stage_notices(src, "Mica", tag, "fixture.zip", "")
@@ -75,14 +77,20 @@ class Notices(unittest.TestCase):
                 for line in component:
                     self.assertIn("overwritereadonly", line.split("Flags: ")[1].split())
             for fmt in selected:
+                # A locked binary may be skipped even though Setup processes
+                # every notice entry. Keep the prior release available too.
+                pair = [line for line in entries if rf"Components: mica\{fmt};" in line]
+                dest = pair[0].split('DestDir: "')[1].split('"')[0]
+                self.assertTrue(dest.startswith(rf"{{app}}\Licenses\Mica\{fmt}\release-{tag}-"))
+                destinations[fmt, tag] = dest
                 for file in FILES:
-                    dest = rf"{{app}}\Licenses\Mica\{fmt}"
                     self.assertIn(rf'Source: "{src}\{file}"; DestDir: "{dest}"; '
-                                  rf'Components: mica\{fmt}; Flags: ignoreversion overwritereadonly', entries)
+                                  rf'Components: mica\{fmt}; Flags: ignoreversion overwritereadonly', pair)
                     installed[dest, file] = (src / file).read_text()
-        for fmt, tag in [("vst3", "v1"), ("clap", "v2"), ("vst2", "v1")]:
+        self.assertEqual(len(set(destinations.values())), 7)
+        for (fmt, tag), dest in destinations.items():
             for file in FILES:
-                self.assertEqual(installed[rf"{{app}}\Licenses\Mica\{fmt}", file], tag + file)
+                self.assertEqual(installed[dest, file], tag + file)
 
     def test_mixed_and_tampered(self):
         old = self.legacy()

@@ -151,9 +151,55 @@ exec /bin/rm "$@"
         self.assertFalse(list(self.docs.glob("release-*")))
         self.assertFalse((self.home / ".clap/Mica.clap").exists())
         self.install(script)
+        self.assertFalse(list(self.docs.glob(".removing.*")))
         active, = self.docs.glob("release-*")
         self.assertEqual((active / "LICENSE").read_text(), "v1LICENSE")
         self.assertTrue((self.home / ".clap/Mica.clap").is_file())
+
+    @unittest.skipUnless(sys.platform == "linux", "needs Linux installer")
+    def test_cleanup_retry_targets_only_retired_notices(self):
+        script = self.package("v1")
+        self.install(script)
+        retired = self.docs / ".removing.abc12345"
+        retired.mkdir()
+        (retired / "LICENSE").write_text("old")
+        other = self.root / "other"
+        other.mkdir()
+        (other / "LICENSE").write_text("keep")
+        (self.docs / ".removing.abcdefgh").symlink_to(other)
+        self.install(script, "--uninstall")
+        self.assertFalse(retired.exists())
+        self.assertEqual((other / "LICENSE").read_text(), "keep")
+
+    @unittest.skipUnless(sys.platform == "linux", "needs Linux flock")
+    def test_system_lock_is_private_and_independent_of_public_docs(self):
+        import fcntl
+        script = self.package("v1")
+        # Redirect all system paths into the fixture; no privilege changes.
+        run = self.root / "run"
+        run.mkdir()
+        local = self.root / "local"
+        text = script.read_text().replace("/usr/local/", str(local) + "/")
+        self.assertIn("/run/epsilon-audio", text)
+        script.write_text(text.replace("/run/epsilon-audio", str(run / "epsilon-audio")))
+        docs = local / "share/doc/epsilon-audio"
+        docs.mkdir(parents=True)
+        fd = os.open(docs, os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            self.install(script, "--system")
+        finally:
+            os.close(fd)
+        lock, = run.iterdir()
+        self.assertEqual(lock.stat().st_mode & 0o777, 0o700)
+        fd = os.open(lock, os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            self.install(script, "--system", "--uninstall", success=False)
+            self.assertTrue((local / "lib/clap/Mica.clap").exists())
+        finally:
+            os.close(fd)
+        self.install(script, "--system", "--uninstall")
 
     def test_collisions_stop_before_extraction(self):
         (self.root / "plugins.json").write_text(json.dumps({"plugins": [
@@ -161,6 +207,9 @@ exec /bin/rm "$@"
         ]}))
         for platform, alias in [("linux-x64", "./LICENSE"), ("linux-x64", "linux-x64/LICENSE"),
                                 ("linux-x64", "../LICENSE"), ("windows-x64", "license."),
+                                ("windows-x64", "nUl.txt"), ("windows-x64", "aux/data"),
+                                ("windows-x64", "LPT¹.dat"), ("windows-x64", "x/COM9 .txt"),
+                                ("windows-x64", "PRN"), ("windows-x64", "CON.log"),
                                 ("macos-universal", "License"), ("linux-x64", "a/" * 64 + "leaf")]:
             with self.subTest(alias=alias):
                 data = io.BytesIO()

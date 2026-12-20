@@ -10,9 +10,9 @@ available under the "Full" type or by ticking it. Install locations are the stan
   VST2  C:\\Program Files\\Steinberg\\VSTPlugins    Manuals  C:\\Program Files\\Epsilon Audio\\Manuals
 The installer is unsigned until a code-signing certificate is added (Windows SmartScreen will warn).
 """
-import json, os, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 
-from notices import FILES, suite_notices
+from notices import FILES, digest, suite_notices
 
 here = os.path.dirname(os.path.abspath(__file__))
 version = sys.argv[1]
@@ -24,17 +24,22 @@ with open(os.path.join(here, "..", "plugins.json"), encoding="utf-8") as source:
 catalog = [p["name"] for p in plugins]
 summaries = {p["name"]: p.get("subtitle", "") for p in plugins}
 with open(os.path.join(build, "versions.json"), encoding="utf-8") as source:
-    versions = {v["name"]: v["tag"] for v in json.load(source)}
+    records = {v["name"]: v for v in json.load(source)}
+versions = {name: record["tag"] for name, record in records.items()}
 names = [n for n in catalog if os.path.isdir(os.path.join(stage, n))]
 
 def q(s): return s.replace('"', "'")
 
 comps, files = [], []
 
-# A partial upgrade must retain the notices for deselected formats.
+# Setup can skip a locked binary and still process subsequent notice entries.
+# Keep earlier pairs, even if an upstream release reuses a tag.
 def add_notices(src, n, k, fmt):
+    label = re.sub(r"[^A-Za-z0-9._-]", "_", versions[n])[:32]
+    fingerprint = digest(json.dumps(records[n], sort_keys=True).encode("utf-8"))
+    release = f"release-{label}-{fingerprint}"
     for file in FILES:
-        files.append(f'Source: "{src}\\{file}"; DestDir: "{{app}}\\Licenses\\{n}\\{fmt}"; Components: {k}\\{fmt}; Flags: ignoreversion overwritereadonly')
+        files.append(f'Source: "{src}\\{file}"; DestDir: "{{app}}\\Licenses\\{n}\\{fmt}\\{release}"; Components: {k}\\{fmt}; Flags: ignoreversion overwritereadonly')
 
 for n in names:
     k = n.lower(); src = os.path.join(stage, n)
