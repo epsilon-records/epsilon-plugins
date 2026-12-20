@@ -11,6 +11,31 @@ const data = JSON.parse(readFileSync("plugins.json", "utf8"));
 const display = JSON.parse(readFileSync("scripts/catalogue-display.json", "utf8"));
 const SITE = "https://plugins.epsilonrecords.com";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+import { downloads, systems } from "./downloads.mjs";
+const release = downloads();
+function links(name = "") {
+  const options = Object.entries(systems).map(([id, [, , label]]) =>
+    `<option value="${id}">${label}</option>`).join("");
+  const buttons = Object.entries(systems).map(([id, [platform, suffix, label]]) => {
+    const file = name ? `${name}-VST3-${platform}.zip` : `Epsilon-Audio-Suite-${release.version}-${suffix}`;
+    const text = name ? "VST3 ZIP" : "Download all 15 VST3s";
+    return `<a class="btn primary" data-system="${id}" href="${release.url}${file}" aria-label="${text} · ${label}${name ? " · " + name : ""}">${text} · ${label}</a>`;
+  }).join("\n");
+  return `<div class="downloads">${name ? "" : '<span class="platform-note" hidden>Choose the computer you make music on.</span>'}<select hidden aria-label="Platform for all downloads · ${name || "suite"}"><option value="">All platforms</option>${options}</select>${buttons}</div>`;
+}
+const hero = release ? links() : '<a class="btn btn-primary btn-lg" href="#download">Download the plugins</a>';
+const suite = release ? `<h3>Install all 15 VST3s</h3>
+        <p>Choose your computer’s platform. Open the macOS package or Windows installer with administrator access. On Linux, unpack the archive and run <code>./install.sh</code> as your user.</p>
+        ${links()}
+        <p>For other formats, choose Customize on macOS, Full or Custom on Windows, or run <code>./install.sh --all-formats</code> on Linux.</p>
+        <p class="meta">Suite ${release.version} · <a href="${release.url}SHA256SUMS.txt">SHA-256 checksums for all downloads</a></p>`
+  : '<h3>Individual downloads</h3><p>Choose a plugin on <a href="#plugins">its card</a> and select the ZIP for your computer on the release page.</p>';
+between("site/index.html", "<!-- generated:hero -->", "<!-- /generated:hero -->", hero + "\n");
+between("site/index.html", "<!-- generated:suite -->", "<!-- /generated:suite -->", suite + "\n");
+between("site/install.html", "<!-- generated:availability -->", "<!-- /generated:availability -->",
+  (release ? 'Get the <a href="/#download">suite installer</a> for all 15 VST3s. For individual ZIPs, use the folders below.'
+  : 'The suite is in preparation. For now, unpack each <a href="/#plugins">plugin download</a> and copy the files into these folders.') + "\n");
+
 const taskName = Object.fromEntries(data.tasks.map(t => [t.id, t]));
 const OS = { "macos-universal": "macOS (Apple Silicon and Intel)", "windows-x64": "Windows (x64)", "linux-x64": "Linux (x64)" };
 
@@ -218,7 +243,7 @@ const card = (p, i) => {
 ${x.midi ? `          <dt>MIDI</dt><dd>${esc(x.midi)}</dd>\n` : ""}${x.sidechain ? `          <dt>Sidechain</dt><dd>${esc(x.sidechain)}</dd>\n` : ""}          <dt>CLAP ID</dt><dd><code>${esc(p.clap_id)}</code></dd>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#download">Download</a>
+${release ? "          " + links(p.name) + "\n" : ""}          <a class="btn${release ? "" : " primary"}" href="${esc(p.releases)}" aria-label="${release ? "All formats" : "Download"} · ${esc(p.name)}">${release ? "All formats" : "Download"}</a>
           <a class="btn" href="${esc(p.repo)}/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a>
           <a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">Source</a>
         </div>
@@ -245,7 +270,7 @@ const stepsFor = (os, o) => {
   const extra = o.extra;
   const code = extra.command ? extra.command.replace("{names}", names) : "";
   return `        <ol class="steps" id="steps-${os}" data-os="${os}" aria-label="${esc(o.label)}">
-          <li><div><h3>Download the ${esc(o.zip)} zip</h3><p>From the plugin's Releases page. It contains:</p><div class="formats">${formats.map(f => `<span class="fmt">${esc(f)}</span>`).join("")}</div></div></li>
+          <li><div><h3>Download the ${esc(o.zip)} zip</h3><p>Visit the plugin release page for the complete ZIP. Copy only the formats you need.</p><div class="formats">${formats.map(f => `<span class="fmt">${esc(f)}</span>`).join("")}</div></div></li>
           <li><div><h3>Copy each format to its folder</h3>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Where each ${esc(o.label)} plugin format lives"><table class="paths"><thead><tr><th>Format</th><th>File</th><th>Folder</th></tr></thead><tbody>
 ${o.rows.map(r => `              <tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td><code>${esc(r[2])}</code></td></tr>`).join("\n")}
