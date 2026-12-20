@@ -68,11 +68,17 @@ class Notices(unittest.TestCase):
             lines = (build / "suite.iss").read_text(encoding="utf-8").splitlines()
             entries = [line for line in lines if r"{app}\Licenses" in line]
             self.assertEqual(len(entries), 3 * len(FILES))
+            for fmt in ("vst3", "clap", "vst2"):
+                component = [line for line in lines if rf"Components: mica\{fmt};" in line]
+                self.assertEqual(len(component), 3)
+                self.assertNotIn(r"{app}\Licenses", component[0])
+                for line in component:
+                    self.assertIn("overwritereadonly", line.split("Flags: ")[1].split())
             for fmt in selected:
                 for file in FILES:
                     dest = rf"{{app}}\Licenses\Mica\{fmt}"
                     self.assertIn(rf'Source: "{src}\{file}"; DestDir: "{dest}"; '
-                                  rf'Components: mica\{fmt}; Flags: ignoreversion', entries)
+                                  rf'Components: mica\{fmt}; Flags: ignoreversion overwritereadonly', entries)
                     installed[dest, file] = (src / file).read_text()
         for fmt, tag in [("vst3", "v1"), ("clap", "v2"), ("vst2", "v1")]:
             for file in FILES:

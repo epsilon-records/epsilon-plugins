@@ -23,6 +23,10 @@ def get(url, accept="application/vnd.github+json"):
     if token: req.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req) as r: return r.read()
 
+# Bound prefix storage before constructing any tuples for a member.
+MAX_ZIP_DEPTH = 64
+
+
 def validate_paths(archive, platform):
     # Reject ambiguous spellings instead of allowing extractall to rewrite
     # them. Check both the extracted tree and the flattened staging tree.
@@ -48,7 +52,10 @@ def validate_paths(archive, platform):
     extracted, staged, entries = {}, {}, set()
     roots = {}
     for entry in archive.infolist():
-        parts = tuple(key(part) for part in entry.filename.removesuffix("/").split("/"))
+        path = entry.filename.removesuffix("/")
+        if path.count("/") >= MAX_ZIP_DEPTH:
+            sys.exit(f"ZIP path exceeds {MAX_ZIP_DEPTH} components")
+        parts = tuple(key(part) for part in path.split("/"))
         if parts in entries:
             sys.exit(f"Duplicate ZIP entry: {entry.filename}")
         entries.add(parts)

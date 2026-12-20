@@ -38,6 +38,10 @@ else docs="$HOME/.local/share/doc/epsilon-audio"; vst3="$HOME/.vst3"; clap="$HOM
 names=""
 for a in "$@"; do case "$a" in --*) ;; *) names="$names $a";; esac; done
 [ -n "$names" ] || names="$(ls)"
+# Lock the stable scope directory through both binary and notice changes.
+mkdir -p "$docs"
+exec 9<"$docs"
+flock -n 9 || { echo "Cannot lock $docs for installation or removal" >&2; exit 1; }
 mkdir -p "$vst3" "$clap" "$vst"
 for n in $names; do
   case "$n" in *[!A-Za-z0-9_-]*) echo "invalid plugin name"; exit 1;; esac
@@ -49,6 +53,11 @@ for n in $names; do
     record="../versions/$n.json"
     digest=$(sha256sum < "$record")
     release="$docs/$n/release-${digest%% *}"
+    # Older uninstallers could strand an empty directory after removing
+    # version.json. Never discard an existing notice to repair that case.
+    if [ -d "$release" ] && [ ! -e "$release/version.json" ]; then
+      rmdir "$release"
+    fi
     if [ -d "$release" ]; then
       cmp "$record" "$release/version.json"
       cmp "$n/LICENSE" "$release/LICENSE"
@@ -70,8 +79,12 @@ for n in $names; do
     # set -e keeps every notice if any binary removal fails.
     for release in "$docs/$n"/release-*; do
       [ -f "$release/version.json" ] || continue
-      rm -f "$release/LICENSE" "$release/THIRD-PARTY-NOTICES.txt" "$release/version.json"
-      rmdir "$release"
+      # Retire the entire record atomically before deleting any file.
+      # An interruption can only leave an inactive cleanup directory.
+      retired=$(mktemp -d "$docs/$n/.removing.XXXXXXXX")
+      mv -T "$release" "$retired"
+      rm -f "$retired/LICENSE" "$retired/THIRD-PARTY-NOTICES.txt" "$retired/version.json"
+      rmdir "$retired"
     done
     rm -f "$docs/$n/LICENSE" "$docs/$n/THIRD-PARTY-NOTICES.txt"
     echo "removed $n"
@@ -82,7 +95,7 @@ echo "Done. Rescan plugins in your DAW. Manuals: $(pwd)/<plugin>/<plugin>-Manual
 path = os.path.join(root, "install.sh"); open(path, "w").write(script)
 os.chmod(path, 0o755)
 open(os.path.join(root, "README.txt"), "w").write(
-    f"Epsilon Audio Suite {version} for Linux (x86_64)\n\nRun ./install.sh to install every plugin for your user,\n"
+    f"Epsilon Audio Suite {version} for Linux (x86_64)\n\nRun ./install.sh to install every plugin for your user (requires flock),\n"
     "./install.sh Obsidian Mica to install some, or sudo ./install.sh --system for all users.\n"
     "./install.sh --uninstall removes them. See LICENSES.txt for each bundled version and its notices.\n")
 tgz = os.path.join(here, "build", "out", name + ".tar.gz")

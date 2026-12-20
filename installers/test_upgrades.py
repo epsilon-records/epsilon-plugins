@@ -49,7 +49,7 @@ class InstallerTests(unittest.TestCase):
 
     def install(self, script, *args, success=True):
         result = subprocess.run([script, *args, "Mica"], env=dict(os.environ, HOME=str(self.home)),
-                                capture_output=True, text=True)
+                                capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode == 0, success, result.stderr)
 
     def releases(self):
@@ -94,13 +94,74 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse(self.releases())
         self.assertFalse((folder / "Mica.clap").exists())
 
+    @unittest.skipUnless(sys.platform == "linux", "needs Linux flock")
+    def test_overlap_fails_before_mutating_the_same_scope(self):
+        import fcntl
+        old = self.package("v1")
+        new = self.package("v2")
+        self.install(old)
+        fd = os.open(self.docs.parent, os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            self.install(new, success=False)
+            self.install(old, "--uninstall", success=False)
+            self.assertEqual(self.releases(), {"v1"})
+            self.assertEqual((self.home / ".clap/Mica.clap").read_text(), "v1Mica.clap")
+        finally:
+            os.close(fd)
+        self.install(new)
+        self.assertEqual(self.releases(), {"v1", "v2"})
+
+    @unittest.skipUnless(sys.platform == "linux", "needs Linux installer")
+    def test_reinstall_after_interrupted_cleanup(self):
+        script = self.package("v1")
+        self.install(script)
+        release, = self.docs.glob("release-*")
+        self.install(script, "--uninstall")
+        # A previous installer stopped after deleting the files but before rmdir.
+        release.mkdir()
+        self.install(script)
+        self.assertEqual(self.releases(), {"v1"})
+        self.assertTrue((release / "version.json").is_file())
+        (release / "LICENSE").write_text("different")
+        self.install(script, success=False)
+        self.assertEqual((release / "LICENSE").read_text(), "different")
+
+    @unittest.skipUnless(sys.platform == "linux", "needs Linux installer")
+    def test_interruption_after_retiring_release(self):
+        script = self.package("v1")
+        self.install(script)
+        # Interrupt cleanup at the first notice deletion after binary removal.
+        shim = self.root / "rm"
+        shim.write_text("""#!/bin/sh
+case "$2" in
+  */.removing.*/LICENSE)
+    flock -n "$PROBE" true && exit 99
+    touch "$MARKER"
+    exit 1 ;;
+esac
+exec /bin/rm "$@"
+""")
+        shim.chmod(0o755)
+        marker = self.root / "locked-during-cleanup"
+        with patch.dict(os.environ, PATH=str(self.root) + os.pathsep + os.environ["PATH"],
+                        PROBE=str(self.docs.parent), MARKER=str(marker)):
+            self.install(script, "--uninstall", success=False)
+        self.assertTrue(marker.exists())
+        self.assertFalse(list(self.docs.glob("release-*")))
+        self.assertFalse((self.home / ".clap/Mica.clap").exists())
+        self.install(script)
+        active, = self.docs.glob("release-*")
+        self.assertEqual((active / "LICENSE").read_text(), "v1LICENSE")
+        self.assertTrue((self.home / ".clap/Mica.clap").is_file())
+
     def test_collisions_stop_before_extraction(self):
         (self.root / "plugins.json").write_text(json.dumps({"plugins": [
             {"name": "Mica", "repo": "https://github.com/epsilon-records/mica"}
         ]}))
         for platform, alias in [("linux-x64", "./LICENSE"), ("linux-x64", "linux-x64/LICENSE"),
                                 ("linux-x64", "../LICENSE"), ("windows-x64", "license."),
-                                ("macos-universal", "License")]:
+                                ("macos-universal", "License"), ("linux-x64", "a/" * 64 + "leaf")]:
             with self.subTest(alias=alias):
                 data = io.BytesIO()
                 with zipfile.ZipFile(data, "w") as archive:

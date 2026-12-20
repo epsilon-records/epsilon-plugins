@@ -34,23 +34,23 @@ comps, files = [], []
 # A partial upgrade must retain the notices for deselected formats.
 def add_notices(src, n, k, fmt):
     for file in FILES:
-        files.append(f'Source: "{src}\\{file}"; DestDir: "{{app}}\\Licenses\\{n}\\{fmt}"; Components: {k}\\{fmt}; Flags: ignoreversion')
+        files.append(f'Source: "{src}\\{file}"; DestDir: "{{app}}\\Licenses\\{n}\\{fmt}"; Components: {k}\\{fmt}; Flags: ignoreversion overwritereadonly')
 
 for n in names:
     k = n.lower(); src = os.path.join(stage, n)
     comps.append(f'Name: "{k}"; Description: "{q(n)} {versions.get(n, "").lstrip("v")}, {q(summaries.get(n, "")).lower()}"; Types: full recommended custom')
     if os.path.isdir(os.path.join(src, n + ".vst3")):
-        add_notices(src, n, k, "vst3")
         comps.append(f'Name: "{k}\\vst3"; Description: "VST3"; Types: full recommended custom')
-        files.append(f'Source: "{src}\\{n}.vst3\\*"; DestDir: "{{commoncf64}}\\VST3\\{n}.vst3"; Components: {k}\\vst3; Flags: ignoreversion recursesubdirs createallsubdirs')
+        files.append(f'Source: "{src}\\{n}.vst3\\*"; DestDir: "{{commoncf64}}\\VST3\\{n}.vst3"; Components: {k}\\vst3; Flags: ignoreversion overwritereadonly recursesubdirs createallsubdirs')
+        add_notices(src, n, k, "vst3")
     if os.path.exists(os.path.join(src, n + ".clap")):
-        add_notices(src, n, k, "clap")
         comps.append(f'Name: "{k}\\clap"; Description: "CLAP"; Types: full recommended custom')
-        files.append(f'Source: "{src}\\{n}.clap"; DestDir: "{{commoncf64}}\\CLAP"; Components: {k}\\clap; Flags: ignoreversion')
+        files.append(f'Source: "{src}\\{n}.clap"; DestDir: "{{commoncf64}}\\CLAP"; Components: {k}\\clap; Flags: ignoreversion overwritereadonly')
+        add_notices(src, n, k, "clap")
     if os.path.exists(os.path.join(src, n + "-vst.dll")):
-        add_notices(src, n, k, "vst2")
         comps.append(f'Name: "{k}\\vst2"; Description: "VST2 (older hosts)"; Types: full')
-        files.append(f'Source: "{src}\\{n}-vst.dll"; DestDir: "{{commonpf64}}\\Steinberg\\VSTPlugins"; DestName: "{n}.dll"; Components: {k}\\vst2; Flags: ignoreversion')
+        files.append(f'Source: "{src}\\{n}-vst.dll"; DestDir: "{{commonpf64}}\\Steinberg\\VSTPlugins"; DestName: "{n}.dll"; Components: {k}\\vst2; Flags: ignoreversion overwritereadonly')
+        add_notices(src, n, k, "vst2")
     if os.path.exists(os.path.join(src, n + "-Manual.html")):
         files.append(f'Source: "{src}\\{n}-Manual.html"; DestDir: "{{app}}\\Manuals"; Components: {k}; Flags: ignoreversion')
 
