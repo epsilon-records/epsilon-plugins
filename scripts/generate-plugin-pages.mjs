@@ -277,7 +277,7 @@ between("site/index.html", "<!-- generated:install -->", "<!-- /generated:instal
     return line.replace(/"license": "[^"]+"/, `"license": "${licenseUrl(p)}"`);
   });
   const u = licensed.replace(/(id="preset-total">)\d+(<)/, `$1${total}$2`);
-  if (u === t && !t.includes(`id="preset-total">${total}<`)) throw new Error("preset-total not found");
+  if (u === licensed && !licensed.includes(`id="preset-total">${total}<`)) throw new Error("preset-total not found");
   writeFileSync("site/index.html", u);
 }
 console.log(`wrote ${data.plugins.length} pages`);

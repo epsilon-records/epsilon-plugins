@@ -21,6 +21,8 @@ Each plugin row also records the exact release_tag and its own license identifie
 ```json
 {
   "name": "Slate",
+  "release_tag": "v2.1",
+  "license": "MIT",
   "subtitle": "Gate and expander",
   "repo": "https://github.com/epsilon-records/slate",
   "releases": "https://github.com/epsilon-records/slate/releases/latest",
