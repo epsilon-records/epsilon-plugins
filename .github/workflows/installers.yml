@@ -104,16 +104,20 @@ jobs:
           n=$(ls -d "$RUNNER_TEMP/expanded"/*.pkg | wc -l | tr -d ' ')
           echo "::notice::$(basename "$pkg"): $n component packages, $(du -h "$pkg" | cut -f1)"
           sudo installer -pkg "$pkg" -target /
-          for f in VST3:vst3; do
-            c=$(ls -d /Library/Audio/Plug-Ins/${f%%:*}/*.${f##*:} 2>/dev/null | grep -c -E "$(python3 -c "import json;print('|'.join(p['name'] for p in json.load(open('plugins.json'))['plugins']))")" || true)
-            echo "::notice::default install: $c ${f%%:*} bundles"; [ "$c" -eq 15 ] || { echo "::error::expected 15 ${f%%:*} bundles"; exit 1; }
-          done
-          [ ! -e /Library/Audio/Plug-Ins/VST/Obsidian.vst ] || { echo "::error::VST2 should be off by default"; exit 1; }
+          python3 - <<'PYTHON'
+          import json, pathlib
+          base = pathlib.Path("/Library/Audio/Plug-Ins")
+          for item in json.load(open("plugins.json"))["plugins"]:
+              n = item["name"]
+              assert (base / "VST3" / (n+".vst3") / "Contents/MacOS" / n).is_file()
+              for folder, ext in [("CLAP", ".clap"), ("Components", ".component"), ("VST", ".vst")]:
+                  assert not (base / folder / (n+ext)).exists()
+          PYTHON
+          sudo touch /Library/Audio/Plug-Ins/VST3/KeepMe.txt
+          sudo installer -pkg "$pkg" -target /
+          test -f /Library/Audio/Plug-Ins/VST3/KeepMe.txt
           ls "/Library/Documentation/Epsilon Audio" | head -3
           xattr -lr /Library/Audio/Plug-Ins/VST3/Obsidian.vst3 | grep -q quarantine && { echo "::error::installed plugin is quarantined"; exit 1; } || true
-          for f in Components/Obsidian.component CLAP/Obsidian.clap; do
-            test ! -e "/Library/Audio/Plug-Ins/$f"
-          done
       - uses: actions/upload-artifact@v7
         with:
           name: suite-macos
@@ -137,7 +141,7 @@ jobs:
         run: |
           $exe = Get-ChildItem installers/build/out/*.exe | Select-Object -First 1
           Write-Host "::notice::$($exe.Name): $([math]::Round($exe.Length / 1MB)) MB"
-          $p = Start-Process -FilePath $exe.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TYPE=recommended','/LOG=install.log' -Wait -PassThru
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LOG=install.log' -Wait -PassThru
           if ($p.ExitCode -ne 0) { Get-Content install.log -Tail 30; throw "installer exit $($p.ExitCode)" }
           $vst3 = (Get-ChildItem "C:\Program Files\Common Files\VST3" -Directory -Filter *.vst3).Count
           foreach ($plugin in (Get-Content plugins.json -Raw | ConvertFrom-Json).plugins) {
@@ -148,10 +152,15 @@ jobs:
           Write-Host "::notice::default install: $vst3 VST3"
           if ($vst3 -lt 15 -or (Test-Path "C:\Program Files\Common Files\CLAP\Obsidian.clap")) { throw "expected VST3 only" }
           if (Test-Path "C:\Program Files\Steinberg\VSTPlugins\Obsidian.dll") { throw "VST2 should be off by default" }
+          $keep = "C:\Program Files\Common Files\VST3\KeepMe.txt"
+          New-Item -ItemType File -Path $keep
+          $again = Start-Process -FilePath $exe.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($again.ExitCode -ne 0 -or !(Test-Path $keep)) { throw "reinstall failed" }
           $un = Get-ChildItem "C:\Program Files\Epsilon Audio\unins*.exe" | Select-Object -First 1
           Start-Process -FilePath $un.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES' -Wait
           Start-Sleep -Seconds 3
           if (Test-Path "C:\Program Files\Common Files\VST3\Obsidian.vst3") { throw "uninstall left Obsidian.vst3" }
+          if (!(Test-Path $keep)) { throw "unrelated file removed" }
           Write-Host "::notice::uninstall removed the plugins"
       - uses: actions/upload-artifact@v7
         with:
