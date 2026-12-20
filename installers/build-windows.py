@@ -4,7 +4,7 @@
     python3 installers/build-windows.py <suite version>     (after fetch.py windows-x64)
 
 Writes build/windows-x64/suite.iss and, when Inno Setup's ISCC.exe is found (Windows), compiles it to
-build/out/Epsilon-Audio-Suite-<version>-windows-x64.exe. VST3 and CLAP are selected by default, VST2 is
+build/out/Epsilon-Audio-Suite-<version>-windows-x64.exe. VST3 is selected by default. CLAP and VST2 are
 available under the "Full" type or by ticking it. Install locations are the standard shared folders:
   VST3  C:\\Program Files\\Common Files\\VST3      CLAP  C:\\Program Files\\Common Files\\CLAP
   VST2  C:\\Program Files\\Steinberg\\VSTPlugins    Manuals  C:\\Program Files\\Epsilon Audio\\Manuals
@@ -45,7 +45,7 @@ for n in names:
         files.append(f'Source: "{src}\\{n}.vst3\\*"; DestDir: "{{commoncf64}}\\VST3\\{n}.vst3"; Components: {k}\\vst3; Flags: ignoreversion recursesubdirs createallsubdirs')
     if os.path.exists(os.path.join(src, n + ".clap")):
         add_notices(src, n, k, "clap")
-        comps.append(f'Name: "{k}\\clap"; Description: "CLAP"; Types: full recommended custom')
+        comps.append(f'Name: "{k}\\clap"; Description: "CLAP"; Types: full')
         files.append(f'Source: "{src}\\{n}.clap"; DestDir: "{{commoncf64}}\\CLAP"; Components: {k}\\clap; Flags: ignoreversion')
     if os.path.exists(os.path.join(src, n + "-vst.dll")):
         add_notices(src, n, k, "vst2")
@@ -79,11 +79,12 @@ SolidCompression=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
+UsePreviousSetupType=no
 WizardStyle=modern
 UninstallDisplayName=Epsilon Audio Suite
 
 [Types]
-Name: "recommended"; Description: "VST3 and CLAP (recommended)"
+Name: "recommended"; Description: "VST3 (recommended)"
 Name: "full"; Description: "Everything, including VST2"
 Name: "custom"; Description: "Choose plugins and formats"; Flags: iscustom
 

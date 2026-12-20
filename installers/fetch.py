@@ -28,20 +28,23 @@ versions = []
 for p in catalog["plugins"]:
     name = p["name"]; repo = p["repo"].rstrip("/").split("github.com/")[1]
     rel = json.loads(get(f"https://api.github.com/repos/{repo}/releases/latest"))
+    if rel["draft"] or rel["prerelease"] or rel["tag_name"] != p.get("release_tag", rel["tag_name"]):
+        sys.exit(f"{name}: latest stable release must match catalogue")
     assets = {a["name"]: a for a in rel["assets"]}
     zname = f"{name}-{platform}.zip"
     if zname not in assets: sys.exit(f"{name} {rel['tag_name']}: no {zname}")
     data = get(assets[zname]["url"], "application/octet-stream")
     zpath = os.path.join(out, "zips", zname); open(zpath, "wb").write(data)
     digest = hashlib.sha256(data).hexdigest()
+    if assets[zname].get("digest") != "sha256:" + digest:
+        sys.exit(f"missing or incorrect release digest for {zname}")
     if "SHA256SUMS.txt" in assets:
         sums = get(assets["SHA256SUMS.txt"]["url"], "application/octet-stream").decode()
         want = {l.split()[1].lstrip("*"): l.split()[0] for l in sums.splitlines() if l.strip()}
         if want.get(zname) != digest: sys.exit(f"checksum mismatch for {zname}")
         check = "verified"
     else:
-        check = "no SHA256SUMS.txt in this release"
-        print(f"::warning::{name} {rel['tag_name']}: {check}")
+        check = "verified release asset digest"
     dest = os.path.join(out, "stage", name)
     with zipfile.ZipFile(zpath) as z:
         if len(set(z.namelist())) != len(z.namelist()):
