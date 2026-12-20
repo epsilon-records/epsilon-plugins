@@ -1,4 +1,8 @@
+import contextlib
 import hashlib
+import io
+import json
+import shutil
 import plistlib
 import struct
 import tempfile
@@ -43,11 +47,29 @@ class Preflight(unittest.TestCase):
         lib = self.contents / "Frameworks/lib.dylib"
         lib.parent.mkdir()
         lib.write_bytes(universal())
-        self.assertEqual(check.inspect_bundle(self.contents.parent, "Test"), "com.epsilonrecords.test")
-        self.inspect()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.inspect()
+        self.assertIn(f"{lib} -> {self.contents.parent}", output.getvalue())
         lib.rename(self.contents / "hidden")
         with self.assertRaisesRegex(ValueError, "nested code"):
             self.inspect()
+
+    def test_incomplete_suite(self):
+        stage = self.root / "stage"
+        stage.mkdir()
+        (self.root / "versions.json").write_text(json.dumps([]))
+        with self.assertRaisesRegex(ValueError, "inventory mismatch"):
+            check.suite(stage)
+
+    def test_duplicate_identifier(self):
+        shutil.copytree(self.contents.parent, self.root / "Test.clap")
+        with self.assertRaisesRegex(ValueError, "duplicate identifier"):
+            check.check_stage(self.root, "Test", ["vst3", "clap"], self.hashes, set())
+
+    def test_missing_vst3(self):
+        with self.assertRaisesRegex(ValueError, "missing VST3"):
+            check.check_stage(self.root, "Test", ["clap"], self.hashes, set())
 
     def test_bad_headers(self):
         for pos in (0, 8, 16, 20, 28, 48, 52, 60, 84):
