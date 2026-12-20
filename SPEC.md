@@ -1,6 +1,6 @@
 # Epsilon Audio plugin index and distribution specification
 
-Baseline `epsilon-records/epsilon-plugins` • local `origin/HEAD → origin/main` • `705e7176574a91e43e6ede9a74f726442c53408f`. Paths refer to that tree. This is a reconstruction of existing behaviour. It makes no release or design decision.
+Baseline `epsilon-records/epsilon-plugins` • local `origin/HEAD → origin/main` • `7d35eb1b4bdb166ec11d3162e73baeb5a7066ffb`. Paths refer to that tree. This is a reconstruction of existing behaviour. It makes no release or design decision.
 
 ## What to rebuild
 
@@ -267,7 +267,7 @@ Clip three faint quarter-band sediment lines to each fill. Label uppercase at le
 [{"draft":false,"tag_name":"suite-2026.10.26","html_url":"https://example.org/r","assets":[{"name":"suite.exe","size":2097152,"browser_download_url":"https://example.org/suite.exe"}]}]
 ```
 
-- Success changes heading to “One installer, all fifteen plugins” with OS-specific advice (macOS notarized flag false, Windows unsigned warning, Linux unpack and run). Empty list opens ZIP details and points to newsletter. HTTP/network/JSON failure opens ZIP details and points to releases. README describes suite downloads while install guide says pending. Availability and signing are external and unverified.
+- Success changes heading to “One installer, all fifteen plugins” with OS-specific advice (macOS notarized flag false, Windows unsigned warning, Linux unpack and run). Test each response on a fresh page with mocked fetch. Set suiteChecked only after an OK response resolves JSON, **before** searching. Any caught failure opens #zips. For 200 with `[]`, `[{"tag_name":"v1"}]`, draft-only suites, `{}` or `null`, #suite-text links “The newsletter” to #news and leaves the initial intro. A later exception such as missing assets also takes that branch and keeps earlier heading/intro mutations. A matched suite with assets [] succeeds with no buttons. For network rejection, HTTP 503 or 200 with malformed JSON (body `{`), link “releases page” to https://github.com/epsilon-records/epsilon-plugins/releases and replace #download-intro with “Install each plugin from its own zip, then rescan in your DAW; the install guides show where to look.” linking install guides to install. README describes suite downloads while install guide says pending. Availability and signing are external and unverified.
 - Plain required email form POST `https://app.kit.com/forms/10170855/subscriptions`, target _blank noopener, body e.g. `email_address=reader%40example.org`. External confirmation then epsilonrecords.com/subscribed. No embedded form script. Link https://epsilonrecords.com/privacy/.
 - Defer `site/analytics.js`. Require 32 hex public identifier (empty disables), both location and sole navigation entry clean HTTPS on production origin with exact path /, /install or /made. Reject credentials, ? or #. Referrer must be empty or clean HTTPS with one of those paths or /about/, /contact/, /erms/, /audiokit/, /epsilon-audio/, /nieuwe-groove-collectief/, /diverse-records/, /collective/, /partners/, /anr-guide/ (path check only). Fail closed on exceptions or duplicates. Append deferred https://static.cloudflareinsights.com/beacon.min.js with no-referrer and data-cf-beacon JSON containing configured public token and spa false. No cookies, custom events or analytics storage. Product routes and local previews never qualify.
 
@@ -298,7 +298,7 @@ Require exact `<Name>-<platform>.zip`, save under zips and compute lowercase SHA
 
 All outputs go under `installers/build/out/Epsilon-Audio-Suite-<version>-<suffix>`. N is the exact capitalised name. Include N-Manual.html when present.
 
-- **linux-x64.tar.gz** — copy sorted staged trees preserving symlinks under archive basename without .tar.gz, in plugins/N alongside root README.txt and executable install.sh. Remove temporary tree after archiving. POSIX sh with fail-fast, relative to script folder. No names selects all, otherwise process supplied names in order. Unknown name exits 1 listing available names. Create all destination folders. Replace N.vst3 recursively and copy N.clap and N-vst.so into ~/.vst3, ~/.clap and ~/.vst respectively. --system uses /usr/local/lib/{vst3,clap,vst} with appropriate rights. --uninstall removes those three paths for selected names and scope. No format switch. Print installed/removed N then rescan and manual location. Manuals remain in extracted tree.
+- **linux-x64.tar.gz** — copy sorted staged trees preserving symlinks under archive basename without .tar.gz, in plugins/N alongside root README.txt and executable install.sh. Remove temporary tree after archiving. POSIX sh with fail-fast, relative to script folder. Scan all arguments for exact --system and --uninstall anywhere, then discard **every** argument starting with two hyphens (including unknown flags and -- itself). Join remaining positional names with spaces and iterate with shell word splitting and globbing in plugins/. No names selects all via ls. Create all three destination folders even on uninstall or bad input. Check each directory only when reached. An unknown positional name prints `no plugin called N (have: …)` with space-separated ls output and exits 1 without rolling back earlier operations or printing the completion line. In a disposable stage create Mica and Obsidian directories each containing N.vst3/marker, N.clap and N-vst.so. Build and unpack, run as an ordinary user with a different empty temporary HOME per case. `./install.sh --bogus` exits 0 with both plugins in all three formats. `./install.sh Mica Invalid Obsidian` exits 1 with only Mica in all three. Retry valid names to complete or run `./install.sh Mica --uninstall` to remove that copy. Replace N.vst3 recursively and copy N.clap and N-vst.so into ~/.vst3, ~/.clap and ~/.vst respectively. --system uses /usr/local/lib/{vst3,clap,vst} with appropriate rights. --uninstall removes those three paths for selected names and scope. No format switch. Print installed/removed N then rescan and manual location. Manuals remain in extracted tree.
 - **macos.pkg** — macOS 10.13+, arm64 and x86_64. Recreate macos-universal/pkg. In catalogue order create a parent choice labelled with name, tag stripped of v (fallback 0) and summary. Only existing children, using ditto for bundles. Under /Library/Audio/Plug-Ins map vst3 → VST3/N.vst3, au → Components/N.component, clap → CLAP/N.clap, vst2 → VST/N.vst. manual → /Library/Documentation/Epsilon Audio/N-Manual.html. All initially selected except optional vst2, which is outside the advertised macOS matrix. Use pkgbuild --analyze, set BundleIsRelocatable false and BundleOverwriteAction upgrade, build components at / with plugin version and identifier `com.epsilonrecords.audio.<slug>.<key>`. productbuild joins distribution.xml with nested choices, always customize, local system, welcome and LICENSE. Without MACOS_INSTALLER_IDENTITY warn and copy unsigned. Otherwise productsign with timestamp. Only then, given NOTARY_KEY_PATH, NOTARY_KEY_ID and NOTARY_ISSUER, submit via xcrun notarytool --wait and staple. External installer identity and hardened signed plugin builds are prerequisites for notarization.
 - **windows-x64.exe** — generate UTF-8 windows-x64/suite.iss, compile via iscc on PATH or Inno Setup 6 ISCC.exe under Program Files (x86) or Program Files. Missing compiler leaves script only, exit 1 on Windows and 0 elsewhere. Windows 10/11 x64 admin, modern wizard, solid lzma2/max, AppId `{6E1F4C2A-5B7D-4C1E-9A3F-E95110A0D10E}`, Epsilon Audio Suite, publisher Epsilon Records, root LICENSE. Fixed {commonpf64}\Epsilon Audio. Catalogue-ordered staged plugins, parent slug labelled name, stripped tag and lowercase subtitle. Include only present files with ignoreversion. Recommended and custom start with recursive N.vst3 directory in {commoncf64}\VST3 and N.clap in {commoncf64}\CLAP. Full adds N-vst.dll renamed N.dll in {commonpf64}\Steinberg\VSTPlugins. Parent includes manual under {app}\Manuals. Add group shortcuts to manuals, /install guide and uninstall. Finish with rescan prompt. No signing step.
 
@@ -702,7 +702,678 @@ Each heading supplies plugin, version and commit. Insert the following results o
 
 `benchmarks/report.py` reads all named release files in catalogue order. Replace the inclusive `<!-- benchmarks:start -->` through `<!-- benchmarks:end -->` section of README.md, preserving markers. Seed markers in the new README because the legacy insertion fallback searches for “## Lineage and clean-room note”. Print the generated section. Table columns Plugin, Version, CPU, Latency, Key measurements. Prefer default CPU then one voice, one decimal percent. Latency uses reported then dry, zero as 0, unknown as —, otherwise e.g. “96 smp (2.0 ms)”. Strings/NaN as — in numeric formatting, −Infinity as bit-exact, suppress negative zero, use typographic minus. Errors show dashes and “not measured (suite error)”.
 
-Summarize synth extra voice CPU where present and aliasing, filters cutoff/roll-off/THD+N and passband if absolute ≥0.25 dB, Gneiss ratio/error, Mica null/bell/slope/CPU/phase latencies, Granite worst sample and each true peak, Slate and Talc gains, Schist null/CPU/linear latency, Magma distortion, Geode decay by space percent and Strata maximum absolute error. Append successful unreleased records as linked commit notes. Compare numeric versions after removing v and padding to three components. List older measurements separately. Thus v2.1 matches 2.1.0, while v2.0 against 2.1.0 produces a stale notice. Remove unreleased fixture once remeasured as released. No unreleased fixtures at baseline.
+### Exact report templates
+
+The following is the expected UTF-8 section from the 15 reference records, including constant prose and blank lines. Use LF between lines, no LF inside the section after the end marker. Compare these bytes independently of a second generation. Standard output adds one LF. Replace every non-overlapping start through nearest end across lines. With no start, insert section plus two LFs before each literal legacy heading above. No matching pair or fallback location leaves the file unchanged.
+
+```text
+<!-- benchmarks:start -->
+## Benchmarks
+
+Measured from each plugin's Linux x64 VST3 at its release tag, rendered offline at 48 kHz in 512-sample blocks. CPU is the share of one core, including host overhead, on a 2-vCPU cloud Linux machine; instruments are measured holding one note. Latency is what the plugin reports to the host. Method, scripts and the full per-plugin results are in [`benchmarks/`](benchmarks).
+
+| Plugin | Version | CPU | Latency | Key measurements |
+|---|---|---|---|---|
+| Monolith | v2.1 | 1.7% | — | 10 voices 6.5% CPU; aliasing at A6 −31.2 dB (−38.2 dB below 10 kHz) |
+| Caldera | v3.1 | 1.9% | 0 | 1 kHz low-pass, minimum resonance: −3 dB at 1006 Hz (passband −1.8 dB), 26.7 dB/oct roll-off; THD+N −36.9 dB (200 Hz, −12 dBFS) |
+| Obsidian | v3.1 | 1.8% | — | 8 voices 7.3% CPU; aliasing at A6 −28.9 dB (−52.3 dB below 10 kHz) |
+| Strata | v3.1 | 1.6% | — | echoes land within 0.010 ms of the displayed delay time (Tape and Stretch) |
+| Basalt | v1.2 | 2.4% | 0 | 1 kHz low-pass, minimum resonance: −3 dB at 1000 Hz, 26.7 dB/oct roll-off; THD+N −35.5 dB (200 Hz, −12 dBFS) |
+| Gneiss | v2.1 | 1.4% | 0 | 4:1 above −30 dB measures 3.95:1; 0.00 dB gain change below threshold |
+| Mica | v2.1 | 0.7% | 0 | flat: bit-exact; +6 dB bell at 1 kHz measures +5.99 dB at 1000 Hz; 48 dB/oct cut measures 48.1 dB/oct; 24 bands 3.6% CPU; linear phase 6144 smp (128.0 ms), natural phase 192 smp (4.0 ms) |
+| Flint | v1.1 | 0.5% | 0 | 1 kHz low-pass, minimum resonance: −3 dB at 655 Hz, 12.9 dB/oct roll-off; THD+N −42.2 dB (200 Hz, −12 dBFS) |
+| Granite | v2.1 | 1.4% | 96 smp (2.0 ms) | +12 dB into a −0.1 dB ceiling: sample peak −0.10 dBFS; true peak by oversampling: Off +1.00, 2x +0.11, 4x −0.02, 8x −0.02, 16x −0.02, 32x −0.02 dBTP |
+| Slate | v2.1 | 0.7% | 0 | −40 dB threshold, 40 dB range: +0.0 dB at −20 dBFS, −40.0 dB at −60 dBFS |
+| Magma | v2.1 | 1.5% | 32 smp (0.7 ms) | default (Warm Tube, drive 0.3), 2.5 kHz at −6 dBFS: THD+N −11.9 dB, non-harmonic −63.6 dB |
+| Talc | v1.1 | 0.9% | 0 | default (8 dB range): 500 Hz tone +0.0 dB, 7 kHz tone −8.0 dB |
+| Schist | v2.1 | 0.3% | 0 | flat: bit-exact; 6 bands 6.8% CPU; linear phase 4096 smp (85.3 ms) |
+| Geode | v2.0 | 3.5% | 0 | RT60 at Space 0% 0.43 s, 50% 1.40 s, 100% 8.20 s |
+| Malachite | v1.2.0 | 1.9% | 16 smp (0.3 ms) | aliasing at A6 −53.1 dB (−53.1 dB below 10 kHz) |
+
+<!-- benchmarks:end -->
+```
+
+For changed inputs substitute the following templates. Read fields relative to results. Braces mark substitutions, dotted paths descend into objects. Fixed decimals follow Python binary64 fixed-point formatting (nearest, ties to even), default one decimal, :0/:2/:3 specify places and + forces a sign even on normalized zero. Apply string, NaN and infinity rules above to ordinary formatted metrics before appending units. Missing required fields fail. CPU uses cpu_default_pct if the key exists, else cpu_1_voice_pct. L uses first present latency_samples or dry_latency_samples. L and phase substitutions use literal sample count and samples / 48000 × 1000 to one decimal with the zero shortcut above. Preserve input order for repeated groups.
+
+```text
+| {Name} | {version} | {CPU}% | {L} | {key} |
+| {Name} | {version} | — | — | not measured (suite error) |
+
+alias = aliasing at A6 {aliasing_A6.total_db} dB ({aliasing_A6.below_10khz_db} dB below 10 kHz)
+Monolith = 10 voices {cpu_10_voices_pct}% CPU; {alias}
+Obsidian = 8 voices {cpu_8_voices_pct}% CPU; {alias}
+Malachite = {alias}
+Caldera/Basalt/Flint = 1 kHz low-pass, minimum resonance: −3 dB at {lp.measured_3db_hz:0} Hz{pass}, {-lp.slope_db_per_oct} dB/oct roll-off; THD+N {thd_n_200hz_-12dbfs_db} dB (200 Hz, −12 dBFS)
+Gneiss = 4:1 above −30 dB measures {measured_ratio:2}:1; {gain_error_below_threshold_db:2} dB gain change below threshold
+Mica = flat: {null_default_db}; +6 dB bell at 1 kHz measures {bell_1khz_+6db.peak_db:+2} dB at {bell_1khz_+6db.peak_hz:0} Hz; 48 dB/oct cut measures {low_cut_100hz_48db.slope_db_per_oct} dB/oct; 24 bands {cpu_24_bands_pct}% CPU; linear phase {linear}{natural}
+Granite = +12 dB into a {ceiling} dB ceiling: sample peak {maxSample:2} dBFS; true peak by oversampling: {peaks} dBTP
+Slate = −40 dB threshold, 40 dB range: {gain_open_-20dbfs_db:+1} dB at −20 dBFS, {gain_closed_-60dbfs_db} dB at −60 dBFS
+Talc = default (8 dB range): 500 Hz tone {gain_500hz_-12dbfs_db:+1} dB, 7 kHz tone {gain_7khz_-12dbfs_db} dB
+Schist = flat: {null_default_db}; 6 bands {cpu_6_bands_pct}% CPU; linear phase {linear}
+Magma = default (Warm Tube, drive 0.3), 2.5 kHz at −6 dBFS: THD+N {default_2_5khz_-6dbfs.thd_n_db} dB, non-harmonic {default_2_5khz_-6dbfs.inharmonic_db} dB
+Geode = RT60 at Space {times}
+Strata = echoes land within {maxError:3} ms of the displayed delay time (Tape and Stretch)
+```
+
+- lp is lowpass_1khz. Negate slope before formatting. For absolute passband_db ≥ 0.25 insert ` (passband {lp.passband_db} dB)`, otherwise empty. Linear uses latency_linear_phase_samples. Only if latency_natural_phase_samples exists insert `, natural phase {phase}`.
+- Parse ceiling as float. Over oversampling_* take maximum sample_peak_dbfs and join `{suffix} {true_peak_dbfs:+2}` with comma-space, using everything after the first underscore. For rt60_* join `{percent:0}% {value:2} s` the same way, percent is numeric third underscore-delimited component × 100. For echo_* take maximum absolute error_ms across every side. Unknown plugin key text is empty.
+- Presence of top-level error selects the error row regardless of value. Independently visit results/unreleased/Name.json in catalogue order, skipping missing and error files. For any successes add the heading below, blank line and one bullet per record substituting Name, lowercase slug, commit, key, CPU and L. Remove these inputs when released and remeasured.
+- Independently check every release row whose measured version starts with lowercase v, including error rows. Strip leading v characters from both versions, split on dots, pad with zeroes and compare first three integers lexicographically. If measured is lower, list Name and catalogue version (strip final .0 only for exactly two dots), joined by comma-space, in catalogue order. Use the exact stale sentence below. Separate nonempty blocks (table, unreleased, stale, end marker) by one blank line.
+
+```text
+Merged changes awaiting a release, measured the same way:
+
+- **{Name}** (`main` at [`{commit}`](https://github.com/epsilon-records/{slug}/commit/{commit}), not yet in a release): {key}; CPU {CPU}%, latency {L}.
+
+Not yet re-measured since their latest release (the rows above are the previous release): {list}.
+```
+
+Combined mutation fixture. Set Monolith version to v2.0, add error "fixture" to Caldera and copy the Malachite record to unreleased with version main and commit abc1234. Expect only Monolith’s version cell to change on its row, this replacement Caldera row and these two blocks immediately before the end marker. Add error to the copy to suppress the whole unreleased block.
+
+```text
+| Caldera | v3.1 | — | — | not measured (suite error) |
+
+Merged changes awaiting a release, measured the same way:
+
+- **Malachite** (`main` at [`abc1234`](https://github.com/epsilon-records/malachite/commit/abc1234), not yet in a release): aliasing at A6 −53.1 dB (−53.1 dB below 10 kHz); CPU 1.9%, latency 16 smp (0.3 ms).
+
+Not yet re-measured since their latest release (the rows above are the previous release): Monolith 2.1.
+```
+
+### Generator boundaries and page fixtures
+
+Use the first literal start and first literal end substring independently, preserving both delimiters and all surrounding bytes. Insert LF then the replacement body immediately before the end delimiter, including six final indentation spaces for catalogue and eight for install after their final LF. Redirect body concatenates one `LF[[redirects]]LF  from = "/slug"LF  to = "/slug.html"LF  status = 200LF` per plugin (LF denotes one newline). Write in order: whole product documents, sitemap, llms, redirects, then validate display entries and update catalogue, install and finally the first match of `(id="preset-total">)\d+(<)` (digits only). Fail if unchanged unless the exact correct snippet is present. Writes before failure remain. In a scratch copy surround each pair with unique comments, replace interiors with junk and set count to 1. Expect restored interiors and count, intact comments and untouched graph, guides, 404, robots and assets. Reverse or remove one delimiter at a time and expect nonzero exit. Restore clean inputs before retry.
+
+For llms.txt use this LF-terminated template. Repeat the plugin line in catalogue order, removing one terminal period from summary before interpolation.
+
+```text
+# Epsilon Audio
+
+> Epsilon Audio is a free, open-source series of fifteen audio plugins (3 instruments and 12 effects) from Epsilon Records, Amsterdam. They come in VST3, AU and CLAP formats for macOS (universal), Windows (x64) and Linux (x64), with VST2 on Windows and Linux. Every plugin is free, MIT-licensed and ships with factory presets and a manual.
+
+## Pages
+
+- [Epsilon Audio](https://plugins.epsilonrecords.com/): the full catalogue, download links and what each plugin does
+- [Install guides](https://plugins.epsilonrecords.com/install): where the plugin files go on macOS, Windows and Linux, and troubleshooting
+- [How they're made](https://plugins.epsilonrecords.com/made): clean-room designs written from scratch, open source under the MIT licence
+
+## Plugins
+
+- [{Name}]({website}/{slug}): {summary}.
+
+## Source
+
+- [epsilon-plugins on GitHub](https://github.com/epsilon-records/epsilon-plugins): the plugin index and machine-readable catalogue (plugins.json)
+- [Epsilon Records](https://epsilonrecords.com): the label behind Epsilon Audio
+```
+
+For each of 19 documents compare decoded head fields, ordered raw anchor hrefs (keep duplicates), fragment destinations and parsed JSON-LD without executing scripts. Resolve internal links against extensionless production URLs. Reject a missing target or a remote PNG substituted for a product share image even if the static catalogue check passes.
+
+- All pages use en, UTF-8, viewport `width=device-width, initial-scale=1, viewport-fit=cover`, color-scheme `light dark`, icon /favicon.ico (32x32) and /favicon.svg (image/svg+xml), apple-touch-icon /apple-touch-icon.png and manifest /site.webmanifest. 404 has title “Not found · Epsilon Audio”, robots noindex and no description, social fields, canonical or graph.
+- Else canonical and og:url are the absolute page URL. Set og:type website, og:site_name Epsilon Audio, twitter:card summary_large_image. Both og and twitter take title, description, image and image:alt. Only og takes image:width and image:height. Social title equals document title except home omits the final “ · Epsilon Records”. Both descriptions equal meta description.
+- Home, install and made use `https://plugins.epsilonrecords.com/img/og-epsilon-audio.png`, 1200 × 630, alt “Epsilon Audio: free plugins for producers who make their own sound, above fifteen rock layers whose boundaries are waveforms”. Their respective title and description pairs follow.
+
+```text
+Epsilon Audio — free, open-source audio plugins · Epsilon Records
+Fifteen free, open-source instruments and effects from Epsilon Records: synths, filters, delay, reverb, distortion, EQ and dynamics. VST3, AU and CLAP for macOS, Windows and Linux.
+Install guides · Epsilon Audio
+Install the free Epsilon Audio plugins on macOS, Windows or Linux, and find them in Ableton Live, Logic Pro, FL Studio, Reaper and Bitwig Studio. Troubleshooting for plugins that don't show up.
+How they're made · Epsilon Audio
+How the Epsilon Audio plugins are made: clean-room designs written from scratch from public descriptions, with original interfaces, open source under the MIT licence.
+```
+
+- Product description template below uses lowercase subtitle, kind instrument only for type instrument (else effect), summary with one terminal period stripped and first three unique formats in platform order. Use `https://plugins.epsilonrecords.com/img/{slug}.webp` for social and schema image, `img/{slug}.webp` for body and card. Monolith must yield 1060 × 600. Use the existing title and alt patterns above.
+
+```text
+{Name} is a free, open-source {subtitle} {kind} plugin from Epsilon Audio. {summary}. VST3, AU, CLAP for macOS, Windows and Linux.
+Monolith is a free, open-source subtractive synth instrument plugin from Epsilon Audio. Subtractive synthesizer, mono or 10-voice poly. VST3, AU, CLAP for macOS, Windows and Linux.
+```
+
+- Product links in order: `#main / /#plugins install made /#download`, latest release, manual, repository, `install /#plugins`, bare peer slugs (none for Magma), `made / install https://epsilonrecords.com/privacy/`, index repository /discussions, index repository, `https://epsilonrecords.com/`. Main heading “Name: lowercase-subtitle”. Facts row labels What it is, Price, Version, Factory presets, macOS (Apple Silicon and Intel), Windows (x64), Linux (x64), CLAP ID.
+- Only product and home have JSON-LD. Use `@context` https://schema.org. Product is the single application specified above with `isPartOf` an object containing only @id, and `offers` one Offer object. Home @graph starts with ItemList named “Epsilon Audio plugins”, numberOfItems 15 and itemListElement in catalogue order, each `{"@type":"ListItem","position":1,"item":{"@id":"https://plugins.epsilonrecords.com/monolith#software"}}` with corresponding position and slug. Follow with those 15 product objects omitting @context and isPartOf, replacing softwareVersion by the card version and description by exact subtitle + ". " + display hl. Compare full objects ignoring key order. This recipe describes authored data outside generated regions.
+- In the home catalogue expect six task destinations above then for each card /slug, #download, manual and source. In the install region expect the 15 latest release URLs. Insert these regions after the task section introduction and inside #zips after the platform controls respectively.
+
+### Authored body manifest
+
+Outside the two generated regions, each block lists element IDs with element types, hrefs, explicit aria-labels with element types, then body text in document order (including SVG text, excluding scripts and comments). Treat text chunk boundaries and ordinary whitespace as spaces, preserve preformatted commands. Check both #damaged links from the ZIP and macOS instructions reach a closed details with its summary, and #zips-today identifies the initial ZIP notice. Keep the host-specific wording confined to the install guide.
+
+#### index.html
+
+```text
+IDs  main#top strong#preset-total canvas#strata-section section#plugins section#download p#download-intro div#suite h3#suite-heading p#suite-text div#suite-buttons p#suite-meta details#zips div#tabs button#tab-mac button#tab-win button#tab-linux div#panel section#news form#signup-form input#signup-email section#lineage title#lin-t marker#ah section#build pre#build-code
+Links  #top #top #plugins install made #download #plugins #download https://github.com/epsilon-records/epsilon-plugins install https://github.com/DISTRHO/DPF https://github.com/epsilon-records/epsilon-plugins/blob/main/plugins.json install made https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://github.com/epsilon-records/epsilon-plugins/blob/main/LICENSE https://github.com/DISTRHO/DPF https://epsilonrecords.com/
+Labels  nav=Sections | canvas=Cross-section of fifteen rock layers, one per plugin, from Monolith at the base to Malachite at the top. Each layer boundary is drawn as a waveform. | div=Platform | div=Plugin lineage, a diagram that scrolls sideways | pre=DPF build commands | nav=Footer
+Skip to content
+Epsilon Audio
+by Epsilon Records
+Plugins
+Install guides
+How they're made
+Download
+Free · Open source · From Epsilon Records, Amsterdam
+Free plugins for producers who make their
+own sound.
+Fifteen instruments and effects for sound design, mixing and electronic music: synths, filters, a tape delay, a reverb, distortion, an EQ and dynamics. Three operating systems, and the source for every line.
+Explore the plugins
+Download the plugins
+Developer?
+Read the source
+: MIT-licensed, built on DPF.
+15
+plugins, 3 instruments and 12 effects
+628
+factory presets in total
+VST3 · AU
+plus CLAP everywhere, VST2 on Windows and Linux
+3
+platforms: macOS universal, Windows x64, Linux x64
+Section A–A′ · release order, oldest at the base
+Boundaries drawn as each plugin's signal
+The catalogue
+Pick a specimen
+Start from what you want to do. Every plugin is free and comes with factory presets and a manual.
+Download & install
+Get them running
+Each plugin installs from its own zip today, and one installer for all fifteen is on its way. Then rescan in your DAW; the
+install guides
+show where to look.
+The collection
+Install the plugins
+Each plugin has its own zip for macOS, Windows and Linux, below.
+Install from the individual zips instead
+macOS
+Windows
+Linux
+Newsletter
+New releases, free plugins, and how they were made
+About once a month: new records from the label, plugin releases, presets and track breakdowns from Epsilon Records artists. Unsubscribe in one click.
+Email address
+Subscribe
+Subscribing sends your email address to Kit, our newsletter provider, which emails you to confirm.
+How they fit together
+Shared bedrock
+Monolith's filter runs through most of the series. Later plugins borrow whole systems from earlier ones, so a sound you learn in one carries into the next.
+Lineage: Monolith's filter feeds Caldera, Obsidian and Flint. Caldera's filters feed Strata and, simplified, Basalt. Obsidian's modulation feeds Strata. Gneiss, Mica, Granite, Slate, Magma, Talc, Schist, Geode and Malachite stand on their own.
+filter
+filter
+filter
+simplified
+filters
+modulation
+Monolith
+SUBTRACTIVE SYNTH
+Caldera
+DUAL FILTER
+Obsidian
+POLYSYNTH
+Flint
+SATURATING FILTER
+Basalt
+LIVE DUAL FILTER
+Strata
+TAPE DELAY
+NEW GROUND
+Gneiss
+COMPRESSOR
+Mica
+EQUALIZER
+Granite
+LIMITER
+Slate
+GATE
+Magma
+DISTORTION
+Talc
+DE-ESSER
+Schist
+MB COMPRESSOR
+Geode
+REVERB
+CLASSIC HARDWARE
+Malachite
+ACID SYNTH · SEQUENCER
+Monolith
+Its 12 dB filter is a style in Caldera, Obsidian, Strata and Basalt (where it's called
+Fat
+). Flint is built on it.
+Strata
+Caldera's filters in the delay's feedback loop, driven by Obsidian's modulation system.
+Basalt
+Caldera with the modulation removed and the controls enlarged for live use.
+Gneiss
+The first dynamics plugin: a stereo compressor with sidechain.
+Mica
+The first mixing EQ.
+Flint
+A small, CPU-light filter with an envelope follower.
+Granite
+A look-ahead brickwall limiter with oversampling, dither and true-peak metering.
+Slate
+A gate and expander with six styles, sidechain filters and MIDI triggering.
+Magma
+Multiband distortion with 28 styles and a drag-and-drop modulation system.
+Talc
+A de-esser with single-vocal detection, linear-phase split-band processing and a sibilance display.
+Schist
+A multiband compressor and expander with freely placed bands and three phase modes.
+Geode
+An algorithmic reverb with a stepless space control, a decay rate EQ and a post EQ.
+Malachite
+An acid bass synth with accent, slide and its own 16-step pattern sequencer.
+Common to every plugin
+Same tools, same habits
+Factory presets
+In a browser in each plugin's header that searches as you type, with a star to keep favourites.
+MIDI Learn and user presets
+Saved as small text files that load the same on every OS.
+Published DSP techniques
+PolyBLEP oscillators, Zavalishin topology-preserving state-variable filters, one-pole envelopes.
+Tests
+In each repository's
+tests/
+folder.
+MIDI on effects
+Caldera, Strata, Magma and Slate take MIDI for key tracking, triggered envelopes, gate triggering and modulation. Where your host offers MIDI-controlled effects, insert them that way; elsewhere, route a MIDI track to the plugin.
+Build from source
+Compile with DPF
+All fifteen are built on
+DPF
+. Clone a plugin's repo, add DPF, then run make. On macOS this also builds the AU.
+git clone --recursive https://github.com/DISTRHO/DPF.git dpf
+make -C plugins/<Name>
+
+# Windows cross-build
+make -C plugins/<Name> WINDOWS=true \
+  CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++
+Copy
+Need the catalogue in a script?
+plugins.json
+lists every plugin with its repo, type, version, formats and CLAP ID.
+Epsilon Audio
+© 2026 Nate Houk / Epsilon Records · MIT License
+Install guides
+How they're made
+Privacy
+Discussions
+Source
+License
+DPF
+Epsilon Records
+```
+
+#### install.html
+
+```text
+IDs  main#main p#zips-today h2#macos h2#windows h2#linux h2#live h2#logic h2#fl h2#reaper h2#bitwig h2#trouble details#damaged
+Links  #main / /#plugins install made /#download /#download #damaged #macos #windows #linux #live #logic #fl #reaper #bitwig #trouble /#download #damaged /#download https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins/issues/new / made https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
+Labels  nav=Pages | pre=Terminal command to clear the quarantine flag | pre=Checksum commands per operating system | nav=Footer
+Skip to content
+Epsilon Audio
+by Epsilon Records
+Plugins
+Install guides
+How they're made
+Download
+Install guides
+Install, then find them in your DAW
+Three steps: install the plugins for your system, rescan plugins in your DAW, then look for
+Epsilon Audio
+in its plugin list. Every plugin also comes as VST3 and CLAP, and as an Audio Unit on macOS.
+Today: install from the zips.
+The collection installer described below isn't released yet. Until it is, download each plugin's zip for your system from the
+download section
+, unpack it, and copy the plugin files into these folders:
+macOS:
+.vst3
+into
+~/Library/Audio/Plug-Ins/VST3
+,
+.component
+into
+~/Library/Audio/Plug-Ins/Components
+,
+.clap
+into
+~/Library/Audio/Plug-Ins/CLAP
+. Then clear the quarantine flag once, as shown under
+"is damaged and can't be opened"
+.
+Windows:
+.vst3
+into
+C:\Program Files\Common Files\VST3
+,
+.clap
+into
+C:\Program Files\Common Files\CLAP
+.
+Linux:
+.vst3
+into
+~/.vst3
+,
+.clap
+into
+~/.clap
+.
+Then rescan in your DAW, using the host steps further down. The installer steps per system apply once the collection installer is out.
+macOS
+Windows
+Linux
+Ableton Live
+Logic Pro
+FL Studio
+Reaper
+Bitwig Studio
+Troubleshooting
+macOS
+Download the macOS installer (
+.pkg
+) from the
+download section
+. It runs on macOS 10.13 and later, on Apple Silicon and Intel.
+Open it. If macOS says it can't check the installer for malicious software, click
+Done
+, open
+System Settings › Privacy & Security
+, scroll down and click
+Open Anyway
+, then confirm. This is needed only until the installer is notarized by Apple.
+On
+Installation Type
+, click
+Customize
+to choose plugins and formats. VST3, Audio Unit and CLAP are selected; VST2 is there for older hosts.
+Install. Plugins go to
+/Library/Audio/Plug-Ins/
+(VST3, Components, CLAP, VST) and the manuals to
+/Library/Documentation/Epsilon Audio
+.
+Plugins installed this way need no Terminal commands. If you copied plugins from the individual zips instead, see
+"is damaged and can't be opened"
+below.
+Windows
+Download the Windows installer (
+.exe
+) from the
+download section
+. It needs 64-bit Windows 10 or 11.
+Run it. If
+Windows protected your PC
+appears, click
+More info
+, then
+Run anyway
+. SmartScreen shows this for installers without a code-signing certificate.
+Pick
+VST3 and CLAP
+(recommended),
+Everything
+(adds VST2), or
+Custom
+to choose plugins one by one.
+Install. VST3 goes to
+C:\Program Files\Common Files\VST3
+, CLAP to
+C:\Program Files\Common Files\CLAP
+, VST2 to
+C:\Program Files\Steinberg\VSTPlugins
+.
+To remove them, use
+Settings › Apps › Installed apps › Epsilon Audio Suite › Uninstall
+.
+Linux
+Download the Linux archive (
+.tar.gz
+, x86_64) and unpack it.
+Run
+./install.sh
+to install every plugin for your user (
+~/.vst3
+,
+~/.clap
+,
+~/.vst
+), or name the ones you want:
+./install.sh Obsidian Mica
+.
+For all users, run
+sudo ./install.sh --system
+(installs to
+/usr/local/lib/vst3
+,
+clap
+and
+vst
+).
+./install.sh --uninstall
+removes them.
+Ableton Live
+Open
+Settings › Plug-Ins
+(
+Preferences
+in older versions).
+Turn on
+Use VST3 Plug-In System Folders
+. On macOS you can use the Audio Units instead: turn on
+Use Audio Units
+.
+Click
+Rescan
+. The plugins appear in the browser under
+Plug-Ins
+, in the
+Epsilon Audio
+folder.
+Logic Pro
+Logic uses the Audio Unit versions and checks new ones when it starts, so quit and reopen Logic after installing.
+Synths (Monolith, Obsidian, Malachite) are in an instrument slot under
+AU Instruments › Epsilon Audio
+; effects are in an audio effect slot under
+Audio Units › Epsilon Audio
+.
+Caldera, Strata, Magma and Slate can follow MIDI: load them on an instrument track as
+AU MIDI-controlled Effects
+to play them from the keyboard.
+If a plugin is missing, open
+Logic Pro › Settings › Plug-in Manager
+, select it and click
+Reset & Rescan Selection
+.
+FL Studio
+Open
+Options › Manage plugins
+and click
+Find installed plugins
+. The standard VST3 folder is searched by default.
+Tick the star next to the Epsilon Audio plugins you want so they show in the plugin picker and browser.
+Add a synth from the Channel rack (
++
+), or an effect from a Mixer insert slot.
+Reaper
+Open
+Options › Preferences › Plug-ins › VST
+. The default paths include the system VST3 folder; click
+Re-scan
+.
+For CLAP, use
+Plug-ins › CLAP
+in the same window and re-scan there.
+Add the plugins from the FX browser; type
+Epsilon
+in its search box to list them all.
+Bitwig Studio
+Open
+Settings › Locations
+and check that
+Plug-in Locations
+uses the system folders (on by default).
+Bitwig scans on start and when folders change; use
+Rescan
+if a new plugin is missing.
+Use the CLAP versions where you can: Bitwig supports CLAP natively. Search the browser for
+Epsilon
+.
+Troubleshooting
+A plugin doesn't appear in my DAW
+Check that the format your DAW uses is installed (Logic needs the Audio Unit; Ableton Live needs VST3 or AU; Bitwig and Reaper can use CLAP), that the DAW scans the standard folders listed above, and rescan. 32-bit hosts can't load the plugins; they are 64-bit only.
+macOS: "is damaged and can't be opened" or "can't be verified"
+macOS quarantines plugins copied from a downloaded zip until the builds are notarized. Clear the flag for every Epsilon Audio plugin in Terminal (once the collection installer is out, it avoids this step):
+find -E ~/Library/Audio/Plug-Ins -maxdepth 2 -regex '.*/(Monolith|Caldera|Obsidian|Strata|Basalt|Gneiss|Mica|Flint|Granite|Slate|Magma|Talc|Schist|Geode|Malachite)\.(vst3|vst|component|clap)' -exec xattr -dr com.apple.quarantine {} +
+Logic Pro: "failed validation" or the plugin is greyed out
+Open
+Logic Pro › Settings › Plug-in Manager
+, select the plugin and click
+Reset & Rescan Selection
+. If it still fails, copy the plugin again from its zip, clear the quarantine flag, and restart Logic.
+Windows: SmartScreen blocks the installer
+Click
+More info
+, then
+Run anyway
+. It appears because the installer isn't signed with a paid code-signing certificate yet. You can check the download against the published SHA-256 checksums (below).
+Linux: the plugin loads but its window stays blank
+The interfaces draw with OpenGL. Install your distribution's Mesa or GPU driver packages (for example
+libgl1
+and
+libx11-6
+on Debian and Ubuntu) and restart the DAW.
+Effects that follow MIDI don't respond
+Caldera, Strata, Magma and Slate react to MIDI for key tracking, triggered envelopes and gating. Route a MIDI track to the plugin (in Logic, load it as an AU MIDI-controlled Effect), and check that its
+MIDI
+button is on.
+Checking a download
+Every release lists
+SHA256SUMS.txt
+. In a terminal, in the folder with your download:
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing     # macOS
+sha256sum -c SHA256SUMS.txt --ignore-missing         # Linux
+Get-FileHash .\Epsilon-Audio-Suite-*.exe              # Windows PowerShell; compare with the file
+Still stuck
+Ask in
+Discussions
+with your system, DAW and its version, and which plugin and format you installed. Found a bug?
+Open an issue
+.
+Epsilon Audio
+© 2026 Nate Houk / Epsilon Records · MIT License
+Plugins
+How they're made
+Privacy
+Discussions
+Source
+Epsilon Records
+```
+
+#### made.html
+
+```text
+IDs  main#main
+Links  #main / /#plugins install made /#download https://github.com/DISTRHO/DPF https://github.com/epsilon-records/epsilon-common / install https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
+Labels  nav=Pages | nav=Footer
+Skip to content
+Epsilon Audio
+by Epsilon Records
+Plugins
+Install guides
+How they're made
+Download
+How they're made
+Written from scratch, in the open
+Every Epsilon Audio plugin is an original program with an original interface. The source code, tests and build scripts for each one are public under the MIT licence.
+Clean-room designs
+Every plugin in the series is a clean-room design. Fourteen of the fifteen are original effects and instruments; the fifteenth, Malachite, starts a second line built around classic hardware instruments.
+Each plugin was written from scratch, working only from public press releases, product descriptions, manuals and contemporary reviews. The DSP, interface and presets are original work, and no code, binaries, firmware, presets, artwork or trademarks from other products were used. Third-party components, such as the DPF framework, are listed under License in each plugin's README. Each plugin's repository keeps the notes on what it was built from.
+Built on open foundations
+All fifteen are built on
+DPF
+, which produces VST3, Audio Unit, CLAP and VST2 versions from one code base, and share code through
+epsilon-common
+. They use published DSP techniques: PolyBLEP oscillators, topology-preserving state-variable filters, half-band oversampling and EBU R128 loudness measurement. Every repository has a test suite, and new versions are checked to play older sessions the same way.
+Epsilon Audio
+© 2026 Nate Houk / Epsilon Records · MIT License
+Plugins
+Install guides
+Privacy
+Discussions
+Source
+Epsilon Records
+```
+
+#### 404.html
+
+```text
+IDs  main#main
+Links  #main / /#plugins /install /made /#download /#plugins /install / /install https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
+Labels  nav=Pages | nav=Footer
+Skip to content
+Epsilon Audio
+by Epsilon Records
+Plugins
+Install guides
+How they're made
+Download
+Core sample · 404 m · empty
+404
+Nothing at this depth
+The page you were digging for isn't here. It may have moved, or the address has a typo.
+Back to the plugins
+Install guides
+Epsilon Audio
+© 2026 Nate Houk / Epsilon Records · MIT License
+Plugins
+Install guides
+Privacy
+Discussions
+Source
+Epsilon Records
+```
+
+### Retained inputs and recovery
+
+Use a separately retained asset set versioned by the baseline SHA. Verify SHA-256 over raw files relative to site/ before generation. Recover missing files from an approved asset backup or matching licensed package, checking each digest. The shared canon supplies tokens. A digest cannot recreate pixels or prove a mutable upstream download matches. If originals are unavailable, record substitutions and leave visual parity unverified. For functional fixtures only, use valid lossy WebPs of matching dimensions. Dimensions below are width × height in catalogue order.
+
+monolith 1060×600, caldera 1100×660, obsidian 1240×780, strata 1240×780, basalt 1000×640, gneiss 1040×660, mica 1100×680, flint 900×600, granite 1040×660, slate 1060×760, magma 1200×800, talc 1000×660, schist 1180×800, geode 1100×700, malachite 1060×720.
+
+```text
+eb956c5f38558f2ed991d2f035ad419ae045329a15440c731b7dad8b4e9e6e6a  apple-touch-icon.png
+3c33395e3a57a6a0f253d079e2652f7a5ea1a9e283f0c7b56ddde93cf38f8505  favicon.ico
+d9b5a6f5d985e3b130447e199e4e361de3fcff69fae060100fd8f0262ad7a2f3  favicon.svg
+c2a107adfb0ef71ff947f2e1a56b18e56c565517f41672f3edef8fd99ada844d  fonts/LICENSE.txt
+879df9319f1cbf633bee1dd489e376a9e1e8c458f4abddcfe381cb83b5e6b027  fonts/jetbrains-mono-500-latin-ext.woff2
+cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a  fonts/jetbrains-mono-500-latin.woff2
+45a606d88f72bc0afae4d1a6988e3dba3a5e77ee51aa3b550e37c31c728f4d2d  fonts/jetbrains-mono-700-latin-ext.woff2
+d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8  fonts/jetbrains-mono-700-latin.woff2
+ed7e064eda944f88ce2f40101ec20e214004decdf5c0b9ad9219ae21be2dbf13  fonts/space-grotesk-500-latin-ext.woff2
+1b1a8131d9edf975d9decee81e2f2bf504812f7a4f498e5500f28a613e22e64c  fonts/space-grotesk-500-latin.woff2
+7ce350b706d79c955ebf91314295f39fa82999f980b7e9beee743c2f3580a15e  fonts/space-grotesk-700-latin-ext.woff2
+35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55  fonts/space-grotesk-700-latin.woff2
+0271186f5167c1be7e01ee1c1ea831c5657372f1e6dc622023e080dcf01e5f3e  fonts.css
+dffa92882d2130a28ad0ff1f5782112560b1dc7dd114d689e0bbbf68c37d87fd  icon-192.png
+95d2bb7cdb8c2913897337f61b731cd9b2c2934be32b6b7e6291b9984d3a1140  icon-512.png
+015e3e59f3d814c18771e3a24867cf80ec5fb4eec3fe12fc9c17f8983843504a  img/basalt.webp
+e2816c9a44356639331aeb9170269ef3cc1554dbaf2279a0c5200ac6fa481478  img/caldera.webp
+85a5fbffb5c3bff3489e5db4a8b9506bb90ce2e5ec19d00dbfc55b7ae4921eb4  img/flint.webp
+b4d8d1534dfb9f17f0507b24d89d7405d18dcf5ee5539ff62a3096631f778b27  img/geode.webp
+a54ad5a5ef6416f1371c57b3b87b21efdb0308517e8cb1733b5feb4c5758e22d  img/gneiss.webp
+21bae490e425d7ce7607719fdb31e26574933304746af484bf971e52f818bf4e  img/granite.webp
+02562cde84c76af7b16c660655940fe7aaec9aa903f30851c10df9ff763ace58  img/magma.webp
+35e717cd262aa4c78d4bb4dbdc58f66ff7aff1cafaf29bb3644957b696844e9f  img/malachite.webp
+c6ff5f4589c5948e98833795031163e1618de3592147ca83e0977126f41421da  img/mica.webp
+aedf2665ae31d6a94ce2899edf34731c7e57d5f2a263995792e3e68141171a35  img/monolith.webp
+c57e784f2ee3696fc808ef7d7ddad4eb66279aaf28afa4c5efce56e36a50c2e3  img/obsidian.webp
+186c758ce1e6f25f024b03e430078d3f76ab3e0b009bda4117b1e6c44704d571  img/og-epsilon-audio.png
+88c859b7f5590d67bf2f1d906d24e73fb1f83bcebba8187d3f53515d9b2b3b0d  img/og-epsilon-audio.svg
+97739f788daed6f5c989b7495144c345657d01392fbbdf40338675b485b9c444  img/schist.webp
+2af22032efef6e3199701e0c3b4081d6b053d1ab7674126aee4e4c7e16eefb57  img/slate.webp
+5f01228ef15f49f4938124f2e6e6adedee0771e68caab252bbb00bcb831c840e  img/strata.webp
+6dea9b68ca61c339aa39d31ed25b7cb9de7e147147b00356f877af74e7b5c0d7  img/talc.webp
+8eb205895fa0c25c5ac30c7abaaaf5a34c8ef7a1c46cd483c0892560ecd21e6b  site.webmanifest
+7db4d911c8c012a3e0a5164831559019cd7b3937084435265b1f59ffe4c4d9be  tokens.css
+```
+
+For reproducible external runs retain exact upstream ZIPs with release IDs and verified sums, plugin and framework revisions including submodules, native toolchain versions and host dependencies separately. On unavailable or mismatched inputs isolate the staging tree, restore verified copies and repeat in a fresh directory. Without these, use synthetic packages and the embedded measurement records, marking native, DSP and timing parity unverified. Never infer signing state or live service availability from fixtures. Keep credentials outside the snapshot.
 
 ## Parity checklist
 
