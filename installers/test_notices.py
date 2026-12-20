@@ -1,7 +1,11 @@
 """Offline regression tests. Run python3 installers/test_notices.py."""
 import json
 from pathlib import Path
+import runpy
+import shutil
+import sys
 import tempfile
+from unittest.mock import patch
 import unittest
 
 from notices import FILES, LEGACY, stage_notices, suite_notices
@@ -39,6 +43,40 @@ class Notices(unittest.TestCase):
         (self.plugin / FILES[1]).write_text("  ")
         with self.assertRaises(ValueError):
             self.legacy()
+
+    def test_windows_partial_upgrade_keeps_unselected_format_notices(self):
+        # Exercise the generated Inno entries without compiling or installing.
+        script = self.build / "installers" / "build-windows.py"
+        build = script.parent / "build" / "windows-x64"
+        src = build / "stage" / "Mica"
+        (src / "Mica.vst3").mkdir(parents=True)
+        (src / "Mica.clap").touch()
+        (src / "Mica-vst.dll").touch()
+        shutil.copyfile(Path(__file__).with_name(script.name), script)
+        (self.build / "plugins.json").write_text(json.dumps({"plugins": [{"name": "Mica"}]}))
+        installed = {}
+        for tag, selected in [("v1", ("vst3", "clap", "vst2")), ("v2", ("clap",))]:
+            for file in FILES:
+                (src / file).write_text(tag + file)
+            notices = stage_notices(src, "Mica", tag, "fixture.zip", "")
+            (build / "versions.json").write_text(json.dumps([
+                {"name": "Mica", "tag": tag, "notices": notices}
+            ]))
+            with patch.object(sys, "argv", [str(script), tag]), patch("shutil.which", return_value="iscc"), \
+                    patch("subprocess.run"):
+                runpy.run_path(str(script))
+            lines = (build / "suite.iss").read_text(encoding="utf-8").splitlines()
+            entries = [line for line in lines if r"{app}\Licenses" in line]
+            self.assertEqual(len(entries), 3 * len(FILES))
+            for fmt in selected:
+                for file in FILES:
+                    dest = rf"{{app}}\Licenses\Mica\{fmt}"
+                    self.assertIn(rf'Source: "{src}\{file}"; DestDir: "{dest}"; '
+                                  rf'Components: mica\{fmt}; Flags: ignoreversion', entries)
+                    installed[dest, file] = (src / file).read_text()
+        for fmt, tag in [("vst3", "v1"), ("clap", "v2"), ("vst2", "v1")]:
+            for file in FILES:
+                self.assertEqual(installed[rf"{{app}}\Licenses\Mica\{fmt}", file], tag + file)
 
     def test_mixed_and_tampered(self):
         old = self.legacy()
