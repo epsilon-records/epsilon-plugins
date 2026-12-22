@@ -97,3 +97,10 @@
   to = "/malachite.html"
   status = 200
 # /generated:plugins
+
+[[headers]]
+  for = "/standalone/*.pkg"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Content-Disposition = "attachment"
+    X-Content-Type-Options = "nosniff"
