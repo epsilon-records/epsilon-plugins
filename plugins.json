@@ -1,7 +1,7 @@
 {
   "brand": "Epsilon Audio",
   "publisher": "Epsilon Records",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "framework": "DPF",
   "platforms": {
     "macos-universal": [
@@ -25,6 +25,8 @@
   "plugins": [
     {
       "name": "Monolith",
+      "release_tag": "v2.1",
+      "license": "MIT",
       "subtitle": "Subtractive synth",
       "repo": "https://github.com/epsilon-records/monolith",
       "releases": "https://github.com/epsilon-records/monolith/releases/latest",
@@ -40,6 +42,8 @@
     },
     {
       "name": "Caldera",
+      "release_tag": "v3.1",
+      "license": "MIT",
       "subtitle": "Multi-filter",
       "repo": "https://github.com/epsilon-records/caldera",
       "releases": "https://github.com/epsilon-records/caldera/releases/latest",
@@ -56,6 +60,8 @@
     },
     {
       "name": "Obsidian",
+      "release_tag": "v3.1",
+      "license": "MIT",
       "subtitle": "Polysynth",
       "repo": "https://github.com/epsilon-records/obsidian",
       "releases": "https://github.com/epsilon-records/obsidian/releases/latest",
@@ -71,6 +77,8 @@
     },
     {
       "name": "Strata",
+      "release_tag": "v3.1",
+      "license": "MIT",
       "subtitle": "Tape delay",
       "repo": "https://github.com/epsilon-records/strata",
       "releases": "https://github.com/epsilon-records/strata/releases/latest",
@@ -87,6 +95,8 @@
     },
     {
       "name": "Basalt",
+      "release_tag": "v1.2",
+      "license": "MIT",
       "subtitle": "Live dual filter",
       "repo": "https://github.com/epsilon-records/basalt",
       "releases": "https://github.com/epsilon-records/basalt/releases/latest",
@@ -102,6 +112,8 @@
     },
     {
       "name": "Gneiss",
+      "release_tag": "v2.1",
+      "license": "MIT",
       "subtitle": "Compressor",
       "repo": "https://github.com/epsilon-records/gneiss",
       "releases": "https://github.com/epsilon-records/gneiss/releases/latest",
@@ -118,6 +130,8 @@
     },
     {
       "name": "Mica",
+      "release_tag": "v2.1",
+      "license": "MIT",
       "subtitle": "Equalizer",
       "repo": "https://github.com/epsilon-records/mica",
       "releases": "https://github.com/epsilon-records/mica/releases/latest",
@@ -133,6 +147,8 @@
     },
     {
       "name": "Flint",
+      "release_tag": "v1.1",
+      "license": "MIT",
       "subtitle": "Saturating filter",
       "repo": "https://github.com/epsilon-records/flint",
       "releases": "https://github.com/epsilon-records/flint/releases/latest",
@@ -148,6 +164,8 @@
     },
     {
       "name": "Granite",
+      "release_tag": "v2.1",
+      "license": "MIT",
       "subtitle": "Limiter",
       "repo": "https://github.com/epsilon-records/granite",
       "releases": "https://github.com/epsilon-records/granite/releases/latest",
@@ -163,6 +181,8 @@
     },
     {
       "name": "Slate",
+      "release_tag": "v2.1",
+      "license": "MIT",
       "subtitle": "Gate and expander",
       "repo": "https://github.com/epsilon-records/slate",
       "releases": "https://github.com/epsilon-records/slate/releases/latest",
@@ -180,6 +200,8 @@
     },
     {
       "name": "Magma",
+      "release_tag": "v2.1",
+      "license": "MIT",
       "subtitle": "Multiband distortion",
       "repo": "https://github.com/epsilon-records/magma",
       "releases": "https://github.com/epsilon-records/magma/releases/latest",
@@ -197,6 +219,8 @@
     },
     {
       "name": "Talc",
+      "release_tag": "v1.1",
+      "license": "MIT",
       "subtitle": "De-esser",
       "repo": "https://github.com/epsilon-records/talc",
       "releases": "https://github.com/epsilon-records/talc/releases/latest",
@@ -212,6 +236,8 @@
     },
     {
       "name": "Schist",
+      "release_tag": "v2.1",
+      "license": "MIT",
       "subtitle": "Multiband dynamics",
       "repo": "https://github.com/epsilon-records/schist",
       "releases": "https://github.com/epsilon-records/schist/releases/latest",
@@ -228,6 +254,8 @@
     },
     {
       "name": "Geode",
+      "release_tag": "v2.0",
+      "license": "MIT",
       "subtitle": "Reverb",
       "repo": "https://github.com/epsilon-records/geode",
       "releases": "https://github.com/epsilon-records/geode/releases/latest",
@@ -243,6 +271,8 @@
     },
     {
       "name": "Malachite",
+      "release_tag": "v1.2.0",
+      "license": "MIT",
       "subtitle": "Acid bass synth",
       "repo": "https://github.com/epsilon-records/malachite",
       "releases": "https://github.com/epsilon-records/malachite/releases/latest",

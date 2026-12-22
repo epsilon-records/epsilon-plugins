@@ -1,12 +1,12 @@
 # Epsilon Audio
 
-> Epsilon Audio is a free, open-source series of fifteen audio plugins (3 instruments and 12 effects) from Epsilon Records, Amsterdam. They come in VST3, AU and CLAP formats for macOS (universal), Windows (x64) and Linux (x64), with VST2 on Windows and Linux. Every plugin is free, MIT-licensed and ships with factory presets and a manual.
+> Epsilon Audio is a free series of fifteen audio plugins (3 instruments and 12 effects) from Epsilon Records, Amsterdam. They come in VST3, AU and CLAP formats for macOS (universal), Windows (x64) and Linux (x64), with VST2 on Windows and Linux. Every plugin is free and ships with factory presets and a manual.
 
 ## Pages
 
 - [Epsilon Audio](https://plugins.epsilonrecords.com/): the full catalogue, download links and what each plugin does
 - [Install guides](https://plugins.epsilonrecords.com/install): where the plugin files go on macOS, Windows and Linux, and troubleshooting
-- [How they're made](https://plugins.epsilonrecords.com/made): clean-room designs written from scratch, open source under the MIT licence
+- [How they're made](https://plugins.epsilonrecords.com/made): clean-room designs written from scratch, with separate licences for each plugin
 
 ## Plugins
 

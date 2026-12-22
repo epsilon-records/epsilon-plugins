@@ -23,3 +23,14 @@ for (const os of ['mac', 'win', 'linux']) {
   assert(install.includes(`id="steps-${os}"`), `${os}: missing install instructions`);
 }
 console.log(`${data.plugins.length} static cards/release links, ${data.tasks.length + 1} task links and three OS install guides verified without script execution.`);
+
+// Each product advertises the licence of its catalogued release.
+const graph = JSON.parse(readFileSync('site/index.html', 'utf8')
+  .match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+for (const plugin of data.plugins) {
+  const page = readFileSync(`site/${plugin.name.toLowerCase()}.html`, 'utf8');
+  const url = `${plugin.repo}/blob/${encodeURIComponent(plugin.release_tag)}/LICENSE`;
+  assert.equal(graph.find(item => item['@id'] === plugin.uri + '#software')?.license, url);
+  assert(page.includes(`href="${url}"`), plugin.name);
+  assert(page.includes(`<td>${plugin.license}</td>`), plugin.name);
+}
