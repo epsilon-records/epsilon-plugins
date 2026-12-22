@@ -135,6 +135,7 @@ ${JSON.stringify(ld, null, 2).replace(/<\//g, "<\\/")}
       <span>© 2026 Nate Houk / Epsilon Records · MIT License</span>
     </div>
     <nav aria-label="Footer">
+      <a href="https://madebyepsilon.com/">Made with ❤️ by Epsilon</a>
       <a href="/">Plugins</a>
       <a href="install">Install guides</a>
       <a href="https://epsilonrecords.com/privacy/">Privacy</a>
