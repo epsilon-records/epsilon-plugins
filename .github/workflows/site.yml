@@ -6,6 +6,14 @@ on:
 permissions:
   contents: read
 jobs:
+  standalone:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node installers/standalone.mjs verify
+      - run: node scripts/test-standalone.mjs
   check:
     runs-on: ubuntu-latest
     steps:
@@ -15,16 +23,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22
+      - run: node scripts/test-standalone.mjs
       - run: node scripts/generate-plugin-pages.mjs
       - name: Generated catalogue stays in sync
         run: git diff --exit-code
       - run: node scripts/check-catalogue.mjs
-      - run: node scripts/test-standalone.mjs
-  standalone:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - run: node installers/standalone.mjs verify
-      - run: node scripts/test-standalone.mjs

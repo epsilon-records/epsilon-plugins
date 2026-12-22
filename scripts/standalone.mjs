@@ -24,7 +24,7 @@ export function approved(plugins, records) {
   return files;
 }
 
-export function downloads(plugins) {
+export function standaloneDownloads(plugins) {
   const files = approved(plugins, JSON.parse(readFileSync("scripts/standalone.json")));
   const dir = "site/standalone";
   const stat = lstatSync(dir, { throwIfNoEntry: false });

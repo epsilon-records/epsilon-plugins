@@ -7,9 +7,9 @@
 // and the pages cannot drift. The inline script in index.html only enhances that markup.
 import { readFileSync, writeFileSync } from "node:fs";
 
-import { downloads } from "./standalone.mjs";
+import { standaloneDownloads } from "./standalone.mjs";
 const data = JSON.parse(readFileSync("plugins.json", "utf8"));
-const apps = downloads(data.plugins);
+const apps = standaloneDownloads(data.plugins);
 const display = JSON.parse(readFileSync("scripts/catalogue-display.json", "utf8"));
 const SITE = "https://plugins.epsilonrecords.com";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

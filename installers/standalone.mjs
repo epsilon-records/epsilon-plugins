@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { approved, digest } from "../scripts/standalone.mjs";
 
 const run = (tool, ...args) => execFileSync(tool, args, { encoding: "utf8" }).trim();
-const plugins = JSON.parse(readFileSync("plugins.json"));
+const plugins = JSON.parse(readFileSync("plugins.json")).plugins;
 const [mode, input, team, output] = process.argv.slice(2);
 
 function checkApp(path, product, team) {
