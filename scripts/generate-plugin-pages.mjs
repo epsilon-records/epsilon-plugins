@@ -7,7 +7,9 @@
 // and the pages cannot drift. The inline script in index.html only enhances that markup.
 import { readFileSync, writeFileSync } from "node:fs";
 
+import { downloads } from "./standalone.mjs";
 const data = JSON.parse(readFileSync("plugins.json", "utf8"));
+const apps = downloads(data.plugins);
 const display = JSON.parse(readFileSync("scripts/catalogue-display.json", "utf8"));
 const SITE = "https://plugins.epsilonrecords.com";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -25,6 +27,10 @@ const formatsFor = os => data.platforms[os].join(", ");
 const allFormats = [...new Set(Object.values(data.platforms).flat())];
 
 function page(p) {
+  const app = apps.get(p.name);
+  const standalone = app ? `
+    <p class="cta"><a class="btn btn-primary" href="/standalone/${app.file}" download aria-describedby="app-details">Download for macOS</a></p>
+    <p id="app-details">Standalone ${esc(p.name)} app · Universal installer for Apple silicon and Intel (.pkg)</p>` : "";
   const id = p.name.toLowerCase();
   const url = `${SITE}/${id}`;
   const img = `${SITE}/img/${id}.webp`;
@@ -108,9 +114,9 @@ ${JSON.stringify(ld, null, 2).replace(/<\//g, "<\\/")}
   <div class="wrap">
     <p class="label">${esc(taskName[p.task].name)} · ${esc(kind)}</p>
     <h1>${esc(p.name)}: ${esc(p.subtitle.toLowerCase())}</h1>
-    <p class="lede">${esc(p.name)} is a free, open-source ${esc(kind)} plugin. ${esc(p.summary)}</p>
+    <p class="lede">${esc(p.name)} is a free, open-source ${esc(kind)} plugin. ${esc(p.summary)}</p>${standalone}
     <p>Version ${esc(p.version)} comes with ${p.factory_presets} factory presets and a manual. It runs on macOS, Windows and Linux as ${esc(allFormats.slice(0, 3).join(", "))}, with VST2 on Windows and Linux. It costs nothing and the source is public under the MIT licence.</p>
-    <p class="cta"><a class="btn btn-primary" href="${esc(p.releases)}" target="_blank" rel="noopener">Download ${esc(p.name)}</a> <a class="btn" href="${esc(p.repo)}/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a> <a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">Source</a></p>
+    <p class="cta"><a class="btn${app ? "" : " btn-primary"}" href="${esc(p.releases)}" target="_blank" rel="noopener">${app ? "Download plugin" : `Download ${esc(p.name)}`}</a> <a class="btn" href="${esc(p.repo)}/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a> <a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">Source</a></p>
     <p><img src="img/${id}.webp" alt="${esc(alt)}" width="${w}" height="${h}" style="height:auto"></p>
 
     <h2>Facts</h2>

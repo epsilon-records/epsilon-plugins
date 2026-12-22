@@ -19,3 +19,12 @@ jobs:
       - name: Generated catalogue stays in sync
         run: git diff --exit-code
       - run: node scripts/check-catalogue.mjs
+      - run: node scripts/test-standalone.mjs
+  standalone:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node installers/standalone.mjs verify
+      - run: node scripts/test-standalone.mjs
