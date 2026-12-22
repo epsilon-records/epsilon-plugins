@@ -1,10 +1,11 @@
 // Run from the repository root on macOS. Never sign, submit, install or publish.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, constants, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { copyFileSync, constants, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { approved, digest } from "../scripts/standalone.mjs";
+import { replaceStandalone } from "./replace-standalone.mjs";
+import { approved, digest, standaloneDownloads } from "../scripts/standalone.mjs";
 
 const run = (tool, ...args) => execFileSync(tool, args, { encoding: "utf8" }).trim();
 const plugins = JSON.parse(readFileSync("plugins.json")).plugins;
@@ -45,7 +46,7 @@ if (mode === "build") {
     "--version", product.version, resolve(output));
 } else {
   assert(["stage", "verify"].includes(mode));
-  const records = approved(plugins, JSON.parse(readFileSync("scripts/standalone.json")));
+  const records = mode === "verify" ? standaloneDownloads(plugins) : approved(plugins, JSON.parse(readFileSync("scripts/standalone.json")));
   const work = mkdtempSync(join(tmpdir(), "standalone-"));
   try {
     for (const r of records.values()) {
@@ -55,11 +56,7 @@ if (mode === "build") {
       copyFileSync(path, copy, constants.COPYFILE_EXCL);
       checkPackage(copy, r, work);
     }
-    if (mode === "stage" && records.size) {
-      mkdirSync("site/standalone");
-      for (const r of records.values())
-        copyFileSync(join(work, r.file), join("site/standalone", r.file), constants.COPYFILE_EXCL);
-    }
+    if (mode === "stage" && records.size) replaceStandalone(process.cwd(), work, records);
   } finally {
     rmSync(work, { recursive: true, force: true });
   }

@@ -9,3 +9,9 @@ No app is offered by default. Keep scripts/standalone.json empty until a separat
 5. During authorized rollout verify a direct HTTPS 200 on plugins.epsilonrecords.com/standalone/ with the exact filename, attachment disposition, binary content type and pinned hash. Stop on any redirect or mismatch.
 
 Run `node scripts/test-standalone.mjs` for offline fixtures. With Playwright and Chromium available add `--browser` for keyboard downloads at 375 and 1440 pixels. The local fixture server reads the configured headers. Production delivery requires separate verification.
+
+For subsequent activations, stage the entire approved set from a private directory. After every package passes validation, staging replaces the previous package directory, including unchanged filenames, and removes retired versions. Unexpected entries stop replacement. An empty manifest does not remove files automatically. Withdraw the last package explicitly and run verify.
+
+## Integration order
+
+Integrate the catalogue licence changes in #45 before #53, then apply #56. In scripts/generate-plugin-pages.mjs retain #53’s release-specific licence and suite controls, append the standalone button after the product introduction and keep #56’s conditional plugin link. Run both test-downloads.mjs and test-standalone.mjs after regeneration. Keep the standalone manifest empty until separate approval.

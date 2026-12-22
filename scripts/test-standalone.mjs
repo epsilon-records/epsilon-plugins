@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { replaceStandalone } from "../installers/replace-standalone.mjs";
 import { approved, digest } from "./standalone.mjs";
 
 const root = mkdtempSync(join(tmpdir(), "app-test-"));
@@ -30,20 +31,34 @@ try {
     {team:""}, {sha256:"bad"}, {file:"https://example.org/a.pkg"}, {file:"../VST3.pkg"}])
     assert.throws(() => approved(plugins, [{...first, ...patch}]));
   assert.throws(() => approved(plugins, [first, first]));
+  const verify = () => execFileSync(process.execPath, [join(process.cwd(), "installers/standalone.mjs"), "verify"],
+    {cwd: root, stdio: "pipe"});
+  verify();
+  mkdirSync(dir);
+  writeFileSync(join(dir, "Unexpected.pkg"), bytes);
+  assert.throws(verify, /Unexpected.pkg/);
+  rmSync(join(dir, "Unexpected.pkg"));
   manifest([first]);
   assert.throws(generate);
-  mkdirSync(dir);
   writeFileSync(join(dir, first.file), "modified");
   assert.throws(generate);
   for (const r of records) writeFileSync(join(dir, r.file), bytes);
   assert.throws(generate); // unlisted packages in the public directory
+  assert.throws(verify, new RegExp(records[1].file));
+  const source = join(root, "private");
+  mkdirSync(source);
+  writeFileSync(join(source, first.file), bytes);
   if (process.platform === "darwin") {
-    const source = join(root, "private");
-    mkdirSync(source);
-    writeFileSync(join(source, first.file), bytes);
     const command = [join(process.cwd(), "installers/standalone.mjs"), "stage", source];
     assert.throws(() => execFileSync(process.execPath, command, {cwd: root, stdio: "pipe"}), /pkgutil --check-signature/);
   }
+  assert.throws(() => replaceStandalone(root, source, records), /ENOENT/);
+  assert.deepEqual(readFileSync(join(dir, records[1].file)), bytes);
+  replaceStandalone(root, source, [first]);
+  replaceStandalone(root, source, [first]);
+  generate();
+  for (const r of records) writeFileSync(join(source, r.file), bytes);
+  replaceStandalone(root, source, records);
   manifest(records);
   generate();
   for (const r of records) {
