@@ -70,6 +70,24 @@ locations = ET.parse(site / "sitemap.xml").findall(".//{http://www.sitemaps.org/
 assert sorted(x.text for x in locations) == sorted(urls)
 assert f"Sitemap: {origin}/sitemap.xml" in (site / "robots.txt").read_text()
 assert (site / "llms.txt").stat().st_size
+
+# humans.txt (humanstxt.org): standard sections and the expected team/site facts.
+humans = (site / "humans.txt").read_text()
+for section in ("/* TEAM */", "/* SITE */"):
+    assert section in humans, section
+for needle in (
+    "Nathaniel Houk", "Founder / Engineer", "Epsilon Records",
+    "Amsterdam, Netherlands", "hello@epsilonrecords.com",
+    "Last update:", "Language: English", "Doctype: HTML5",
+    "Standards: HTML5, CSS3, JavaScript", "Components:",
+):
+    assert needle in humans, needle
+for file in sorted(site.glob("*.html")):
+    assert '<link rel="author" href="/humans.txt" type="text/plain">' in file.read_text(), file
+humans_headers = next(r["values"] for r in config["headers"] if r["for"] == "/humans.txt")
+assert humans_headers["Content-Type"].startswith("text/plain")
+assert humans_headers.get("Cache-Control")
+
 aliases = {(r["from"], r["to"]) for r in config["redirects"] if r["status"] == 301}
 assert aliases == {(u + ("index" if u.endswith("/") else "") + ".html", u) for u in urls}
 print(f"Verified {len(urls)} public pages, 404, crawl files and redirects")
