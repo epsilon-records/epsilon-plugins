@@ -35,15 +35,15 @@
     --accent: #c6f432;
     --on-accent: #000000;
     --accent-soft: color-mix(in srgb, var(--accent) 45%, #ffffff);
-    --accent-ink: var(--text);        /* kept for mirrors that read it: the accent is never ink */
+    --accent-ink: var(--text); /* kept for mirrors that read it: the accent is never ink */
     --accent-border: var(--line);
 
     /* ground and surfaces */
     --bg: color-mix(in srgb, var(--accent) 18%, #ffffff);
     --surface: #ffffff;
     --surface-2: var(--accent-soft);
-    --line: #000000;           /* every border */
-    --line-control: #000000;   /* control boundaries (shared 0054); light in dark */
+    --line: #000000; /* every border */
+    --line-control: #000000; /* control boundaries (shared 0054); light in dark */
     --line-strong: #000000;
     --border-width: 2px;
 
@@ -67,8 +67,8 @@
     --code-fg: #f4f4f2;
 
     /* type: one family on every site (shared 0114). Fluid scale, ratio ~1.2, body floor 16 px (audit F-09) */
-    --font-body: 'Space Grotesk', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-body: "Space Grotesk", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --font-display: var(--font-body);
     --weight-base: 500;
     --weight-heading: 700;
@@ -121,13 +121,18 @@
     --dur-4: 500ms;
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-    --ease-tick: cubic-bezier(0.34, 1.3, 0.64, 1);  /* the one restrained overshoot, specs and toasts only */
+    --ease-tick: cubic-bezier(
+      0.34,
+      1.3,
+      0.64,
+      1
+    ); /* the one restrained overshoot, specs and toasts only */
     --pulse: 484ms;
   }
 
   /* Dark: only when the visitor chooses it. The theme switch sets data-theme to
    * 'dark', or to 'system' to follow the device. No attribute means light. */
-  :root[data-theme='dark'] {
+  :root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #17191d;
     --surface: #2a2e36;
@@ -142,7 +147,7 @@
     --danger: #ff8a80;
   }
   @media (prefers-color-scheme: dark) {
-    :root[data-theme='system'] {
+    :root[data-theme="system"] {
       color-scheme: dark;
       --bg: #17191d;
       --surface: #2a2e36;
@@ -160,7 +165,11 @@
 
   @media (prefers-reduced-motion: reduce) {
     :root {
-      --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; --pulse: 0ms;
+      --dur-1: 0ms;
+      --dur-2: 0ms;
+      --dur-3: 0ms;
+      --dur-4: 0ms;
+      --pulse: 0ms;
     }
   }
 
@@ -168,16 +177,24 @@
    * else; ground, type, borders and shadows are the family's (shared 0114). ---- */
 
   /* LabelKit and the label site: lime. */
-  :root[data-product='labelkit'],
-  :root[data-product='label-site'] { --accent: #c6f432; }
+  :root[data-product="labelkit"],
+  :root[data-product="label-site"] {
+    --accent: #c6f432;
+  }
 
   /* AudioKit site and console, and the billing surfaces that borrow its block
    * (knowledge#74): amber. */
-  :root[data-product='audiokit'] { --accent: #ffb547; }
+  :root[data-product="audiokit"] {
+    --accent: #ffb547;
+  }
 
   /* Plugins site: malachite. Strata hues live in the product repo (content, not chrome). */
-  :root[data-product='plugins'] { --accent: #5cc3a3; }
+  :root[data-product="plugins"] {
+    --accent: #5cc3a3;
+  }
 
   /* Eurorack site (eurorack.epsilonrecords.com): azurite. */
-  :root[data-product='eurorack'] { --accent: #4fb3e8; }
+  :root[data-product="eurorack"] {
+    --accent: #4fb3e8;
+  }
 }

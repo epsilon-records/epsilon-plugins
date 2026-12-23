@@ -8,7 +8,7 @@ mkdir -p "$work" && cd "$work"
 [ -d dpf ] || git clone -q --depth 1 --recursive https://github.com/DISTRHO/DPF.git dpf
 : > versions.txt
 for name in $(python3 -c "import json;print(' '.join(p['name'] for p in json.load(open('$here/plugins.json'))['plugins']))"); do
-  repo="$(echo "$name" | tr 'A-Z' 'a-z')"
+  repo="$(echo "$name" | tr '[:upper:]' '[:lower:]')"
   tag="$(git ls-remote --tags --refs "https://github.com/epsilon-records/$repo" 'v*' | awk -F/ '{print $3}' | sort -V | tail -1)"
   rm -rf "$repo"
   git -c advice.detachedHead=false clone -q --depth 1 --branch "$tag" "https://github.com/epsilon-records/$repo" "$repo"

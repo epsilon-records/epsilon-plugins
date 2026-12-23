@@ -151,6 +151,17 @@ The [`site/`](site) folder is a static website for the series (no build step): t
 
 This repository is a static index: it defines no serverless functions, no OpenAPI document and no public API routes. The home page posts its newsletter form to Epsilon Records' own `/api/records` route, which lives in another repository; nothing in this repository exposes an API. The API try-it key-entry work therefore does not apply here.
 
+## Checks
+
+One command runs every check from the repository root:
+
+```
+npm ci
+npm run check
+```
+
+`npm run check` regenerates the plugin pages and fails if the committed files drift, checks Prettier formatting for CSS and JavaScript (HTML is excluded because `scripts/check-site.py` and the i18n build match its exact markup), lints JavaScript with type-aware ESLint, CSS with Stylelint, the workflows with actionlint and the shell script with shellcheck, type-checks the scripts, and runs the catalogue and site checks. CI runs the same command on every pull request and push to `main`.
+
 ## Machine-readable index
 
 [`plugins.json`](plugins.json) lists every plugin with its repo, latest-release link, screenshot, subtitle, task (create, shape, distort, mix or finish), type, version, formats and plugin IDs, plus the website URL, for websites or scripts that need the catalogue.

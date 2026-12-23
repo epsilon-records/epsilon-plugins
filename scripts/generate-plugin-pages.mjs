@@ -10,9 +10,18 @@ import { readFileSync, writeFileSync } from "node:fs";
 const data = JSON.parse(readFileSync("plugins.json", "utf8"));
 const display = JSON.parse(readFileSync("scripts/catalogue-display.json", "utf8"));
 const SITE = "https://plugins.epsilonrecords.com";
-const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const taskName = Object.fromEntries(data.tasks.map(t => [t.id, t]));
-const OS = { "macos-universal": "macOS (Apple Silicon and Intel)", "windows-x64": "Windows (x64)", "linux-x64": "Linux (x64)" };
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+const taskName = Object.fromEntries(data.tasks.map((t) => [t.id, t]));
+const OS = {
+  "macos-universal": "macOS (Apple Silicon and Intel)",
+  "windows-x64": "Windows (x64)",
+  "linux-x64": "Linux (x64)",
+};
 
 // WebP (lossy, "VP8 ") pixel size, read from the file header.
 function webpSize(file) {
@@ -21,7 +30,7 @@ function webpSize(file) {
   return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
 }
 
-const formatsFor = os => data.platforms[os].join(", ");
+const formatsFor = (os) => data.platforms[os].join(", ");
 const allFormats = [...new Set(Object.values(data.platforms).flat())];
 
 function linkedData(value) {
@@ -38,16 +47,26 @@ function page(p) {
   const summary = p.summary.replace(/\.$/, "");
   const desc = `${p.name} is a free, open-source ${p.subtitle.toLowerCase()} ${kind} plugin from Epsilon Audio. ${summary}. ${allFormats.slice(0, 3).join(", ")} for macOS, Windows and Linux.`;
   const alt = `${p.name} interface`;
-  const peers = data.plugins.filter(q => q.task === p.task && q.name !== p.name);
+  const peers = data.plugins.filter((q) => q.task === p.task && q.name !== p.name);
   const ld = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": `${url}#software`,
-    name: p.name, url, description: p.summary, image: img,
-    applicationCategory: "MultimediaApplication", applicationSubCategory: p.subtitle,
-    operatingSystem: "macOS, Windows, Linux", softwareVersion: p.version,
-    isAccessibleForFree: true, license: `${data.repo}/blob/main/LICENSE`,
-    publisher: { "@type": "Organization", name: "Epsilon Records", url: "https://epsilonrecords.com/" },
+    name: p.name,
+    url,
+    description: p.summary,
+    image: img,
+    applicationCategory: "MultimediaApplication",
+    applicationSubCategory: p.subtitle,
+    operatingSystem: "macOS, Windows, Linux",
+    softwareVersion: p.version,
+    isAccessibleForFree: true,
+    license: `${data.repo}/blob/main/LICENSE`,
+    publisher: {
+      "@type": "Organization",
+      name: "Epsilon Records",
+      url: "https://epsilonrecords.com/",
+    },
     isPartOf: { "@id": `${SITE}/#plugins` },
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   };
@@ -56,9 +75,14 @@ function page(p) {
     ["Price", "Free, open source under the MIT licence"],
     ["Version", p.version],
     ["Factory presets", p.factory_presets],
-    ...Object.keys(OS).map(k => [OS[k], formatsFor(k)]),
+    ...Object.keys(OS).map((k) => [OS[k], formatsFor(k)]),
     ["CLAP ID", `<code>${esc(p.clap_id)}</code>`],
-  ].map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${typeof v === "string" && v.startsWith("<code>") ? v : esc(v)}</td></tr>`).join("\n        ");
+  ]
+    .map(
+      ([k, v]) =>
+        `<tr><th scope="row">${esc(k)}</th><td>${typeof v === "string" && v.startsWith("<code>") ? v : esc(v)}</td></tr>`,
+    )
+    .join("\n        ");
   return `<!doctype html>
 <html lang="en" data-product="plugins">
 <head>
@@ -141,7 +165,7 @@ ${linkedData({
     <p class="note">Install: unpack the download and copy the plugin files into your system's plugin folders, then rescan in your host. The <a href="install">install guides</a> show where.</p>
 
     <h2>More from Epsilon Audio</h2>
-    <p><a href="/#plugins">All fifteen plugins</a>${peers.length ? `. Also in ${esc(taskName[p.task].name)}: ${peers.map(q => `<a href="${q.name.toLowerCase()}">${esc(q.name)}</a>`).join(", ")}` : ""}. Written from scratch: <a href="made">how they're made</a>.</p>
+    <p><a href="/#plugins">All fifteen plugins</a>${peers.length ? `. Also in ${esc(taskName[p.task].name)}: ${peers.map((q) => `<a href="${q.name.toLowerCase()}">${esc(q.name)}</a>`).join(", ")}` : ""}. Written from scratch: <a href="made">how they're made</a>.</p>
   </div>
 </main>
 
@@ -171,20 +195,31 @@ ${linkedData({
 // Replace the text between two marker lines, or fail loudly if they are missing.
 function between(file, start, end, body) {
   const t = readFileSync(file, "utf8");
-  const a = t.indexOf(start), b = t.indexOf(end);
+  const a = t.indexOf(start),
+    b = t.indexOf(end);
   if (a < 0 || b < a) throw new Error(`${file}: markers not found`);
   writeFileSync(file, t.slice(0, a + start.length) + "\n" + body + t.slice(b));
 }
 
 for (const p of data.plugins) writeFileSync(`site/${p.name.toLowerCase()}.html`, page(p));
 
-const urls = [`${SITE}/`, `${SITE}/install`, `${SITE}/made`, ...data.plugins.map(p => `${SITE}/${p.name.toLowerCase()}`)];
-writeFileSync("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+const urls = [
+  `${SITE}/`,
+  `${SITE}/install`,
+  `${SITE}/made`,
+  ...data.plugins.map((p) => `${SITE}/${p.name.toLowerCase()}`),
+];
+writeFileSync(
+  "site/sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc></url>\n`).join("")}</urlset>
-`);
+${urls.map((u) => `  <url><loc>${u}</loc></url>\n`).join("")}</urlset>
+`,
+);
 
-writeFileSync("site/llms.txt", `# Epsilon Audio
+writeFileSync(
+  "site/llms.txt",
+  `# Epsilon Audio
 
 > Epsilon Audio is a free, open-source series of fifteen audio plugins (3 instruments and 12 effects) from Epsilon Records, Amsterdam. They come in VST3, AU and CLAP formats for macOS (universal), Windows (x64) and Linux (x64), with VST2 on Windows and Linux. Every plugin is free, MIT-licensed and ships with factory presets and a manual.
 
@@ -198,34 +233,53 @@ writeFileSync("site/llms.txt", `# Epsilon Audio
 
 Each plugin has its own page, with its formats, version and download link, and its own source repository.
 
-${data.plugins.map(p => `- [${p.name}](${SITE}/${p.name.toLowerCase()}): ${p.summary.replace(/\.$/, "")}.`).join("\n")}
+${data.plugins.map((p) => `- [${p.name}](${SITE}/${p.name.toLowerCase()}): ${p.summary.replace(/\.$/, "")}.`).join("\n")}
 
 ## Source
 
 - [epsilon-plugins on GitHub](${data.repo}): the plugin index and machine-readable catalogue (plugins.json)
 - [Epsilon Records](https://epsilonrecords.com): the label behind Epsilon Audio
-`);
+`,
+);
 // Limit permanent redirects to published HTML files on the canonical host.
-between("netlify.toml", "# generated:aliases", "# /generated:aliases",
-  urls.map(url => {
-    const path = new URL(url).pathname;
-    return `
+between(
+  "netlify.toml",
+  "# generated:aliases",
+  "# /generated:aliases",
+  urls
+    .map((url) => {
+      const path = new URL(url).pathname;
+      return `
 [[redirects]]
   from = "${SITE}${path === "/" ? "/index" : path}.html"
   to = "${SITE}${path}"
   status = 301
   force = true
 `;
-  }).join(""));
-between("netlify.toml", "# generated:plugins", "# /generated:plugins",
-  data.plugins.map(p => `\n[[redirects]]\n  from = "/${p.name.toLowerCase()}"\n  to = "/${p.name.toLowerCase()}.html"\n  status = 200\n`).join(""));
+    })
+    .join(""),
+);
+between(
+  "netlify.toml",
+  "# generated:plugins",
+  "# /generated:plugins",
+  data.plugins
+    .map(
+      (p) =>
+        `\n[[redirects]]\n  from = "/${p.name.toLowerCase()}"\n  to = "/${p.name.toLowerCase()}.html"\n  status = 200\n`,
+    )
+    .join(""),
+);
 // ---- site/index.html: static catalogue, install steps and releases (EPSILON-237) ----
-const shortVersion = v => v.replace(/\.0$/, ""); // 2.1.0 -> 2.1, as shown on the cards
-const pid = p => p.name.toLowerCase();
-for (const p of data.plugins) if (!display.plugins[pid(p)]) throw new Error(`catalogue-display.json: no entry for ${p.name}`);
-const taskLabel = Object.fromEntries(data.tasks.map(t => [t.id, t.name]));
+const shortVersion = (v) => v.replace(/\.0$/, ""); // 2.1.0 -> 2.1, as shown on the cards
+const pid = (p) => p.name.toLowerCase();
+for (const p of data.plugins)
+  if (!display.plugins[pid(p)]) throw new Error(`catalogue-display.json: no entry for ${p.name}`);
+const taskLabel = Object.fromEntries(data.tasks.map((t) => [t.id, t.name]));
 const card = (p, i) => {
-  const id = pid(p), x = display.plugins[id], v = shortVersion(p.version);
+  const id = pid(p),
+    x = display.plugins[id],
+    v = shortVersion(p.version);
   return `    <article class="card" id="${id}" data-cat="${p.task}" data-kind="${esc(x.kind)}" data-version="${v}" data-presets="${p.factory_presets}" style="--c:${x.color}">
       <div class="shot"><img src="img/${id}.webp" alt="${esc(p.name)} interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
@@ -235,7 +289,7 @@ const card = (p, i) => {
         <p class="hl">${esc(x.hl)}</p>
         <dl>
           <dt>Presets</dt><dd>${p.factory_presets} factory</dd>
-          <dt>Formats</dt><dd>${["VST3", "AU", "CLAP", "VST2"].filter(f => allFormats.includes(f)).join(" · ")}</dd>
+          <dt>Formats</dt><dd>${["VST3", "AU", "CLAP", "VST2"].filter((f) => allFormats.includes(f)).join(" · ")}</dd>
 ${x.midi ? `          <dt>MIDI</dt><dd>${esc(x.midi)}</dd>\n` : ""}${x.sidechain ? `          <dt>Sidechain</dt><dd>${esc(x.sidechain)}</dd>\n` : ""}          <dt>CLAP ID</dt><dd><code>${esc(p.clap_id)}</code></dd>
         </dl>
         <div class="actions">
@@ -246,11 +300,17 @@ ${x.midi ? `          <dt>MIDI</dt><dd>${esc(x.midi)}</dd>\n` : ""}${x.sidechain
       </div>
     </article>`;
 };
-const tasksJson = JSON.stringify([["all", "All", display.tasks.all], ...data.tasks.map(t => [t.id, t.name, display.tasks[t.id]])]);
-const taskLinks = [["all", "All", "grid"], ...data.tasks.map(t => [t.id, t.name, pid(data.plugins.find(p => p.task === t.id))])];
+const tasksJson = JSON.stringify([
+  ["all", "All", display.tasks.all],
+  ...data.tasks.map((t) => [t.id, t.name, display.tasks[t.id]]),
+]);
+const taskLinks = [
+  ["all", "All", "grid"],
+  ...data.tasks.map((t) => [t.id, t.name, pid(data.plugins.find((p) => p.task === t.id))]),
+];
 const catalogue = `      <!-- Ordinary links work without scripting; the inline script enhances them into filters. -->
       <div class="filters" role="group" aria-label="Browse plugins by task" id="filters">
-${taskLinks.map(([id, name, target]) => `        <a class="chip" href="#${target}">${esc(name)}<span class="n num">${id === "all" ? data.plugins.length : data.plugins.filter(p => p.task === id).length}</span></a>`).join("\n")}
+${taskLinks.map(([id, name, target]) => `        <a class="chip" href="#${target}">${esc(name)}<span class="n num">${id === "all" ? data.plugins.length : data.plugins.filter((p) => p.task === id).length}</span></a>`).join("\n")}
       </div>
       <p class="task-jump-note">Task links jump to the first matching plugin; all fifteen are listed below.</p>
       <p class="task-blurb" id="task-blurb" aria-live="polite" data-tasks="${esc(tasksJson)}">${esc(display.tasks.all)}</p>
@@ -258,30 +318,40 @@ ${taskLinks.map(([id, name, target]) => `        <a class="chip" href="#${target
 ${data.plugins.map(card).join("\n")}
       </div>
       `;
-between("site/index.html", "<!-- generated:catalogue -->", "<!-- /generated:catalogue -->", catalogue);
+between(
+  "site/index.html",
+  "<!-- generated:catalogue -->",
+  "<!-- /generated:catalogue -->",
+  catalogue,
+);
 
-const names = data.plugins.map(p => p.name).join("|");
+const names = data.plugins.map((p) => p.name).join("|");
 const stepsFor = (os, o) => {
   const formats = data.platforms[o.platform];
   const extra = o.extra;
   const code = extra.command ? extra.command.replace("{names}", names) : "";
   return `        <ol class="steps" id="steps-${os}" data-os="${os}" aria-label="${esc(o.label)}">
-          <li><div><h3>Download the ${esc(o.zip)} zip</h3><p>From the plugin's Releases page. It contains:</p><div class="formats">${formats.map(f => `<span class="fmt">${esc(f)}</span>`).join("")}</div></div></li>
+          <li><div><h3>Download the ${esc(o.zip)} zip</h3><p>From the plugin's Releases page. It contains:</p><div class="formats">${formats.map((f) => `<span class="fmt">${esc(f)}</span>`).join("")}</div></div></li>
           <li><div><h3>Copy each format to its folder</h3>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Where each ${esc(o.label)} plugin format lives"><table class="paths"><thead><tr><th>Format</th><th>File</th><th>Folder</th></tr></thead><tbody>
-${o.rows.map(r => `              <tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td><code>${esc(r[2])}</code></td></tr>`).join("\n")}
+${o.rows.map((r) => `              <tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td><code>${esc(r[2])}</code></td></tr>`).join("\n")}
             </tbody></table></div></div></li>
           <li><div><h3>${esc(extra.title)}</h3><p>${esc(extra.text)}</p>
 ${code ? `            <div class="code"><pre id="os-code" tabindex="0" aria-label="Install command for macOS">${esc(code)}</pre><button class="copy" data-copy="os-code" type="button">Copy</button></div>\n` : ""}          </div></li>
         </ol>`;
 };
 const install = `        <div class="os-steps">
-${Object.entries(display.install).map(([os, o]) => `          <p class="label os-label" data-os="${os}">${esc(o.label)}</p>\n${stepsFor(os, o)}`).join("\n")}
+${Object.entries(display.install)
+  .map(
+    ([os, o]) =>
+      `          <p class="label os-label" data-os="${os}">${esc(o.label)}</p>\n${stepsFor(os, o)}`,
+  )
+  .join("\n")}
         </div>
         <div class="releases">
           <p class="label">Latest releases</p>
           <div class="release-list" id="releases">
-${data.plugins.map(p => `            <a href="${esc(p.releases)}" target="_blank" rel="noopener"><b>${esc(p.name)}</b><span>v${shortVersion(p.version)} ↗</span></a>`).join("\n")}
+${data.plugins.map((p) => `            <a href="${esc(p.releases)}" target="_blank" rel="noopener"><b>${esc(p.name)}</b><span>v${shortVersion(p.version)} ↗</span></a>`).join("\n")}
           </div>
         </div>
         `;
@@ -292,7 +362,8 @@ between("site/index.html", "<!-- generated:install -->", "<!-- /generated:instal
   const t = readFileSync("site/index.html", "utf8");
   const total = data.plugins.reduce((a, p) => a + p.factory_presets, 0);
   const u = t.replace(/(id="preset-total">)\d+(<)/, `$1${total}$2`);
-  if (u === t && !t.includes(`id="preset-total">${total}<`)) throw new Error("preset-total not found");
+  if (u === t && !t.includes(`id="preset-total">${total}<`))
+    throw new Error("preset-total not found");
   writeFileSync("site/index.html", u);
 }
 console.log(`wrote ${data.plugins.length} pages`);

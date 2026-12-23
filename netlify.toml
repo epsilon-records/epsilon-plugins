@@ -230,3 +230,20 @@
   to = "/malachite.html"
   status = 200
 # /generated:plugins
+
+# Lighthouse runs in the deploy build and fails it unless every audited category
+# scores 100 (thresholds are fractions: 1.0 = 100). fail_deploy_on_score_thresholds
+# makes the plugin audit the publish directory before the deploy goes live, so a
+# regression cannot reach production. The plugin has no median-of-runs option
+# (that is @lhci/cli); it runs Lighthouse once per build.
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+
+  [plugins.inputs]
+    fail_deploy_on_score_thresholds = "true"
+
+  [plugins.inputs.thresholds]
+    performance = 1.0
+    accessibility = 1.0
+    best-practices = 1.0
+    seo = 1.0
