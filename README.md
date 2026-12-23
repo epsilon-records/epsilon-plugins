@@ -145,7 +145,11 @@ Malachite starts a second line: classic hardware instruments, recreated the same
 
 ## Website
 
-The [`site/`](site) folder is a static website for the series (no build step): the home page, [`install.html`](site/install.html) (install guides and troubleshooting, served at `/install`) and [`made.html`](site/made.html) (how the plugins are made, served at `/made`). It uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for cookie-free page counts (the loader is [`site/analytics.js`](site/analytics.js)), and a newsletter form that posts to Epsilon Records' `/api/records` with a plain HTML form (no script); the server accepts only the plugins site origin, emails a branded confirmation link, and redirects to `epsilonrecords.com/check-your-inbox/`. The privacy notice is at [epsilonrecords.com/privacy](https://epsilonrecords.com/privacy/). Netlify serves it via [`netlify.toml`](netlify.toml); to preview locally, open `site/index.html` or run `npx serve site`.
+The [`site/`](site) folder is a static website for the series (no build step): the home page, [`install.html`](site/install.html) (install guides and troubleshooting, served at `/install`) and [`made.html`](site/made.html) (how the plugins are made, served at `/made`). It uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for cookie-free page counts (the loader is [`site/analytics.js`](site/analytics.js)), and a newsletter form that posts to Epsilon Records' `/api/records` with a plain HTML form (no script); the server accepts only the plugins site origin, emails a branded confirmation link, and redirects to `epsilonrecords.com/check-your-inbox/`. The privacy notice is at [epsilonrecords.com/privacy](https://epsilonrecords.com/privacy/). Netlify serves it via [`netlify.toml`](netlify.toml); to preview locally, open `site/index.html` or run `npx serve site`. The site also serves [`site/humans.txt`](site/humans.txt) at `/humans.txt` as plain text, following the [humanstxt.org](https://humanstxt.org/) convention, and every page links it with `<link rel="author">`.
+
+## API surface
+
+This repository is a static index: it defines no serverless functions, no OpenAPI document and no public API routes. The home page posts its newsletter form to Epsilon Records' own `/api/records` route, which lives in another repository; nothing in this repository exposes an API. The API try-it key-entry work therefore does not apply here.
 
 ## Machine-readable index
 

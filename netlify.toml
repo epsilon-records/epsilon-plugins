@@ -23,6 +23,13 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+# humans.txt is plain text by spec, and changes rarely.
+[[headers]]
+  for = "/humans.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
 # generated:aliases
 
 [[redirects]]
