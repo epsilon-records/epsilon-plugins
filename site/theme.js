@@ -7,7 +7,7 @@
   function read() {
     try {
       return localStorage.getItem(KEY);
-    } catch (e) {
+    } catch {
       return null;
     }
   }
@@ -42,7 +42,7 @@
         apply(current);
         try {
           localStorage.setItem(KEY, current);
-        } catch (e) {
+        } catch {
           /* private mode: applies for this page only */
         }
       });

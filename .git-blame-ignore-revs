@@ -1,0 +1,6 @@
+# Formatting-only commits, skipped by git blame. GitHub reads this file by itself; locally run:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# Merge commits preserve commit IDs, so list the commit as it landed on main.
+
+# Format CSS and JavaScript with Prettier
+8f4dc834cdfe28fe653c2454965c39d03cb3ae81

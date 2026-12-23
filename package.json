@@ -1,0 +1,30 @@
+{
+  "name": "epsilon-plugins",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "format": "prettier --write \"site/**/*.{css,js}\" \"scripts/**/*.mjs\" \"*.{json,mjs}\"",
+    "format:check": "prettier --check \"site/**/*.{css,js}\" \"scripts/**/*.mjs\" \"*.{json,mjs}\"",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:workflows && npm run lint:shell",
+    "lint:js": "eslint . --max-warnings 0",
+    "lint:css": "stylelint \"site/**/*.css\" --max-warnings 40",
+    "lint:workflows": "node scripts/actionlint.mjs",
+    "lint:shell": "shellcheck benchmarks/build.sh",
+    "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.browser.json",
+    "check": "node scripts/generate-plugin-pages.mjs && git diff --exit-code && npm run format:check && npm run lint && npm run typecheck && node scripts/check-catalogue.mjs && python3 scripts/check-site.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "stylelint": "18.3.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}

@@ -1,2 +1,4 @@
 installers/build/
 __pycache__/
+node_modules/
+lighthouse-report/

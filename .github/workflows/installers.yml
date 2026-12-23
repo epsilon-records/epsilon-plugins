@@ -52,7 +52,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/t" && tar xzf installers/build/out/*.tar.gz -C "$RUNNER_TEMP/t"
           HOME="$RUNNER_TEMP/home" sh "$RUNNER_TEMP"/t/*/install.sh
-          n=$(ls -d "$RUNNER_TEMP"/home/.vst3/*.vst3 | wc -l); echo "::notice::installed $n VST3 bundles"; [ "$n" -eq 15 ]
+          n=$(find "$RUNNER_TEMP/home/.vst3" -maxdepth 1 -name '*.vst3' | wc -l); echo "::notice::installed $n VST3 bundles"; [ "$n" -eq 15 ]
       - uses: actions/upload-artifact@v7
         with:
           name: suite-linux
@@ -77,7 +77,8 @@ jobs:
           security create-keychain -p "$KP" "$KC"; security set-keychain-settings -lut 21600 "$KC"; security unlock-keychain -p "$KP" "$KC"
           security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$CERT_PASSWORD" -T /usr/bin/productsign -T /usr/bin/codesign
           security set-key-partition-list -S apple-tool:,apple: -s -k "$KP" "$KC" >/dev/null
-          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          readarray -t keychains < <(security list-keychains -d user | tr -d '"')
+          security list-keychains -d user -s "$KC" "${keychains[@]}"
           rm -f "$RUNNER_TEMP/cert.p12"
           ID="$(security find-identity -v "$KC" | grep -o '"Developer ID Installer[^"]*"' | head -1 | tr -d '"' || true)"
           if [ -z "$ID" ]; then echo "::warning::No 'Developer ID Installer' identity in the certificate: the package will be unsigned"; exit 0; fi
@@ -94,18 +95,20 @@ jobs:
       - name: Test install on the runner
         run: |
           set -euo pipefail
-          pkg=$(ls installers/build/out/*.pkg)
+          pkg=$(find installers/build/out -maxdepth 1 -name '*.pkg' -print -quit)
           pkgutil --expand "$pkg" "$RUNNER_TEMP/expanded"
-          n=$(ls -d "$RUNNER_TEMP/expanded"/*.pkg | wc -l | tr -d ' ')
+          n=$(find "$RUNNER_TEMP/expanded" -maxdepth 1 -name '*.pkg' | wc -l | tr -d ' ')
           echo "::notice::$(basename "$pkg"): $n component packages, $(du -h "$pkg" | cut -f1)"
           sudo installer -pkg "$pkg" -target /
+          names=$(python3 -c "import json;print('|'.join(p['name'] for p in json.load(open('plugins.json'))['plugins']))")
           for f in VST3:vst3 Components:component CLAP:clap; do
-            c=$(ls -d /Library/Audio/Plug-Ins/${f%%:*}/*.${f##*:} 2>/dev/null | grep -c -E "$(python3 -c "import json;print('|'.join(p['name'] for p in json.load(open('plugins.json'))['plugins']))")" || true)
-            echo "::notice::default install: $c ${f%%:*} bundles"; [ "$c" -eq 15 ] || { echo "::error::expected 15 ${f%%:*} bundles"; exit 1; }
+            c=$(find "/Library/Audio/Plug-Ins/${f%%:*}" -maxdepth 1 -name "*.${f##*:}" 2>/dev/null | grep -c -E "$names" || true)
+            echo "::notice::default install: $c ${f%%:*} bundles"
+            if [ "$c" -ne 15 ]; then echo "::error::expected 15 ${f%%:*} bundles"; exit 1; fi
           done
           [ ! -e /Library/Audio/Plug-Ins/VST/Obsidian.vst ] || { echo "::error::VST2 should be off by default"; exit 1; }
-          ls "/Library/Documentation/Epsilon Audio" | head -3
-          xattr -lr /Library/Audio/Plug-Ins/VST3/Obsidian.vst3 | grep -q quarantine && { echo "::error::installed plugin is quarantined"; exit 1; } || true
+          find "/Library/Documentation/Epsilon Audio" -maxdepth 1 | head -3
+          if xattr -lr /Library/Audio/Plug-Ins/VST3/Obsidian.vst3 | grep -q quarantine; then echo "::error::installed plugin is quarantined"; exit 1; fi
           killall -9 AudioComponentRegistrar 2>/dev/null || true
           sleep 2
           auval -a 2>/dev/null | grep -i epsilon > "$RUNNER_TEMP/auval.txt" || true
@@ -163,7 +166,7 @@ jobs:
           path: dist
           merge-multiple: true
       - name: Checksums
-        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+        run: cd dist && sha256sum ./* > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: suite-${{ needs.version.outputs.v }}

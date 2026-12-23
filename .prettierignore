@@ -1,6 +1,9 @@
 # npm owns the lockfile.
 package-lock.json
 
+# The catalogue is data with a hand-kept layout; the site checks own its shape.
+plugins.json
+
 # Installed dependencies and local reports.
 node_modules/
 lighthouse-report/

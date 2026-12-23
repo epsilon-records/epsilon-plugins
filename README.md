@@ -147,6 +147,17 @@ Malachite starts a second line: classic hardware instruments, recreated the same
 
 The [`site/`](site) folder is a static website for the series (no build step): the home page, [`install.html`](site/install.html) (install guides and troubleshooting, served at `/install`) and [`made.html`](site/made.html) (how the plugins are made, served at `/made`). It uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for cookie-free page counts (the loader is [`site/analytics.js`](site/analytics.js)), and a newsletter form that posts to Epsilon Records' `/api/records` with a plain HTML form (no script); the server accepts only the plugins site origin, emails a branded confirmation link, and redirects to `epsilonrecords.com/check-your-inbox/`. The privacy notice is at [epsilonrecords.com/privacy](https://epsilonrecords.com/privacy/). Netlify serves it via [`netlify.toml`](netlify.toml); to preview locally, open `site/index.html` or run `npx serve site`.
 
+## Checks
+
+One command runs every check from the repository root:
+
+```
+npm ci
+npm run check
+```
+
+`npm run check` regenerates the plugin pages and fails if the committed files drift, checks Prettier formatting for CSS and JavaScript (HTML is excluded because `scripts/check-site.py` and the i18n build match its exact markup), lints JavaScript with type-aware ESLint, CSS with Stylelint, the workflows with actionlint and the shell script with shellcheck, type-checks the scripts, and runs the catalogue and site checks. CI runs the same command on every pull request and push to `main`.
+
 ## Machine-readable index
 
 [`plugins.json`](plugins.json) lists every plugin with its repo, latest-release link, screenshot, subtitle, task (create, shape, distort, mix or finish), type, version, formats and plugin IDs, plus the website URL, for websites or scripts that need the catalogue.
