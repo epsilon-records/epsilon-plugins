@@ -1,0 +1,15 @@
+/* TEAM */
+Founder/Engineer: Nathaniel Houk
+Organization: Epsilon Records
+Location: Amsterdam, Netherlands
+Contact: hello@epsilonrecords.com
+Site: https://plugins.epsilonrecords.com/
+Credits: Design and engineering of the Epsilon Audio plugin series, including the open-source plugin index published at plugins.epsilonrecords.com.
+
+/* SITE */
+Last update: 2026-12-23
+Language: English
+Doctype: HTML5
+Standards: HTML5, CSS3, JavaScript
+Components: Space Grotesk, JetBrains Mono, SVG, WebP
+Software: Static HTML, CSS and JavaScript, Netlify hosting, Cloudflare Web Analytics
