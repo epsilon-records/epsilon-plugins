@@ -1,0 +1,6 @@
+# npm owns the lockfile.
+package-lock.json
+
+# Installed dependencies and local reports.
+node_modules/
+lighthouse-report/

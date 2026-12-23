@@ -11,8 +11,19 @@
     // Explicit public content routes, not a prefix rule. Review additions for URL exposure.
     const paths = new Set(["/", "/install", "/made"]);
     // Referrers are only counted when they are a known public page on either site (or none).
-    const referrerPaths = new Set([...paths, "/about/", "/contact/", "/erms/", "/audiokit/", "/epsilon-audio/",
-      "/nieuwe-groove-collectief/", "/diverse-records/", "/collective/", "/partners/", "/anr-guide/"]);
+    const referrerPaths = new Set([
+      ...paths,
+      "/about/",
+      "/contact/",
+      "/erms/",
+      "/audiokit/",
+      "/epsilon-audio/",
+      "/nieuwe-groove-collectief/",
+      "/diverse-records/",
+      "/collective/",
+      "/partners/",
+      "/anr-guide/",
+    ]);
     const clean = (raw, allowed, origin) => {
       if (typeof raw !== "string" || !raw || /[?#]/.test(raw)) return false;
       const url = new URL(raw);
@@ -22,12 +33,18 @@
     };
     if (!clean(location.href, paths, "https://plugins.epsilonrecords.com")) return;
     const navigation = performance.getEntriesByType("navigation");
-    if (navigation.length !== 1 || !clean(navigation[0].name, paths, "https://plugins.epsilonrecords.com")) return;
+    if (
+      navigation.length !== 1 ||
+      !clean(navigation[0].name, paths, "https://plugins.epsilonrecords.com")
+    )
+      return;
     if (typeof document.referrer !== "string") return;
     if (document.referrer !== "" && !clean(document.referrer, referrerPaths)) return;
-    if (window.__epsilonAnalyticsInstalled || document.querySelector(
-      'script[data-cf-beacon], script[src*="cloudflareinsights.com/"]',
-    )) return;
+    if (
+      window.__epsilonAnalyticsInstalled ||
+      document.querySelector('script[data-cf-beacon], script[src*="cloudflareinsights.com/"]')
+    )
+      return;
 
     const beacon = document.createElement("script");
     beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
