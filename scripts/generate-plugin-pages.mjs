@@ -24,6 +24,10 @@ function webpSize(file) {
 const formatsFor = os => data.platforms[os].join(", ");
 const allFormats = [...new Set(Object.values(data.platforms).flat())];
 
+function linkedData(value) {
+  return JSON.stringify(value, null, 2).replaceAll("<", "\\u003c");
+}
+
 function page(p) {
   const id = p.name.toLowerCase();
   const url = `${SITE}/${id}`;
@@ -60,6 +64,8 @@ function page(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5cc3a3">
+<link rel="preload" href="/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -87,7 +93,17 @@ function page(p) {
 <script src="/theme.js"></script>
 <script src="/analytics.js" defer></script>
 <script type="application/ld+json">
-${JSON.stringify(ld, null, 2).replace(/<\//g, "<\\/")}
+${linkedData(ld)}
+</script>
+<script type="application/ld+json">
+${linkedData({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Epsilon Audio", item: SITE + "/" },
+    { "@type": "ListItem", position: 2, name: p.name, item: url },
+  ],
+})}
 </script>
 </head>
 <body>
@@ -111,7 +127,7 @@ ${JSON.stringify(ld, null, 2).replace(/<\//g, "<\\/")}
     <p class="lede">${esc(p.name)} is a free, open-source ${esc(kind)} plugin. ${esc(p.summary)}</p>
     <p>Version ${esc(p.version)} comes with ${p.factory_presets} factory presets and a manual. It runs on macOS, Windows and Linux as ${esc(allFormats.slice(0, 3).join(", "))}, with VST2 on Windows and Linux. It costs nothing and the source is public under the MIT licence.</p>
     <p class="cta"><a class="btn btn-primary" href="${esc(p.releases)}" target="_blank" rel="noopener">Download ${esc(p.name)}</a> <a class="btn" href="${esc(p.repo)}/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a> <a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">Source</a></p>
-    <p><img src="img/${id}.webp" alt="${esc(alt)}" width="${w}" height="${h}" style="height:auto"></p>
+    <p><img fetchpriority="high" src="img/${id}.webp" alt="${esc(alt)}" width="${w}" height="${h}" style="height:auto"></p>
 
     <h2>Facts</h2>
     <div class="table-scroll">
@@ -188,6 +204,18 @@ ${data.plugins.map(p => `- [${p.name}](${SITE}/${p.name.toLowerCase()}): ${p.sum
 - [epsilon-plugins on GitHub](${data.repo}): the plugin index and machine-readable catalogue (plugins.json)
 - [Epsilon Records](https://epsilonrecords.com): the label behind Epsilon Audio
 `);
+// Limit permanent redirects to published HTML files on the canonical host.
+between("netlify.toml", "# generated:aliases", "# /generated:aliases",
+  urls.map(url => {
+    const path = new URL(url).pathname;
+    return `
+[[redirects]]
+  from = "${SITE}${path === "/" ? "/index" : path}.html"
+  to = "${SITE}${path}"
+  status = 301
+  force = true
+`;
+  }).join(""));
 between("netlify.toml", "# generated:plugins", "# /generated:plugins",
   data.plugins.map(p => `\n[[redirects]]\n  from = "/${p.name.toLowerCase()}"\n  to = "/${p.name.toLowerCase()}.html"\n  status = 200\n`).join(""));
 // ---- site/index.html: static catalogue, install steps and releases (EPSILON-237) ----

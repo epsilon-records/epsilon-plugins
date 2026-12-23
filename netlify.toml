@@ -4,9 +4,135 @@
   command = ""
 
 [[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-vwOPzqXdm7VD6cERRu7/jXUiz1Basw7/N3NhHlVrQic=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com https://cloudflareinsights.com https://epsilonrecords.com"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
   for = "/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=86400"
+
+# generated:aliases
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/index.html"
+  to = "https://plugins.epsilonrecords.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/install.html"
+  to = "https://plugins.epsilonrecords.com/install"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/made.html"
+  to = "https://plugins.epsilonrecords.com/made"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/monolith.html"
+  to = "https://plugins.epsilonrecords.com/monolith"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/caldera.html"
+  to = "https://plugins.epsilonrecords.com/caldera"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/obsidian.html"
+  to = "https://plugins.epsilonrecords.com/obsidian"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/strata.html"
+  to = "https://plugins.epsilonrecords.com/strata"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/basalt.html"
+  to = "https://plugins.epsilonrecords.com/basalt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/gneiss.html"
+  to = "https://plugins.epsilonrecords.com/gneiss"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/mica.html"
+  to = "https://plugins.epsilonrecords.com/mica"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/flint.html"
+  to = "https://plugins.epsilonrecords.com/flint"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/granite.html"
+  to = "https://plugins.epsilonrecords.com/granite"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/slate.html"
+  to = "https://plugins.epsilonrecords.com/slate"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/magma.html"
+  to = "https://plugins.epsilonrecords.com/magma"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/talc.html"
+  to = "https://plugins.epsilonrecords.com/talc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/schist.html"
+  to = "https://plugins.epsilonrecords.com/schist"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/geode.html"
+  to = "https://plugins.epsilonrecords.com/geode"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://plugins.epsilonrecords.com/malachite.html"
+  to = "https://plugins.epsilonrecords.com/malachite"
+  status = 301
+  force = true
+# /generated:aliases
 
 [[redirects]]
   from = "/install"
