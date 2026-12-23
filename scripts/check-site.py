@@ -3,6 +3,7 @@ import base64
 import hashlib
 import json
 import re
+import subprocess
 import tomllib
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -121,6 +122,7 @@ for file in sorted(site.glob("*.html")):
     path = "/" if stem == "index" else f"/{stem}"
     english = file.read_text()
     assert '<script src="/i18n.mjs" defer></script>' in english, file
+    assert '<link rel="stylesheet" href="/i18n.css">' in english, file
     assert "data-lang-switch" in english, file
     assert 'hreflang="x-default"' in english, file
     assert '<meta property="og:locale" content="en_US">' in english, file
@@ -136,9 +138,13 @@ for file in sorted(site.glob("*.html")):
         og_locale = {"nl": "nl_NL", "de": "de_DE"}[locale]
         assert f'<meta property="og:locale" content="{og_locale}">' in html, loc
         assert '<script src="/i18n.mjs" defer></script>' in html, loc
+        assert '<link rel="stylesheet" href="/i18n.css">' in html, loc
         assert "data-lang-switch" in html, loc
         assert not re.search(r'href="/(?:nl|de)/(?:nl|de)/', html), loc
 not_found = (site / "404.html").read_text()
 assert '<html lang="en"' in not_found
 assert not (site / "nl" / "404.html").exists() and not (site / "de" / "404.html").exists()
+
+# The i18n helpers are plain JavaScript, so run their unit tests from here too.
+subprocess.run(["node", "--test", "scripts/i18n.test.mjs"], check=True)
 print(f"Verified {len(urls)} public pages, 404, crawl files and redirects")

@@ -145,7 +145,7 @@ Malachite starts a second line: classic hardware instruments, recreated the same
 
 ## Website
 
-The [`site/`](site) folder is a static website for the series (no build step): the home page, [`install.html`](site/install.html) (install guides and troubleshooting, served at `/install`) and [`made.html`](site/made.html) (how the plugins are made, served at `/made`). It uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for cookie-free page counts (the loader is [`site/analytics.js`](site/analytics.js)), and a newsletter form that posts to Epsilon Records' `/api/records` with a plain HTML form (no script); the server accepts only the plugins site origin, emails a branded confirmation link, and redirects to `epsilonrecords.com/check-your-inbox/`. The privacy notice is at [epsilonrecords.com/privacy](https://epsilonrecords.com/privacy/). Netlify serves it via [`netlify.toml`](netlify.toml); to preview locally, open `site/index.html` or run `npx serve site`. The site is also available in Dutch and German under `/nl/...` and `/de/...`; the English paths stay unprefixed. See [`I18N.md`](I18N.md) for the catalogs, the `eps_lang` preference and the central EpsilonKit sync.
+The [`site/`](site) folder is a static website for the series (no build step): the home page, [`install.html`](site/install.html) (install guides and troubleshooting, served at `/install`) and [`made.html`](site/made.html) (how the plugins are made, served at `/made`). It uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for cookie-free page counts (the loader is [`site/analytics.js`](site/analytics.js)), and a newsletter form that posts to Epsilon Records' `/api/records` with a plain HTML form (no script); the server accepts only the plugins site origin, emails a branded confirmation link, and redirects to `epsilonrecords.com/check-your-inbox/`. The privacy notice is at [epsilonrecords.com/privacy](https://epsilonrecords.com/privacy/). Netlify serves it via [`netlify.toml`](netlify.toml); to preview locally, open `site/index.html` or run `npx serve site`.
 
 ## Machine-readable index
 
@@ -154,3 +154,13 @@ The [`site/`](site) folder is a static website for the series (no build step): t
 ## License
 
 The plugins and this index are released under the [MIT License](LICENSE). © 2026 Nate Houk / Epsilon Records. Each plugin is built with [DPF](https://github.com/DISTRHO/DPF) and its bundled NanoVG, which are under the ISC license; the License section of each plugin's README lists its third-party components.
+
+## Localization
+
+The site ships in English, Dutch and German. English keeps every existing path
+(`/`, `/install`, `/made`, `/<plugin>`); Dutch and German mirror them under
+`/nl/...` and `/de/...`. Message catalogs live in [`site/i18n/`](site/i18n), the
+browser helpers in [`site/i18n.mjs`](site/i18n.mjs), and `scripts/i18n-build.mjs`
+generates the localized pages. The language selector stores `eps_lang` in a
+cookie and localStorage and syncs to the signed-in EpsilonKit preference. See
+[`I18N.md`](I18N.md).

@@ -19,5 +19,4 @@ jobs:
       - name: Generated catalogue stays in sync
         run: git diff --exit-code
       - run: node scripts/check-catalogue.mjs
-      - run: node --test scripts/i18n.test.mjs
       - run: python3 scripts/check-site.py

@@ -906,18 +906,9 @@ body { font-weight: var(--weight-base); }
 .theme-switch label:has(input:focus-visible) { outline: var(--focus-width) solid var(--focus-color); outline-offset: calc(var(--focus-offset) * -1 - var(--focus-width)); }
 /* On the accent fill the ring takes the fill's own ink, in both themes. */
 .theme-switch label:has(input:checked:focus-visible) { outline-color: var(--on-accent); }
-
-/* Language selector (i18n): a compact select in the family bar. */
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.lang-switch { display: inline-flex; align-items: center; order: 0; }
-.lang-field { display: inline-flex; align-items: center; }
-.lang-switch select {
-  min-height: 44px; padding: 0 10px; border: var(--border-width) solid var(--line-control); border-radius: var(--radius);
-  background: var(--surface); color: var(--text); font: 700 var(--step--1)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer;
-}
-.lang-switch select:hover { border-color: var(--text); color: var(--text-strong); }
 </style>
 
+<link rel="stylesheet" href="/i18n.css">
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>

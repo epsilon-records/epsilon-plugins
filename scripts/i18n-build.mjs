@@ -168,6 +168,7 @@ function stripInjected(html) {
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?/g, "")
     .replace(/<meta property="og:locale(?::alternate)?" content="[^"]+">\n?/g, "")
     .replace(/<script src="\/i18n\.mjs" defer><\/script>\n?/g, "")
+    .replace(/<link rel="stylesheet" href="\/i18n\.css">\n?/g, "")
     .replace(/[ \t]*<div class="lang-switch" data-lang-switch><\/div>\n?/g, "");
 }
 
@@ -209,6 +210,9 @@ function inject(html, locale, catalog, urlPath, translate) {
     } else {
       out = out.replace("</head>", '<script src="/i18n.mjs" defer></script>\n</head>');
     }
+  }
+  if (!out.includes('<link rel="stylesheet" href="/i18n.css">')) {
+    out = out.replace("</head>", '<link rel="stylesheet" href="/i18n.css">\n</head>');
   }
   if (!out.includes("data-lang-switch")) {
     const nav = /^([ \t]*)(<a class="btn btn-primary btn-sm" href="[^"]*">Download<\/a>)$/m;
