@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5cc3a3">
+<link rel="preload" href="/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Epsilon Audio">
@@ -30,6 +32,8 @@
 {
 "@context": "https://schema.org",
 "@graph": [
+{"@type": "WebSite", "url": "https://plugins.epsilonrecords.com/", "name": "Epsilon Audio", "publisher": {"@id": "https://plugins.epsilonrecords.com/#publisher"}},
+{"@type": "Organization", "name": "Epsilon Records", "url": "https://epsilonrecords.com/", "@id": "https://plugins.epsilonrecords.com/#publisher"},
 {"@type": "ItemList", "@id": "https://plugins.epsilonrecords.com/#plugins", "name": "Epsilon Audio plugins", "numberOfItems": 15, "itemListElement": [
     {"@type": "ListItem", "position": 1, "item": {"@id": "https://plugins.epsilonrecords.com/monolith#software"}},
     {"@type": "ListItem", "position": 2, "item": {"@id": "https://plugins.epsilonrecords.com/caldera#software"}},
