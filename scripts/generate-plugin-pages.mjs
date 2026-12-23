@@ -367,3 +367,7 @@ between("site/index.html", "<!-- generated:install -->", "<!-- /generated:instal
   writeFileSync("site/index.html", u);
 }
 console.log(`wrote ${data.plugins.length} pages`);
+
+// Localize the generated pages and keep the sitemap, language metadata and Netlify redirects in
+// sync. Imported last so it runs after the English pages are written.
+await import("./i18n-build.mjs");

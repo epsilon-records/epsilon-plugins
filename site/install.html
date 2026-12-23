@@ -9,7 +9,14 @@
 <title>Install guides · Epsilon Audio</title>
 <meta name="description" content="Install the free Epsilon Audio plugins on macOS, Windows or Linux, and find them in Ableton Live, Logic Pro, FL Studio, Reaper and Bitwig Studio. Troubleshooting for plugins that don't show up.">
 <link rel="canonical" href="https://plugins.epsilonrecords.com/install">
+<link rel="alternate" hreflang="en" href="https://plugins.epsilonrecords.com/install">
+<link rel="alternate" hreflang="nl" href="https://plugins.epsilonrecords.com/nl/install">
+<link rel="alternate" hreflang="de" href="https://plugins.epsilonrecords.com/de/install">
+<link rel="alternate" hreflang="x-default" href="https://plugins.epsilonrecords.com/install">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:site_name" content="Epsilon Audio">
 <meta property="og:title" content="Install guides · Epsilon Audio">
 <meta property="og:description" content="Install the free Epsilon Audio plugins on macOS, Windows or Linux, and find them in Ableton Live, Logic Pro, FL Studio, Reaper and Bitwig Studio. Troubleshooting for plugins that don't show up.">
@@ -31,9 +38,9 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="pages.css">
 <script src="/theme.js"></script>
+<script src="/i18n.js" type="module"></script>
 <script src="/analytics.js" defer></script>
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -50,7 +57,8 @@
         "name": "Epsilon Records",
         "url": "https://epsilonrecords.com/"
       },
-      "image": "https://plugins.epsilonrecords.com/img/og-epsilon-audio.png"
+      "image": "https://plugins.epsilonrecords.com/img/og-epsilon-audio.png",
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -70,8 +78,8 @@
       ]
     }
   ]
-}
-</script>
+}</script>
+<link rel="stylesheet" href="/i18n.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -82,6 +90,7 @@
       <a href="/#plugins">Plugins</a>
       <a href="install" aria-current="page">Install guides</a>
       <a href="made">How they're made</a>
+      <div class="lang-switch" data-lang-switch></div>
       <a class="btn btn-primary btn-sm" href="/#download">Download</a>
     </nav>
   </div>

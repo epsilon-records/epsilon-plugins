@@ -169,3 +169,13 @@ npm run check
 ## License
 
 The plugins and this index are released under the [MIT License](LICENSE). © 2026 Nate Houk / Epsilon Records. Each plugin is built with [DPF](https://github.com/DISTRHO/DPF) and its bundled NanoVG, which are under the ISC license; the License section of each plugin's README lists its third-party components.
+
+## Localization
+
+The site ships in English, Dutch and German. English keeps every existing path
+(`/`, `/install`, `/made`, `/<plugin>`); Dutch and German mirror them under
+`/nl/...` and `/de/...`. Message catalogs live in [`site/i18n/`](site/i18n), the
+browser helpers in [`site/i18n.js`](site/i18n.js), and `scripts/i18n-build.mjs`
+generates the localized pages. The language selector stores `eps_lang` in a
+cookie and localStorage and syncs to the signed-in EpsilonKit preference. See
+[`I18N.md`](I18N.md).
