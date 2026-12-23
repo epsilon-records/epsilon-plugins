@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nl" data-product="plugins">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5cc3a3">
+<link rel="preload" href="/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="light dark">
+<title>Hoe ze gemaakt worden · Epsilon Audio</title>
+<meta name="description" content="Hoe de Epsilon Audio-plugins gemaakt worden: cleanroom-ontwerpen vanaf nul geschreven op basis van openbare beschrijvingen, met originele interfaces, open source onder de MIT-licentie.">
+<link rel="canonical" href="https://plugins.epsilonrecords.com/nl/made">
+<link rel="alternate" hreflang="en" href="https://plugins.epsilonrecords.com/made">
+<link rel="alternate" hreflang="nl" href="https://plugins.epsilonrecords.com/nl/made">
+<link rel="alternate" hreflang="de" href="https://plugins.epsilonrecords.com/de/made">
+<link rel="alternate" hreflang="x-default" href="https://plugins.epsilonrecords.com/made">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:site_name" content="Epsilon Audio">
+<meta property="og:title" content="Hoe ze gemaakt worden · Epsilon Audio">
+<meta property="og:description" content="Hoe de Epsilon Audio-plugins gemaakt worden: cleanroom-ontwerpen vanaf nul geschreven op basis van openbare beschrijvingen, met originele interfaces, open source onder de MIT-licentie.">
+<meta property="og:url" content="https://plugins.epsilonrecords.com/nl/made">
+<meta property="og:image" content="https://plugins.epsilonrecords.com/img/og-epsilon-audio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Epsilon Audio: gratis plugins voor producers die hun eigen geluid maken, boven vijftien rotslagen waarvan de grenzen golfvormen zijn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hoe ze gemaakt worden · Epsilon Audio">
+<meta name="twitter:description" content="Hoe de Epsilon Audio-plugins gemaakt worden: cleanroom-ontwerpen vanaf nul geschreven op basis van openbare beschrijvingen, met originele interfaces, open source onder de MIT-licentie.">
+<meta name="twitter:image" content="https://plugins.epsilonrecords.com/img/og-epsilon-audio.png">
+<meta name="twitter:image:alt" content="Epsilon Audio: gratis plugins voor producers die hun eigen geluid maken, boven vijftien rotslagen waarvan de grenzen golfvormen zijn">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pages.css">
+<script src="/theme.js"></script>
+<script src="/i18n.mjs" defer></script>
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Vanaf nul geschreven, in het openbaar",
+      "url": "https://plugins.epsilonrecords.com/nl/made",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Epsilon Records",
+        "url": "https://epsilonrecords.com/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Epsilon Records",
+        "url": "https://epsilonrecords.com/"
+      },
+      "image": "https://plugins.epsilonrecords.com/img/og-epsilon-audio.png",
+      "inLanguage": "nl"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Epsilon Audio",
+          "item": "https://plugins.epsilonrecords.com/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hoe ze gemaakt worden",
+          "item": "https://plugins.epsilonrecords.com/nl/made"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/nl/"><span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="3.4" fill="currentColor"/><rect x="10" y="14.3" width="16" height="3.4" fill="currentColor"/><rect x="6" y="20.6" width="20" height="3.4" fill="currentColor"/></svg></span><span>Epsilon Audio</span><span class="by">van Epsilon Records</span></a>
+    <nav class="nav-links" aria-label="Pagina's">
+      <a href="/nl/#plugins">Plugins</a>
+      <a href="install">Installatiegidsen</a>
+      <a href="made" aria-current="page">Hoe ze gemaakt worden</a>
+      <div class="lang-switch" data-lang-switch></div>
+      <a class="btn btn-primary btn-sm" href="/nl/#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="label">Hoe ze gemaakt worden</p>
+    <h1>Vanaf nul geschreven, in het openbaar</h1>
+    <p class="lede">Elke Epsilon Audio-plugin is een origineel programma met een originele interface. De broncode, tests en buildscripts van elk zijn openbaar onder de MIT-licentie.</p>
+
+    <h2>Cleanroom-ontwerpen</h2>
+    <p>Elke plugin in de reeks is een cleanroom-ontwerp. Veertien van de vijftien zijn originele effecten en instrumenten; de vijftiende, Malachite, begint een tweede lijn rond klassieke hardware-instrumenten.</p>
+    <p>Elke plugin is vanaf nul geschreven, alleen op basis van openbare persberichten, productbeschrijvingen, handleidingen en hedendaagse recensies. De DSP, interface en presets zijn origineel werk; er is geen code, firmware, presets, artwork of handelsmerk van andere producten gebruikt. Componenten van derden, zoals het DPF-framework, staan onder License in de README van elke plugin. De repository van elke plugin bewaart de notities over waarop hij is gebaseerd.</p>
+
+    <h2>Gebouwd op open fundamenten</h2>
+    <p>Alle vijftien zijn gebouwd op <a href="https://github.com/DISTRHO/DPF" target="_blank" rel="noopener">DPF</a>, which produces VST3, Audio Unit, CLAP and VST2 versions from one code base, and share code through <a href="https://github.com/epsilon-records/epsilon-common" target="_blank" rel="noopener">epsilon-common</a>. They use published DSP techniques: PolyBLEP oscillators, topology-preserving state-variable filters, half-band oversampling and EBU R128 loudness measurement. Every repository has a test suite, and new versions are checked to play older sessions the same way.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer">
+    <div class="footer-brand">
+      <strong>Epsilon Audio</strong>
+      <span>© 2026 Nate Houk / Epsilon Records · MIT License</span>
+    </div>
+    <nav aria-label="Voettekst">
+      <a href="https://madebyepsilon.com/">Made with ❤️ by Epsilon</a>
+      <a href="/nl/">Plugins</a>
+      <a href="install">Installatiegidsen</a>
+      <a href="https://epsilonrecords.com/privacy/">Privacy</a>
+      <a href="https://github.com/epsilon-records/epsilon-plugins/discussions" target="_blank" rel="noopener">Discussies</a>
+      <a href="https://github.com/epsilon-records/epsilon-plugins" target="_blank" rel="noopener">Bron</a>
+      <a href="https://epsilonrecords.com/">Epsilon Records</a>
+    </nav>
+    <div class="footer-theme" data-theme-switch></div>
+  </div>
+</footer>
+</body>
+</html>

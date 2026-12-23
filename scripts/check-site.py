@@ -67,9 +67,78 @@ for file in sorted(site.glob("*.html")):
         assert {expected, "BreadcrumbList"} <= types, file
 
 locations = ET.parse(site / "sitemap.xml").findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
-assert sorted(x.text for x in locations) == sorted(urls)
+
+
+def localize(url, locale):
+    path = url[len(origin):]
+    return f"{origin}/{locale}/" if path == "/" else f"{origin}/{locale}{path}"
+
+
+all_urls = set(urls)
+for locale in ("nl", "de"):
+    all_urls |= {localize(u, locale) for u in urls}
+assert sorted(x.text for x in locations) == sorted(all_urls)
 assert f"Sitemap: {origin}/sitemap.xml" in (site / "robots.txt").read_text()
 assert (site / "llms.txt").stat().st_size
 aliases = {(r["from"], r["to"]) for r in config["redirects"] if r["status"] == 301}
 assert aliases == {(u + ("index" if u.endswith("/") else "") + ".html", u) for u in urls}
+
+# i18n: message catalogs, localized routes, hreflang and the English-only 404.
+catalogs = {}
+for locale in ("en", "nl", "de"):
+    path = site / "i18n" / f"{locale}.json"
+    assert path.is_file(), path
+    catalogs[locale] = json.loads(path.read_text())
+    assert catalogs[locale]["locale"] == locale, locale
+
+
+def flat_keys(value, prefix=""):
+    keys = []
+    for key, item in (value or {}).items():
+        full = f"{prefix}.{key}" if prefix else key
+        if isinstance(item, dict):
+            keys += flat_keys(item, full)
+        else:
+            keys.append(full)
+    return keys
+
+
+assert sorted(flat_keys(catalogs["en"]["strings"])) == sorted(flat_keys(catalogs["nl"]["strings"]))
+assert sorted(flat_keys(catalogs["en"]["strings"])) == sorted(flat_keys(catalogs["de"]["strings"]))
+base_keys = sorted(catalogs["en"]["translations"])
+for locale in ("nl", "de"):
+    assert sorted(catalogs[locale]["translations"]) == base_keys, locale
+    for source, translated in catalogs[locale]["translations"].items():
+        assert isinstance(translated, str) and translated.strip(), (locale, source)
+        for brand in ("Epsilon Audio", "Epsilon Records"):
+            if brand in source:
+                assert brand in translated, (locale, source)
+
+for file in sorted(site.glob("*.html")):
+    stem = file.stem
+    if stem == "404":
+        continue
+    path = "/" if stem == "index" else f"/{stem}"
+    english = file.read_text()
+    assert '<script src="/i18n.mjs" defer></script>' in english, file
+    assert "data-lang-switch" in english, file
+    assert 'hreflang="x-default"' in english, file
+    assert '<meta property="og:locale" content="en_US">' in english, file
+    for locale in ("nl", "de"):
+        loc = site / locale / file.name
+        assert loc.is_file(), loc
+        html = loc.read_text()
+        assert f'<html lang="{locale}"' in html, loc
+        canonical = f"{origin}/{locale}/" if path == "/" else f"{origin}/{locale}{path}"
+        assert f'<link rel="canonical" href="{canonical}">' in html, loc
+        for alt in ("en", "nl", "de", "x-default"):
+            assert f'hreflang="{alt}"' in html, (loc, alt)
+        og_locale = {"nl": "nl_NL", "de": "de_DE"}[locale]
+        assert f'<meta property="og:locale" content="{og_locale}">' in html, loc
+        assert '<script src="/i18n.mjs" defer></script>' in html, loc
+        assert "data-lang-switch" in html, loc
+        assert not re.search(r'href="/(?:nl|de)/(?:nl|de)/', html), loc
+not_found = (site / "404.html").read_text()
+assert '<html lang="en"' in not_found
+assert not (site / "nl" / "404.html").exists() and not (site / "de" / "404.html").exists()
 print(f"Verified {len(urls)} public pages, 404, crawl files and redirects")

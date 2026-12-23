@@ -9,7 +9,14 @@
 <title>How they're made · Epsilon Audio</title>
 <meta name="description" content="How the Epsilon Audio plugins are made: clean-room designs written from scratch from public descriptions, with original interfaces, open source under the MIT licence.">
 <link rel="canonical" href="https://plugins.epsilonrecords.com/made">
+<link rel="alternate" hreflang="en" href="https://plugins.epsilonrecords.com/made">
+<link rel="alternate" hreflang="nl" href="https://plugins.epsilonrecords.com/nl/made">
+<link rel="alternate" hreflang="de" href="https://plugins.epsilonrecords.com/de/made">
+<link rel="alternate" hreflang="x-default" href="https://plugins.epsilonrecords.com/made">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:site_name" content="Epsilon Audio">
 <meta property="og:title" content="How they're made · Epsilon Audio">
 <meta property="og:description" content="How the Epsilon Audio plugins are made: clean-room designs written from scratch from public descriptions, with original interfaces, open source under the MIT licence.">
@@ -30,9 +37,9 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="pages.css">
 <script src="/theme.js"></script>
+<script src="/i18n.mjs" defer></script>
 <script src="/analytics.js" defer></script>
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -49,7 +56,8 @@
         "name": "Epsilon Records",
         "url": "https://epsilonrecords.com/"
       },
-      "image": "https://plugins.epsilonrecords.com/img/og-epsilon-audio.png"
+      "image": "https://plugins.epsilonrecords.com/img/og-epsilon-audio.png",
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -69,8 +77,7 @@
       ]
     }
   ]
-}
-</script>
+}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,6 +88,7 @@
       <a href="/#plugins">Plugins</a>
       <a href="install">Install guides</a>
       <a href="made" aria-current="page">How they're made</a>
+      <div class="lang-switch" data-lang-switch></div>
       <a class="btn btn-primary btn-sm" href="/#download">Download</a>
     </nav>
   </div>
