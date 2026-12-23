@@ -12,7 +12,7 @@ import {
   readStoredLocale,
   formatDate,
   formatNumber,
-} from "../site/i18n.mjs";
+} from "../site/i18n.js";
 
 test("normalizeLocale accepts tags and rejects unknown ones", () => {
   assert.equal(normalizeLocale("NL"), "nl");

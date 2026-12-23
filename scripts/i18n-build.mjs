@@ -12,7 +12,7 @@ import {
   SITE_ORIGIN,
   localizePath,
   isLocalizablePath,
-} from "../site/i18n.mjs";
+} from "../site/i18n.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");
@@ -167,7 +167,7 @@ function stripInjected(html) {
   return html
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?/g, "")
     .replace(/<meta property="og:locale(?::alternate)?" content="[^"]+">\n?/g, "")
-    .replace(/<script src="\/i18n\.mjs" defer><\/script>\n?/g, "")
+    .replace(/<script src="\/i18n\.js" type="module"><\/script>\n?/g, "")
     .replace(/<link rel="stylesheet" href="\/i18n\.css">\n?/g, "")
     .replace(/[ \t]*<div class="lang-switch" data-lang-switch><\/div>\n?/g, "");
 }
@@ -201,14 +201,14 @@ function inject(html, locale, catalog, urlPath, translate) {
   }
 
   out = rewriteJsonLd(out, locale, catalog, translate);
-  if (!out.includes('<script src="/i18n.mjs" defer></script>')) {
+  if (!out.includes('<script src="/i18n.js" type="module"></script>')) {
     if (out.includes('<script src="/analytics.js" defer></script>')) {
       out = out.replace(
         '<script src="/analytics.js" defer></script>',
-        '<script src="/i18n.mjs" defer></script>\n<script src="/analytics.js" defer></script>',
+        '<script src="/i18n.js" type="module"></script>\n<script src="/analytics.js" defer></script>',
       );
     } else {
-      out = out.replace("</head>", '<script src="/i18n.mjs" defer></script>\n</head>');
+      out = out.replace("</head>", '<script src="/i18n.js" type="module"></script>\n</head>');
     }
   }
   if (!out.includes('<link rel="stylesheet" href="/i18n.css">')) {

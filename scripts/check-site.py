@@ -121,7 +121,7 @@ for file in sorted(site.glob("*.html")):
         continue
     path = "/" if stem == "index" else f"/{stem}"
     english = file.read_text()
-    assert '<script src="/i18n.mjs" defer></script>' in english, file
+    assert '<script src="/i18n.js" type="module"></script>' in english, file
     assert '<link rel="stylesheet" href="/i18n.css">' in english, file
     assert "data-lang-switch" in english, file
     assert 'hreflang="x-default"' in english, file
@@ -137,7 +137,7 @@ for file in sorted(site.glob("*.html")):
             assert f'hreflang="{alt}"' in html, (loc, alt)
         og_locale = {"nl": "nl_NL", "de": "de_DE"}[locale]
         assert f'<meta property="og:locale" content="{og_locale}">' in html, loc
-        assert '<script src="/i18n.mjs" defer></script>' in html, loc
+        assert '<script src="/i18n.js" type="module"></script>' in html, loc
         assert '<link rel="stylesheet" href="/i18n.css">' in html, loc
         assert "data-lang-switch" in html, loc
         assert not re.search(r'href="/(?:nl|de)/(?:nl|de)/', html), loc
