@@ -22,4 +22,11 @@ for (const [, target] of filters[2].matchAll(/href="#([^"]+)"/g)) {
 for (const os of ['mac', 'win', 'linux']) {
   assert(install.includes(`id="steps-${os}"`), `${os}: missing install instructions`);
 }
-console.log(`${data.plugins.length} static cards/release links, ${data.tasks.length + 1} task links and three OS install guides verified without script execution.`);
+const signup = html.match(/<form\b([^>]*\bid="signup-form"[^>]*)>([\s\S]*?)<\/form>/);
+assert(signup, 'Newsletter form must be in static HTML');
+assert(/\baction="https:\/\/epsilonrecords\.com\/api\/records"/.test(signup[1]), 'Newsletter form must post to the Epsilon Records signup route');
+assert(/\bmethod="post"/i.test(signup[1]), 'Newsletter form must use a plain POST');
+assert(!/\btarget=/.test(signup[1]), 'Newsletter form must keep the inbox redirect in the same tab');
+assert(!signup[1].includes('app.kit.com'), 'Newsletter form must not post directly to Kit');
+assert(/<input\b[^>]*\btype="email"[^>]*\bname="email_address"[^>]*\brequired\b/.test(signup[2]), 'Newsletter form must require email_address');
+console.log(`${data.plugins.length} static cards/release links, ${data.tasks.length + 1} task links, three OS install guides and the plain newsletter form verified without script execution.`);

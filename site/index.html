@@ -891,12 +891,12 @@ body { font-weight: var(--weight-base); }
         <p class="label">Newsletter</p>
         <h2>New releases, free plugins, and how they were made</h2>
         <p>About once a month: new records from the label, plugin releases, presets and track breakdowns from Epsilon Records artists. Unsubscribe in one click.</p>
-        <form id="signup-form" action="https://app.kit.com/forms/10170855/subscriptions" method="post" target="_blank" rel="noopener">
+        <form id="signup-form" action="https://epsilonrecords.com/api/records" method="post">
           <label class="sr" for="signup-email">Email address</label>
           <input type="email" name="email_address" id="signup-email" placeholder="you@example.com" required autocomplete="email">
           <button class="btn primary" type="submit">Subscribe</button>
         </form>
-        <small>Subscribing sends your email address to Kit, our newsletter provider, which emails you to confirm.</small>
+        <small>We’ll email you a link to confirm. Your address goes to Epsilon Records and the newsletter and email delivery services we use, and joins the list only after you confirm.</small>
       </div>
     </div>
   </section>
@@ -1122,8 +1122,9 @@ make -C plugins/&lt;Name&gt; WINDOWS=true \
       document.getElementById("zips").open = true;
     });
 
-  // Newsletter: the form is a plain HTML POST to Kit (no Kit script, no cookies from this page). Kit shows its
-  // own confirmation page, emails the subscriber, and redirects to epsilonrecords.com/subscribed once they confirm.
+  // Newsletter: the form is a plain HTML POST to Epsilon Records' /api/records (no script or cookies from this
+  // page). The server accepts only plugins.epsilonrecords.com, emails a branded confirmation link, and redirects
+  // to epsilonrecords.com/check-your-inbox/. The subscriber joins the list only after confirming.
 
   // Copy buttons
   document.addEventListener("click", e => {

@@ -268,7 +268,7 @@ Clip three faint quarter-band sediment lines to each fill. Label uppercase at le
 ```
 
 - Success changes heading to “One installer, all fifteen plugins” with OS-specific advice (macOS notarized flag false, Windows unsigned warning, Linux unpack and run). Test each response on a fresh page with mocked fetch. Set suiteChecked only after an OK response resolves JSON, **before** searching. Any caught failure opens #zips. For 200 with `[]`, `[{"tag_name":"v1"}]`, draft-only suites, `{}` or `null`, #suite-text links “The newsletter” to #news and leaves the initial intro. A later exception such as missing assets also takes that branch and keeps earlier heading/intro mutations. A matched suite with assets [] succeeds with no buttons. For network rejection, HTTP 503 or 200 with malformed JSON (body `{`), link “releases page” to https://github.com/epsilon-records/epsilon-plugins/releases and replace #download-intro with “Install each plugin from its own zip, then rescan in your DAW; the install guides show where to look.” linking install guides to install. README describes suite downloads while install guide says pending. Availability and signing are external and unverified.
-- Plain required email form POST `https://app.kit.com/forms/10170855/subscriptions`, target _blank noopener, body e.g. `email_address=reader%40example.org`. External confirmation then epsilonrecords.com/subscribed. No embedded form script. Link https://epsilonrecords.com/privacy/.
+- Plain required email form POST `https://epsilonrecords.com/api/records`, same tab, body e.g. `email_address=reader%40example.org`. The server accepts only the plugins.epsilonrecords.com origin, sends the branded confirmation link, and redirects to epsilonrecords.com/check-your-inbox/. No embedded form script. Link https://epsilonrecords.com/privacy/.
 - Defer `site/analytics.js`. Require 32 hex public identifier (empty disables), both location and sole navigation entry clean HTTPS on production origin with exact path /, /install or /made. Reject credentials, ? or #. Referrer must be empty or clean HTTPS with one of those paths or /about/, /contact/, /erms/, /audiokit/, /epsilon-audio/, /nieuwe-groove-collectief/, /diverse-records/, /collective/, /partners/, /anr-guide/ (path check only). Fail closed on exceptions or duplicates. Append deferred https://static.cloudflareinsights.com/beacon.min.js with no-referrer and data-cf-beacon JSON containing configured public token and spa false. No cookies, custom events or analytics storage. Product routes and local previews never qualify.
 
 ## Suite assembly
@@ -889,7 +889,7 @@ New releases, free plugins, and how they were made
 About once a month: new records from the label, plugin releases, presets and track breakdowns from Epsilon Records artists. Unsubscribe in one click.
 Email address
 Subscribe
-Subscribing sends your email address to Kit, our newsletter provider, which emails you to confirm.
+We’ll email you a link to confirm. Your address goes to Epsilon Records and the newsletter and email delivery services we use, and joins the list only after you confirm.
 How they fit together
 Shared bedrock
 Monolith's filter runs through most of the series. Later plugins borrow whole systems from earlier ones, so a sound you learn in one carries into the next.
