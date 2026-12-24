@@ -224,7 +224,7 @@ Follow `AGENTS.md`, shared decisions 0113/0114 and epsilon-audio 0003/0005/0006.
 - Default light even on a dark device. Black text on white cards and 18% malachite (#5cc3a3) mixed with white ground. Dark ground #17191d, surface #2a2e36, text #f4f4f2. Accent fills take black ink. Use 2 px black outlines, 4 px hard shadows, 5 px corners, contrasting control outlines in dark, visible keyboard focus and skip link. Home uses inline styles, secondary pages share `site/pages.css`. Home wrap 1200 px, 32 px gutters (20 at ≤640, respect safe area), 7:5 hero from 1000 px, auto-fill 330 px minimum cards capped at available width with 24 px gaps. Collapse platform, build and lineage columns below 860, 900 and 980 px respectively.
 - Load `site/theme.js` synchronously before paint. Read localStorage.theme, set root data-theme for dark or system (follow colour preference), otherwise remove it. On DOM ready mount Theme fieldset radios Light/Dark/System at [data-theme-switch]. Write lowercase choice only on change. Storage failures allow page-only choice.
 - Self-host `site/fonts.css` and eight files `fonts/{space-grotesk,jetbrains-mono}-{500,700}-{latin,latin-ext}.woff2` from corresponding @fontsource packages 5.3.1 with unicode ranges, swap and OFL 1.1 notice. Use Space Grotesk for headings/body and JetBrains Mono for labels and figures. `scripts/selfhost-fonts.mjs` is historical. Keep the malachite E on dark rounded square favicon.svg, favicon.ico, apple-touch-icon.png and icon-192.png/icon-512.png. site.webmanifest uses Epsilon Audio, browser display and #1b1f1d theme/background. Use img/og-epsilon-audio.svg and 1200×630 PNG with headline and layers for sharing. Exact artwork, fonts and screenshot pixels require the baseline assets. Remote main screenshots may change.
-- Header brand and links to Plugins, Install guides, How they're made and Download. Hero “Free plugins for producers who make their own sound.”, explore/download/source actions and four facts (counts, presets, formats, platforms), strata figure, #plugins, #download, #news, #lineage, #build, footer with source, discussions, privacy, label and theme. Show family diagram and descriptions, common features and build commands. Copy controls write target textContent, report Copied or select text and report Selected on failure, reset after 1600 ms.
+- Header brand and links to Plugins, Install guides, How they're made and Download. Hero “Free plugins for producers who make their own sound.”, explore/download/source actions and four facts (counts, presets, formats, platforms), strata figure, #plugins, #download, #news, #lineage, #build, footer with source, discussions, system status, privacy, label and theme. Show family diagram and descriptions, common features and build commands. Copy controls write target textContent, report Copied or select text and report Selected on failure, reset after 1600 ms.
 - Enhance filters into buttons with aria-pressed, All initially pressed, hide jump hint, hide nonmatching cards and update polite blurb. No URL or stored filter. Recompute total from all cards. Turn OS instructions into one tabpanel, hide static labels, choose mac for Mac/iPhone/iPad, else win for Win, else linux for Linux/X11, fallback mac. Mark detected “yours”. Click or wrap Left/Right with focus, selected tabIndex 0, others −1, aria-selected, aria-labelledby and only chosen list visible.
 - /install retains ZIP-first notice, suite steps and paths below, #macos, #windows, #linux, host rescan guides #live (enable system folders), #logic (AU instrument/effect and MIDI-controlled slots), #fl (scan, star and use rack/mixer), #reaper (separate VST/CLAP scans), #bitwig (locations), #trouble disclosures for missing plugins, quarantine, validation, unsigned installer, blank Linux UI, MIDI routing, checksum and support. /made explains original DSP, interfaces and presets from public descriptions, open foundations and testing. Unknown pages use static noindex `site/404.html` with empty core sample, “Nothing at this depth”, catalogue and install links, theme and no analytics.
 
@@ -829,7 +829,7 @@ How the Epsilon Audio plugins are made: clean-room designs written from scratch 
 Monolith is a free, open-source subtractive synth instrument plugin from Epsilon Audio. Subtractive synthesizer, mono or 10-voice poly. VST3, AU, CLAP for macOS, Windows and Linux.
 ```
 
-- Product links in order: `#main / /#plugins install made /#download`, latest release, manual, repository, `install /#plugins`, bare peer slugs (none for Magma), `made / install https://epsilonrecords.com/privacy/`, index repository /discussions, index repository, `https://epsilonrecords.com/`. Main heading “Name: lowercase-subtitle”. Facts row labels What it is, Price, Version, Factory presets, macOS (Apple Silicon and Intel), Windows (x64), Linux (x64), CLAP ID.
+- Product links in order: `#main / /#plugins install made /#download`, latest release, manual, repository, `install /#plugins`, bare peer slugs (none for Magma), `made / install https://epsilon.fail https://epsilonrecords.com/privacy/`, index repository /discussions, index repository, `https://epsilonrecords.com/`. Main heading “Name: lowercase-subtitle”. Facts row labels What it is, Price, Version, Factory presets, macOS (Apple Silicon and Intel), Windows (x64), Linux (x64), CLAP ID.
 - Only product and home have JSON-LD. Use `@context` https://schema.org. Product is the single application specified above with `isPartOf` an object containing only @id, and `offers` one Offer object. Home @graph starts with ItemList named “Epsilon Audio plugins”, numberOfItems 15 and itemListElement in catalogue order, each `{"@type":"ListItem","position":1,"item":{"@id":"https://plugins.epsilonrecords.com/monolith#software"}}` with corresponding position and slug. Follow with those 15 product objects omitting @context and isPartOf, replacing softwareVersion by the card version and description by exact subtitle + ". " + display hl. Compare full objects ignoring key order. This recipe describes authored data outside generated regions.
 - In the home catalogue expect six task destinations above then for each card /slug, #download, manual and source. In the install region expect the 15 latest release URLs. Insert these regions after the task section introduction and inside #zips after the platform controls respectively.
 
@@ -841,7 +841,7 @@ Outside the two generated regions, each block lists element IDs with element typ
 
 ```text
 IDs  main#top strong#preset-total canvas#strata-section section#plugins section#download p#download-intro div#suite h3#suite-heading p#suite-text div#suite-buttons p#suite-meta details#zips div#tabs button#tab-mac button#tab-win button#tab-linux div#panel section#news form#signup-form input#signup-email section#lineage title#lin-t marker#ah section#build pre#build-code
-Links  #top #top #plugins install made #download #plugins #download https://github.com/epsilon-records/epsilon-plugins install https://github.com/DISTRHO/DPF https://github.com/epsilon-records/epsilon-plugins/blob/main/plugins.json install made https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://github.com/epsilon-records/epsilon-plugins/blob/main/LICENSE https://github.com/DISTRHO/DPF https://epsilonrecords.com/
+Links  #top #top #plugins install made #download #plugins #download https://github.com/epsilon-records/epsilon-plugins install https://github.com/DISTRHO/DPF https://github.com/epsilon-records/epsilon-plugins/blob/main/plugins.json install made https://epsilon.fail https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://github.com/epsilon-records/epsilon-plugins/blob/main/LICENSE https://github.com/DISTRHO/DPF https://epsilonrecords.com/
 Labels  nav=Sections | canvas=Cross-section of fifteen rock layers, one per plugin, from Monolith at the base to Malachite at the top. Each layer boundary is drawn as a waveform. | div=Platform | div=Plugin lineage, a diagram that scrolls sideways | pre=DPF build commands | nav=Footer
 Skip to content
 Epsilon Audio
@@ -993,6 +993,7 @@ Epsilon Audio
 © 2026 Nate Houk / Epsilon Records · MIT License
 Install guides
 How they're made
+System status
 Privacy
 Discussions
 Source
@@ -1005,7 +1006,7 @@ Epsilon Records
 
 ```text
 IDs  main#main p#zips-today h2#macos h2#windows h2#linux h2#live h2#logic h2#fl h2#reaper h2#bitwig h2#trouble details#damaged
-Links  #main / /#plugins install made /#download /#download #damaged #macos #windows #linux #live #logic #fl #reaper #bitwig #trouble /#download #damaged /#download https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins/issues/new / made https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
+Links  #main / /#plugins install made /#download /#download #damaged #macos #windows #linux #live #logic #fl #reaper #bitwig #trouble /#download #damaged /#download https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins/issues/new / made https://epsilon.fail https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
 Labels  nav=Pages | pre=Terminal command to clear the quarantine flag | pre=Checksum commands per operating system | nav=Footer
 Skip to content
 Epsilon Audio
@@ -1260,6 +1261,7 @@ Epsilon Audio
 © 2026 Nate Houk / Epsilon Records · MIT License
 Plugins
 How they're made
+System status
 Privacy
 Discussions
 Source
@@ -1270,7 +1272,7 @@ Epsilon Records
 
 ```text
 IDs  main#main
-Links  #main / /#plugins install made /#download https://github.com/DISTRHO/DPF https://github.com/epsilon-records/epsilon-common / install https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
+Links  #main / /#plugins install made /#download https://github.com/DISTRHO/DPF https://github.com/epsilon-records/epsilon-common / install https://epsilon.fail https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
 Labels  nav=Pages | nav=Footer
 Skip to content
 Epsilon Audio
@@ -1295,6 +1297,7 @@ Epsilon Audio
 © 2026 Nate Houk / Epsilon Records · MIT License
 Plugins
 Install guides
+System status
 Privacy
 Discussions
 Source
@@ -1305,7 +1308,7 @@ Epsilon Records
 
 ```text
 IDs  main#main
-Links  #main / /#plugins /install /made /#download /#plugins /install / /install https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
+Links  #main / /#plugins /install /made /#download /#plugins /install / /install https://epsilon.fail https://epsilonrecords.com/privacy/ https://github.com/epsilon-records/epsilon-plugins/discussions https://github.com/epsilon-records/epsilon-plugins https://epsilonrecords.com/
 Labels  nav=Pages | nav=Footer
 Skip to content
 Epsilon Audio
@@ -1324,6 +1327,7 @@ Epsilon Audio
 © 2026 Nate Houk / Epsilon Records · MIT License
 Plugins
 Install guides
+System status
 Privacy
 Discussions
 Source

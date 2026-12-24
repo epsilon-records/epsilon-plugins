@@ -179,6 +179,7 @@ ${linkedData({
       <a href="https://madebyepsilon.com/">Made with ❤️ by Epsilon</a>
       <a href="/">Plugins</a>
       <a href="install">Install guides</a>
+      <a href="https://epsilon.fail" target="_blank" rel="noopener" aria-label="System status (opens in new tab)">System status</a>
       <a href="https://epsilonrecords.com/privacy/">Privacy</a>
       <a href="https://github.com/epsilon-records/epsilon-plugins/discussions" target="_blank" rel="noopener">Discussions</a>
       <a href="https://github.com/epsilon-records/epsilon-plugins" target="_blank" rel="noopener">Source</a>
