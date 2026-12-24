@@ -1,7 +1,8 @@
 // Shared i18n client/helper for the plugins site. Local-first language preference, optional
 // EpsilonKit preference sync, locale routing helpers and Intl formatting. No dependencies.
 //
-// Contract (epsilonkit): GET/PUT https://epsilonkit.id/api/me/preferences
+// Contract (epsilonkit): GET/PUT https://epsilonkit.id/api/v1/me/preferences
+// Responses carry X-API-Version: 1.
 // GET 200 {language:"en"|"nl"|"de", updated_at}; PUT {language} -> same shape.
 // Cross-site credentials: 'include'. Signed out 401; failure never breaks the page.
 
@@ -9,7 +10,7 @@ export const LOCALES = ["en", "nl", "de"];
 export const DEFAULT_LOCALE = "en";
 export const COOKIE_NAME = "eps_lang";
 export const STORAGE_KEY = "eps_lang";
-export const CENTRAL_PREFERENCES_URL = "https://epsilonkit.id/api/me/preferences";
+export const CENTRAL_PREFERENCES_URL = "https://epsilonkit.id/api/v1/me/preferences";
 export const SITE_ORIGIN = "https://plugins.epsilonrecords.com";
 // The 404 page keeps its English URL and content.
 export const ENGLISH_ONLY_PATHS = new Set(["/404.html"]);
