@@ -12,7 +12,12 @@ import {
   readStoredLocale,
   formatDate,
   formatNumber,
+  CENTRAL_PREFERENCES_URL,
 } from "../site/i18n.js";
+
+test("the central preference client targets the versioned EpsilonKit API", () => {
+  assert.equal(CENTRAL_PREFERENCES_URL, "https://epsilonkit.id/api/v1/me/preferences");
+});
 
 test("normalizeLocale accepts tags and rejects unknown ones", () => {
   assert.equal(normalizeLocale("NL"), "nl");
