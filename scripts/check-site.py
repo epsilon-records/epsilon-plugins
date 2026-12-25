@@ -163,6 +163,22 @@ not_found = (site / "404.html").read_text()
 assert '<html lang="en"' in not_found
 assert not (site / "nl" / "404.html").exists() and not (site / "de" / "404.html").exists()
 
+# Every footer links to the status page exactly once, directly before Privacy, in the page's language.
+status_text = {
+    "en": ("System status", "System status (opens in new tab)"),
+    "nl": ("Systeemstatus", "Systeemstatus (opent in nieuw tabblad)"),
+    "de": ("Systemstatus", "Systemstatus (öffnet in neuem Tab)"),
+}
+for file in sorted(site.rglob("*.html")):
+    html = file.read_text()
+    label, aria = status_text[re.search(r'<html lang="([^"]+)"', html)[1]]
+    status_link = (
+        f'<a href="https://epsilon.fail" target="_blank" rel="noopener" aria-label="{aria}">{label}</a>'
+    )
+    footer = re.search(r'<footer class="site-footer">.*?</footer>', html, re.S)[0]
+    assert html.count("https://epsilon.fail") == 1, file
+    assert re.search(re.escape(status_link) + r'\s*<a href="https://epsilonrecords.com/privacy/">', footer), file
+
 # The i18n helpers are plain JavaScript, so run their unit tests from here too.
 subprocess.run(["node", "--test", "scripts/i18n.test.mjs"], check=True)
 print(f"Verified {len(urls)} public pages, 404, crawl files and redirects")
