@@ -114,13 +114,7 @@
     <p class="cta"><a class="btn btn-primary" href="https://github.com/epsilon-records/strata/releases/latest" target="_blank" rel="noopener">Download Strata</a> <a class="btn" href="https://github.com/epsilon-records/strata/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a> <a class="btn" href="https://github.com/epsilon-records/strata" target="_blank" rel="noopener">Source</a></p>
     <section class="promo" data-i18n-block aria-labelledby="paid-title">
       <h2 id="paid-title">Like this one? The first paid Epsilon plugin is on its way.</h2>
-      <p>Same build quality, deeper controls. Leave your email and you get the launch price.</p>
-      <dl>
-        <div><dt>Name</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>What it does</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>Price</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>Release date</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-      </dl>
+      <p>Leave your email and we will tell you when it is out.</p>
       <p><a class="btn" href="#signup-email">Tell me when it is out</a></p>
     </section>
     <p><img fetchpriority="high" src="img/strata.webp" alt="Strata interface" width="1240" height="780" style="height:auto"></p>
@@ -144,22 +138,19 @@
 
     <section class="promo" id="signup" data-i18n-block aria-labelledby="signup-title">
       <h2 id="signup-title">Hear about new plugins first</h2>
-      <p>One email when a plugin ships. No tracking pixels, unsubscribe in one click.</p>
-      <p class="placeholder">Preview form: no address is sent or saved.</p>
-      <form id="signup-form" action="#signup" data-stub>
+      <p>About once a month: new plugins, releases and presets. Unsubscribe in one click.</p>
+      <form id="signup-form" action="https://epsilonrecords.com/api/records" method="post">
         <label class="promo-label" for="signup-email">Email address</label>
         <div class="promo-row">
-          <input type="email" id="signup-email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="signup-error signup-consent">
+          <input type="email" id="signup-email" name="email_address" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="signup-error signup-consent">
           <button class="btn btn-primary" type="submit">Sign me up</button>
         </div>
         <p class="form-error" id="signup-error" hidden></p>
         <p class="form-status" id="signup-status" role="status"></p>
-        <p class="promo-consent" id="signup-consent">By signing up you agree to get these emails from Epsilon Records. We email you a link first, and you join only after you confirm. <a href="https://epsilonrecords.com/privacy/">Privacy</a></p>
+        <p class="promo-consent" id="signup-consent">By signing up you agree to get the Epsilon Records newsletter. We email you a link first, and you join only after you confirm. Your address goes to Epsilon Records and the newsletter and email delivery services we use. <a href="https://epsilonrecords.com/privacy/">Privacy</a></p>
         <div hidden>
           <span data-msg="empty">Error: enter your email address.</span>
           <span data-msg="invalid">Error: check the email address. It should look like you@example.com.</span>
-          <span data-msg="failed">Error: sign-up is not available right now. Try again later.</span>
-          <span data-msg="done">Check your inbox. If this address is not on the list yet, there is a link to confirm. (Preview: no email was sent.)</span>
         </div>
       </form>
     </section>

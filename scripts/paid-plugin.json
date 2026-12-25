@@ -1,7 +1,8 @@
 {
-  "_comment": "Drives the paid-plugin block and the email sign-up on every free plugin page (scripts/generate-plugin-pages.mjs). preview: true shows visible placeholders for every null and keeps the sign-up a stub that sends nothing; CI refuses it. state: 'coming' or 'on-sale'. price is display text, date is YYYY-MM-DD, link is an https URL. With preview: false, nulls are left out, 'on-sale' needs name, benefit, price and link, and the form posts to signupAction.",
-  "preview": true,
+  "_comment": "Drives the paid-plugin block and the email sign-up on every free plugin page (scripts/generate-plugin-pages.mjs). Nulls are left off the page. state: 'coming' or 'on-sale'; 'on-sale' is refused until the owner approves its wording and onSaleApproved is true, and needs name, benefit, price and link. price is display text, date is YYYY-MM-DD, link is an https URL. The form posts to signupAction. preview: true is for local work only: it shows a placeholder for every null and a form that sends nothing, and CI refuses it.",
+  "preview": false,
   "state": "coming",
+  "onSaleApproved": false,
   "name": null,
   "benefit": null,
   "price": null,

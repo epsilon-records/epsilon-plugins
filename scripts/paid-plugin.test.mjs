@@ -6,6 +6,7 @@ import { validate, paidBlock, signupBlock } from "./paid-plugin.mjs";
 const empty = {
   preview: true,
   state: "coming",
+  onSaleApproved: false,
   name: null,
   benefit: null,
   price: null,
@@ -17,6 +18,7 @@ const full = {
   ...empty,
   preview: false,
   state: "on-sale",
+  onSaleApproved: true,
   name: "Test <name>",
   benefit: "Test benefit",
   price: "Test price",
@@ -46,7 +48,12 @@ test("on sale shows escaped facts and the buy link, and drops the coming copy", 
   assert.match(html, /Test &lt;name&gt;/);
   assert.match(html, /href="https:\/\/example\.com\/buy"/);
   assert.match(html, /January 31, 2027/);
-  assert.doesNotMatch(html, /launch price|on its way|Placeholder/);
+  assert.doesNotMatch(html, /Leave your email|on its way|Placeholder/);
+});
+
+test("the on-sale wording is refused until it is approved, in preview too", () => {
+  for (const preview of [true, false])
+    assert.throws(() => validate({ ...full, preview, onSaleApproved: false }), /not approved/);
 });
 
 test("incomplete or malformed data is refused", () => {

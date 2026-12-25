@@ -14,6 +14,8 @@ export function validate(d) {
     throw new Error("paid-plugin.json: preview must be a boolean");
   if (!["coming", "on-sale"].includes(d.state))
     throw new Error("paid-plugin.json: state must be 'coming' or 'on-sale'");
+  if (d.state === "on-sale" && d.onSaleApproved !== true)
+    throw new Error("paid-plugin.json: the on-sale wording is not approved yet");
   if (d.date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(d.date))
     throw new Error("paid-plugin.json: date must be YYYY-MM-DD or null");
   for (const key of ["link", "signupAction"])
@@ -51,7 +53,7 @@ export function paidBlock(d) {
       : '<a class="btn" role="link" aria-disabled="true">Get the paid plugin</a>';
   return `    <section class="promo" data-i18n-block aria-labelledby="paid-title">
       <h2 id="paid-title">${heading}</h2>
-${onSale ? "" : "      <p>Same build quality, deeper controls. Leave your email and you get the launch price.</p>\n"}${
+${onSale ? "" : "      <p>Leave your email and we will tell you when it is out.</p>\n"}${
     facts.length
       ? `      <dl>\n${facts.map(([k, v]) => `        <div><dt>${k}</dt><dd>${v || placeholder}</dd></div>`).join("\n")}\n      </dl>\n`
       : ""
@@ -66,7 +68,7 @@ export function signupBlock(d) {
     : `<form id="signup-form" action="${esc(d.signupAction)}" method="post">`;
   return `    <section class="promo" id="signup" data-i18n-block aria-labelledby="signup-title">
       <h2 id="signup-title">Hear about new plugins first</h2>
-      <p>One email when a plugin ships. No tracking pixels, unsubscribe in one click.</p>
+      <p>About once a month: new plugins, releases and presets. Unsubscribe in one click.</p>
 ${d.preview ? '      <p class="placeholder">Preview form: no address is sent or saved.</p>\n' : ""}      ${form}
         <label class="promo-label" for="signup-email">Email address</label>
         <div class="promo-row">
@@ -75,7 +77,7 @@ ${d.preview ? '      <p class="placeholder">Preview form: no address is sent or 
         </div>
         <p class="form-error" id="signup-error" hidden></p>
         <p class="form-status" id="signup-status" role="status"></p>
-        <p class="promo-consent" id="signup-consent">By signing up you agree to get these emails from Epsilon Records. We email you a link first, and you join only after you confirm. <a href="https://epsilonrecords.com/privacy/">Privacy</a></p>
+        <p class="promo-consent" id="signup-consent">By signing up you agree to get the Epsilon Records newsletter. We email you a link first, and you join only after you confirm. Your address goes to Epsilon Records and the newsletter and email delivery services we use. <a href="https://epsilonrecords.com/privacy/">Privacy</a></p>
         <div hidden>
           <span data-msg="empty">Error: enter your email address.</span>
           <span data-msg="invalid">Error: check the email address. It should look like you@example.com.</span>

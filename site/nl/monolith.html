@@ -112,17 +112,10 @@
     <p class="lede">Monolith is een gratis opensource-instrumentplugin. Substractieve synthesizer, mono of 10-stemmig poly.</p>
     <p>Version 2.1.0 comes with 42 factory presets and a manual. It runs on macOS, Windows and Linux as VST3, AU, CLAP, with VST2 on Windows and Linux. It costs nothing and the source is public under the MIT licence.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/epsilon-records/monolith/releases/latest" target="_blank" rel="noopener">Download Monolith</a> <a class="btn" href="https://github.com/epsilon-records/monolith/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Handleiding</a> <a class="btn" href="https://github.com/epsilon-records/monolith" target="_blank" rel="noopener">Bron</a></p>
-    <section class="promo" data-i18n-block="untranslated" lang="en" aria-labelledby="paid-title">
-      <p class="placeholder">Needs translation: nl</p>
-      <h2 id="paid-title">Like this one? The first paid Epsilon plugin is on its way.</h2>
-      <p>Same build quality, deeper controls. Leave your email and you get the launch price.</p>
-      <dl>
-        <div><dt>Name</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>What it does</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>Price</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>Release date</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-      </dl>
-      <p><a class="btn" href="#signup-email">Tell me when it is out</a></p>
+    <section class="promo" data-i18n-block aria-labelledby="paid-title">
+      <h2 id="paid-title">Bevalt deze? De eerste betaalde plugin van Epsilon is onderweg.</h2>
+      <p>Laat je e-mailadres achter, dan laten we je weten wanneer hij er is.</p>
+      <p><a class="btn" href="#signup-email">Laat het me weten</a></p>
     </section>
     <p><img fetchpriority="high" src="img/monolith.webp" alt="Monolith-interface" width="1060" height="600" style="height:auto"></p>
 
@@ -143,25 +136,21 @@
     </div>
     <p class="note">Installeren: pak de download uit en kopieer de pluginbestanden naar de pluginmappen van je systeem, en scan daarna opnieuw in je host. De <a href="install">install guides</a> show where.</p>
 
-    <section class="promo" id="signup" data-i18n-block="untranslated" lang="en" aria-labelledby="signup-title">
-      <p class="placeholder">Needs translation: nl</p>
-      <h2 id="signup-title">Hear about new plugins first</h2>
-      <p>One email when a plugin ships. No tracking pixels, unsubscribe in one click.</p>
-      <p class="placeholder">Preview form: no address is sent or saved.</p>
-      <form id="signup-form" action="#signup" data-stub>
-        <label class="promo-label" for="signup-email">Email address</label>
+    <section class="promo" id="signup" data-i18n-block aria-labelledby="signup-title">
+      <h2 id="signup-title">Hoor als eerste over nieuwe plugins</h2>
+      <p>Ongeveer één keer per maand: nieuwe plugins, releases en presets. Uitschrijven met één klik.</p>
+      <form id="signup-form" action="https://epsilonrecords.com/api/records" method="post">
+        <label class="promo-label" for="signup-email">E-mailadres</label>
         <div class="promo-row">
-          <input type="email" id="signup-email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="signup-error signup-consent">
-          <button class="btn btn-primary" type="submit">Sign me up</button>
+          <input type="email" id="signup-email" name="email_address" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="signup-error signup-consent">
+          <button class="btn btn-primary" type="submit">Meld me aan</button>
         </div>
         <p class="form-error" id="signup-error" hidden></p>
         <p class="form-status" id="signup-status" role="status"></p>
-        <p class="promo-consent" id="signup-consent">By signing up you agree to get these emails from Epsilon Records. We email you a link first, and you join only after you confirm. <a href="https://epsilonrecords.com/privacy/">Privacy</a></p>
+        <p class="promo-consent" id="signup-consent">Als je je aanmeldt, ga je akkoord met het ontvangen van de nieuwsbrief van Epsilon Records. We sturen je eerst een link en je komt pas op de lijst nadat je bevestigt. Je adres gaat naar Epsilon Records en de nieuwsbrief- en e-maildiensten die we gebruiken. <a href="https://epsilonrecords.com/privacy/">Privacy</a></p>
         <div hidden>
-          <span data-msg="empty">Error: enter your email address.</span>
-          <span data-msg="invalid">Error: check the email address. It should look like you@example.com.</span>
-          <span data-msg="failed">Error: sign-up is not available right now. Try again later.</span>
-          <span data-msg="done">Check your inbox. If this address is not on the list yet, there is a link to confirm. (Preview: no email was sent.)</span>
+          <span data-msg="empty">Fout: vul je e-mailadres in.</span>
+          <span data-msg="invalid">Fout: controleer het e-mailadres. Het moet eruitzien als you@example.com.</span>
         </div>
       </form>
     </section>

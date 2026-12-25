@@ -112,17 +112,10 @@
     <p class="lede">Flint is een gratis opensource-effectplugin. Klein saturating filter met een envelope follower.</p>
     <p>Version 1.1.0 comes with 24 factory presets and a manual. It runs on macOS, Windows and Linux as VST3, AU, CLAP, with VST2 on Windows and Linux. It costs nothing and the source is public under the MIT licence.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/epsilon-records/flint/releases/latest" target="_blank" rel="noopener">Download Flint</a> <a class="btn" href="https://github.com/epsilon-records/flint/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Handbuch</a> <a class="btn" href="https://github.com/epsilon-records/flint" target="_blank" rel="noopener">Quellcode</a></p>
-    <section class="promo" data-i18n-block="untranslated" lang="en" aria-labelledby="paid-title">
-      <p class="placeholder">Needs translation: de</p>
-      <h2 id="paid-title">Like this one? The first paid Epsilon plugin is on its way.</h2>
-      <p>Same build quality, deeper controls. Leave your email and you get the launch price.</p>
-      <dl>
-        <div><dt>Name</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>What it does</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>Price</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-        <div><dt>Release date</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
-      </dl>
-      <p><a class="btn" href="#signup-email">Tell me when it is out</a></p>
+    <section class="promo" data-i18n-block aria-labelledby="paid-title">
+      <h2 id="paid-title">Gefällt dir dieses Plugin? Das erste kostenpflichtige Plugin von Epsilon ist unterwegs.</h2>
+      <p>Hinterlasse deine E-Mail-Adresse und wir sagen dir Bescheid, sobald es da ist.</p>
+      <p><a class="btn" href="#signup-email">Sag mir Bescheid</a></p>
     </section>
     <p><img fetchpriority="high" src="img/flint.webp" alt="Flint-interface" width="900" height="600" style="height:auto"></p>
 
@@ -143,25 +136,21 @@
     </div>
     <p class="note">Installieren: Entpacke den Download und kopiere die Plugin-Dateien in die Plugin-Ordner deines Systems, dann scanne in deinem Host neu. Die <a href="install">install guides</a> show where.</p>
 
-    <section class="promo" id="signup" data-i18n-block="untranslated" lang="en" aria-labelledby="signup-title">
-      <p class="placeholder">Needs translation: de</p>
-      <h2 id="signup-title">Hear about new plugins first</h2>
-      <p>One email when a plugin ships. No tracking pixels, unsubscribe in one click.</p>
-      <p class="placeholder">Preview form: no address is sent or saved.</p>
-      <form id="signup-form" action="#signup" data-stub>
-        <label class="promo-label" for="signup-email">Email address</label>
+    <section class="promo" id="signup" data-i18n-block aria-labelledby="signup-title">
+      <h2 id="signup-title">Erfahre zuerst von neuen Plugins</h2>
+      <p>Etwa einmal im Monat: neue Plugins, Releases und Presets. Mit einem Klick abbestellen.</p>
+      <form id="signup-form" action="https://epsilonrecords.com/api/records" method="post">
+        <label class="promo-label" for="signup-email">E-Mail-Adresse</label>
         <div class="promo-row">
-          <input type="email" id="signup-email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="signup-error signup-consent">
-          <button class="btn btn-primary" type="submit">Sign me up</button>
+          <input type="email" id="signup-email" name="email_address" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="signup-error signup-consent">
+          <button class="btn btn-primary" type="submit">Jetzt anmelden</button>
         </div>
         <p class="form-error" id="signup-error" hidden></p>
         <p class="form-status" id="signup-status" role="status"></p>
-        <p class="promo-consent" id="signup-consent">By signing up you agree to get these emails from Epsilon Records. We email you a link first, and you join only after you confirm. <a href="https://epsilonrecords.com/privacy/">Privacy</a></p>
+        <p class="promo-consent" id="signup-consent">Mit der Anmeldung stimmst du zu, den Newsletter von Epsilon Records zu erhalten. Wir schicken dir zuerst einen Link, und du stehst erst nach deiner Bestätigung auf der Liste. Deine Adresse geht an Epsilon Records und die von uns genutzten Newsletter- und E-Mail-Dienste. <a href="https://epsilonrecords.com/privacy/">Datenschutz</a></p>
         <div hidden>
-          <span data-msg="empty">Error: enter your email address.</span>
-          <span data-msg="invalid">Error: check the email address. It should look like you@example.com.</span>
-          <span data-msg="failed">Error: sign-up is not available right now. Try again later.</span>
-          <span data-msg="done">Check your inbox. If this address is not on the list yet, there is a link to confirm. (Preview: no email was sent.)</span>
+          <span data-msg="empty">Fehler: Gib deine E-Mail-Adresse ein.</span>
+          <span data-msg="invalid">Fehler: Prüfe die E-Mail-Adresse. Sie sollte so aussehen: you@example.com.</span>
         </div>
       </form>
     </section>
