@@ -2,6 +2,7 @@
 import base64
 import hashlib
 import json
+import os
 import re
 import subprocess
 import tomllib
@@ -179,6 +180,21 @@ for file in sorted(site.rglob("*.html")):
     assert html.count("https://epsilon.fail") == 1, file
     assert re.search(re.escape(status_link) + r'\s*<a href="https://epsilonrecords.com/privacy/">', footer), file
 
+# Paid-plugin and sign-up blocks on every free plugin page. A preview may never pass CI.
+paid = json.loads(Path("scripts/paid-plugin.json").read_text())
+assert not (paid["preview"] and os.environ.get("CI")), "scripts/paid-plugin.json is still a preview"
+for plugin in json.loads(Path("plugins.json").read_text())["plugins"]:
+    for folder in (site, site / "nl", site / "de"):
+        file = folder / f"{plugin['name'].lower()}.html"
+        html = file.read_text()
+        assert html.count('id="paid-title"') == html.count('id="signup-email"') == 1, file
+        assert '<script src="/signup.js" defer></script>' in html, file
+        assert ("data-stub" in html) == paid["preview"], file
+        assert (f'action="{paid["signupAction"]}" method="post"' in html) != paid["preview"], file
+        assert paid["preview"] or 'class="placeholder"' not in html, file
+if paid["preview"]:
+    print("PREVIEW: the plugin pages show placeholders and a stub sign-up form. Not for release.")
+
 # The i18n helpers are plain JavaScript, so run their unit tests from here too.
-subprocess.run(["node", "--test", "scripts/i18n.test.mjs"], check=True)
+subprocess.run(["node", "--test", "scripts/i18n.test.mjs", "scripts/paid-plugin.test.mjs"], check=True)
 print(f"Verified {len(urls)} public pages, 404, crawl files and redirects")

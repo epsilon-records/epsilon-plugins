@@ -40,6 +40,7 @@
 <script src="/theme.js"></script>
 <script src="/i18n.js" type="module"></script>
 <script src="/analytics.js" defer></script>
+<script src="/signup.js" defer></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -111,6 +112,18 @@
     <p class="lede">Basalt is een gratis opensource-effectplugin. Stereo-dubbelfilter voor live gebruik.</p>
     <p>Version 1.2.0 comes with 31 factory presets and a manual. It runs on macOS, Windows and Linux as VST3, AU, CLAP, with VST2 on Windows and Linux. It costs nothing and the source is public under the MIT licence.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/epsilon-records/basalt/releases/latest" target="_blank" rel="noopener">Download Basalt</a> <a class="btn" href="https://github.com/epsilon-records/basalt/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Handbuch</a> <a class="btn" href="https://github.com/epsilon-records/basalt" target="_blank" rel="noopener">Quellcode</a></p>
+    <section class="promo" data-i18n-block="untranslated" lang="en" aria-labelledby="paid-title">
+      <p class="placeholder">Needs translation: de</p>
+      <h2 id="paid-title">Like this one? The first paid Epsilon plugin is on its way.</h2>
+      <p>Same build quality, deeper controls. Leave your email and you get the launch price.</p>
+      <dl>
+        <div><dt>Name</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
+        <div><dt>What it does</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
+        <div><dt>Price</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
+        <div><dt>Release date</dt><dd><span class="placeholder">Placeholder: not decided</span></dd></div>
+      </dl>
+      <p><a class="btn" href="#signup-email">Tell me when it is out</a></p>
+    </section>
     <p><img fetchpriority="high" src="img/basalt.webp" alt="Basalt-interface" width="1000" height="640" style="height:auto"></p>
 
     <h2>Fakten</h2>
@@ -129,6 +142,29 @@
       </table>
     </div>
     <p class="note">Installieren: Entpacke den Download und kopiere die Plugin-Dateien in die Plugin-Ordner deines Systems, dann scanne in deinem Host neu. Die <a href="install">install guides</a> show where.</p>
+
+    <section class="promo" id="signup" data-i18n-block="untranslated" lang="en" aria-labelledby="signup-title">
+      <p class="placeholder">Needs translation: de</p>
+      <h2 id="signup-title">Hear about new plugins first</h2>
+      <p>One email when a plugin ships. No tracking pixels, unsubscribe in one click.</p>
+      <p class="placeholder">Preview form: no address is sent or saved.</p>
+      <form id="signup-form" action="#signup" data-stub>
+        <label class="promo-label" for="signup-email">Email address</label>
+        <div class="promo-row">
+          <input type="email" id="signup-email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="signup-error signup-consent">
+          <button class="btn btn-primary" type="submit">Sign me up</button>
+        </div>
+        <p class="form-error" id="signup-error" hidden></p>
+        <p class="form-status" id="signup-status" role="status"></p>
+        <p class="promo-consent" id="signup-consent">By signing up you agree to get these emails from Epsilon Records. We email you a link first, and you join only after you confirm. <a href="https://epsilonrecords.com/privacy/">Privacy</a></p>
+        <div hidden>
+          <span data-msg="empty">Error: enter your email address.</span>
+          <span data-msg="invalid">Error: check the email address. It should look like you@example.com.</span>
+          <span data-msg="failed">Error: sign-up is not available right now. Try again later.</span>
+          <span data-msg="done">Check your inbox. If this address is not on the list yet, there is a link to confirm. (Preview: no email was sent.)</span>
+        </div>
+      </form>
+    </section>
 
     <h2>Mehr von Epsilon Audio</h2>
     <p><a href="/de/#plugins">Alle fünfzehn Plugins</a>. Also in Shape: <a href="caldera">Caldera</a>, <a href="flint">Flint</a>. Written from scratch: <a href="made">how they're made</a>.</p>

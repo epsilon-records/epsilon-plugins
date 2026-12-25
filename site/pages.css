@@ -750,3 +750,98 @@ main img {
 .theme-switch label:has(input:checked:focus-visible) {
   outline-color: var(--on-accent);
 }
+
+/* Paid-plugin and email sign-up blocks on the plugin pages (scripts/paid-plugin.mjs). A flat card
+   with the shared input, error strip and badge (shared/design/components.md). */
+.promo {
+  display: grid;
+  gap: var(--space-4);
+  margin-block: var(--space-6);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+}
+.promo h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--step-3);
+}
+.promo p {
+  margin: 0;
+}
+.promo dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+.promo dt {
+  font: 700 var(--step--1) / 1.5 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.promo dd {
+  margin: 0;
+}
+.placeholder {
+  display: inline-block;
+  justify-self: start;
+  padding: 2px var(--space-3);
+  background: var(--warn-fill);
+  color: #000000;
+  border: var(--border-width) dashed var(--line);
+  border-radius: var(--radius);
+  font: 700 var(--step--1) / 1.5 var(--font-mono);
+}
+.promo form {
+  display: grid;
+  gap: var(--space-3);
+}
+.promo-label {
+  font-weight: 700;
+}
+.promo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.promo input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-width) solid var(--line-control);
+  border-radius: var(--radius);
+  font: inherit;
+  scroll-margin-top: 320px;
+}
+.promo input:focus-visible {
+  box-shadow: var(--shadow);
+}
+.form-error {
+  padding: var(--space-2) var(--space-3);
+  background: var(--danger-fill);
+  color: var(--on-danger);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.form-status:not(:empty) {
+  padding: var(--space-2) var(--space-3);
+  background: var(--ok-fill);
+  color: #000000;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.promo-consent {
+  color: var(--muted);
+  font-size: 14px;
+}
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+}

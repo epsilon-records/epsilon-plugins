@@ -1,0 +1,11 @@
+{
+  "_comment": "Drives the paid-plugin block and the email sign-up on every free plugin page (scripts/generate-plugin-pages.mjs). preview: true shows visible placeholders for every null and keeps the sign-up a stub that sends nothing; CI refuses it. state: 'coming' or 'on-sale'. price is display text, date is YYYY-MM-DD, link is an https URL. With preview: false, nulls are left out, 'on-sale' needs name, benefit, price and link, and the form posts to signupAction.",
+  "preview": true,
+  "state": "coming",
+  "name": null,
+  "benefit": null,
+  "price": null,
+  "date": null,
+  "link": null,
+  "signupAction": "https://epsilonrecords.com/api/records"
+}
