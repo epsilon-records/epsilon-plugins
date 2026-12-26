@@ -6,9 +6,11 @@
 // from plugins.json plus the presentation data in scripts/catalogue-display.json, so the no-JS page
 // and the pages cannot drift. The inline script in index.html only enhances that markup.
 import { readFileSync, writeFileSync } from "node:fs";
+import { validate, paidBlock, signupBlock } from "./paid-plugin.mjs";
 
 const data = JSON.parse(readFileSync("plugins.json", "utf8"));
 const display = JSON.parse(readFileSync("scripts/catalogue-display.json", "utf8"));
+const paid = validate(JSON.parse(readFileSync("scripts/paid-plugin.json", "utf8")));
 const SITE = "https://plugins.epsilonrecords.com";
 const esc = (s) =>
   String(s)
@@ -117,6 +119,7 @@ function page(p) {
 <link rel="stylesheet" href="pages.css">
 <script src="/theme.js"></script>
 <script src="/analytics.js" defer></script>
+<script src="/signup.js" defer></script>
 <script type="application/ld+json">
 ${linkedData(ld)}
 </script>
@@ -152,6 +155,7 @@ ${linkedData({
     <p class="lede">${esc(p.name)} is a free, open-source ${esc(kind)} plugin. ${esc(p.summary)}</p>
     <p>Version ${esc(p.version)} comes with ${p.factory_presets} factory presets and a manual. It runs on macOS, Windows and Linux as ${esc(allFormats.slice(0, 3).join(", "))}, with VST2 on Windows and Linux. It costs nothing and the source is public under the MIT licence.</p>
     <p class="cta"><a class="btn btn-primary" href="${esc(p.releases)}" target="_blank" rel="noopener">Download ${esc(p.name)}</a> <a class="btn" href="${esc(p.repo)}/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a> <a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">Source</a></p>
+${paidBlock(paid)}
     <p><img fetchpriority="high" src="img/${id}.webp" alt="${esc(alt)}" width="${w}" height="${h}" style="height:auto"></p>
 
     <h2>Facts</h2>
@@ -163,6 +167,8 @@ ${linkedData({
       </table>
     </div>
     <p class="note">Install: unpack the download and copy the plugin files into your system's plugin folders, then rescan in your host. The <a href="install">install guides</a> show where.</p>
+
+${signupBlock(paid)}
 
     <h2>More from Epsilon Audio</h2>
     <p><a href="/#plugins">All fifteen plugins</a>${peers.length ? `. Also in ${esc(taskName[p.task].name)}: ${peers.map((q) => `<a href="${q.name.toLowerCase()}">${esc(q.name)}</a>`).join(", ")}` : ""}. Written from scratch: <a href="made">how they're made</a>.</p>

@@ -163,6 +163,33 @@ function translateHtmlBody(html, locale, catalog) {
   return parts.join("");
 }
 
+// A block marked data-i18n-block is one unit of copy. Until the catalog has every string in it, the
+// localized page keeps the whole block in English and says so with lang="en", so a screen reader
+// never reads a half-translated block in the wrong voice. In preview the gap is also visible.
+const showGaps = JSON.parse(
+  readFileSync(join(root, "scripts", "paid-plugin.json"), "utf8"),
+).preview;
+function translatePage(html, locale, catalog) {
+  const blocks = [];
+  const marked = html.replace(/<section\b[^>]*\bdata-i18n-block\b[\s\S]*?<\/section>/g, (block) => {
+    const complete = [...block.matchAll(/>([^<]+)</g)]
+      .map((m) => decode(m[1]).trim())
+      .every((s) => !/[A-Za-z]/.test(s) || catalog.translations[s] !== undefined);
+    if (complete) return block;
+    const note = `\n      <p class="placeholder">Needs translation: ${locale}</p>`;
+    blocks.push(
+      block
+        .replace(" data-i18n-block", ' data-i18n-block="untranslated" lang="en"')
+        .replace(/<section[^>]*>/, (open) => (showGaps ? open + note : open)),
+    );
+    return `<!--i18n-block-${blocks.length - 1}-->`;
+  });
+  return translateHtmlBody(marked, locale, catalog).replace(
+    /<!--i18n-block-(\d+)-->/g,
+    (_, i) => blocks[Number(i)],
+  );
+}
+
 function stripInjected(html) {
   return html
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?/g, "")
@@ -248,7 +275,7 @@ for (const locale of LOCALES) {
     const urlPath = urlPathFor(file);
     if (!isLocalizablePath(urlPath)) continue;
     const english = sourceHtml.get(file) ?? readFileSync(join(site, file), "utf8");
-    let localized = translateHtmlBody(english, locale, catalog);
+    let localized = translatePage(english, locale, catalog);
     localized = inject(localized, locale, catalog, urlPath, false);
     const dest = join(site, locale, file);
     mkdirSync(dirname(dest), { recursive: true });
