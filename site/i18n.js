@@ -198,18 +198,33 @@ export function parsePreferencePayload(body) {
   return normalizeLocale(body.language ?? body.locale ?? body.preferences?.language);
 }
 
+// The EpsilonKit ID session token, or null when nobody is signed in on this page. The API
+// authenticates with `Authorization: Bearer <token>` only and ignores cookies, so a call without
+// a token can only fail, and browsers log that failure as an error.
+export async function getSessionToken(
+  windowRef = typeof window !== "undefined" ? /** @type {any} */ (window) : null,
+) {
+  try {
+    return (await windowRef?.Clerk?.session?.getToken?.()) || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchCentralPreference({
   fetchImpl,
+  getToken = getSessionToken,
   url = CENTRAL_PREFERENCES_URL,
   timeoutMs = 3000,
 } = {}) {
   const doFetch = fetchImpl ?? (typeof fetch === "function" ? fetch : null);
   if (!doFetch) return { ok: false, locale: null, signedOut: false };
+  const token = await getToken();
+  if (!token) return { ok: false, locale: null, signedOut: true };
   try {
     const options = {
       method: "GET",
-      credentials: "include",
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
     };
     const timer =
       timeoutMs && typeof AbortController !== "undefined"
@@ -240,16 +255,21 @@ export async function fetchCentralPreference({
 
 export async function putCentralPreference(
   locale,
-  { fetchImpl, url = CENTRAL_PREFERENCES_URL, timeoutMs = 3000 } = {},
+  { fetchImpl, getToken = getSessionToken, url = CENTRAL_PREFERENCES_URL, timeoutMs = 3000 } = {},
 ) {
   const normalized = normalizeLocale(locale);
   const doFetch = fetchImpl ?? (typeof fetch === "function" ? fetch : null);
   if (!normalized || !doFetch) return { ok: false, locale: normalized ?? null };
+  const token = await getToken();
+  if (!token) return { ok: false, locale: normalized };
   try {
     const options = {
       method: "PUT",
-      credentials: "include",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify({ language: normalized }),
     };
     const timer =
@@ -375,6 +395,23 @@ export async function initPage({ documentRef, windowRef, fetchImpl } = {}) {
   const pageLocale = localeFromPath(pathname);
   const htmlLang = normalizeLocale(doc.documentElement?.lang) ?? pageLocale;
   if (doc.documentElement) doc.documentElement.lang = htmlLang;
+  // The selector itself is static HTML from scripts/i18n-build.mjs, so it takes its space on the
+  // first paint and the header does not move when this script runs.
+  for (const select of doc.querySelectorAll("[data-lang-select]")) {
+    select.addEventListener("change", async () => {
+      const next = normalizeLocale(select.value) ?? DEFAULT_LOCALE;
+      writeStoredLocale(next);
+      // Finish the save first: leaving the page would cancel it. Instant when signed out.
+      await putCentralPreference(next, { fetchImpl }).catch(() => {});
+      const target = localizePath(
+        pathname,
+        next,
+        loc.location.search ?? "",
+        loc.location.hash ?? "",
+      );
+      if (loc.location) loc.location.assign(target);
+    });
+  }
   const catalog = await loadCatalog(pageLocale, { fetchImpl });
   applyIntlFormatting(doc, htmlLang);
   const strings = catalog?.strings ?? {};
@@ -386,49 +423,9 @@ export async function initPage({ documentRef, windowRef, fetchImpl } = {}) {
     const key = { light: "themeLight", dark: "themeDark", system: "themeSystem" }[input.value];
     if (key && strings[key]) span.textContent = strings[key];
   }
-  const label = strings.language ?? "Language";
-  const names = catalog?.strings?.languageNames ?? {
-    en: "English",
-    nl: "Nederlands",
-    de: "Deutsch",
-  };
-  for (const host of doc.querySelectorAll("[data-lang-switch]")) {
-    host.innerHTML = "";
-    const wrapper = doc.createElement("label");
-    wrapper.className = "lang-field";
-    const span = doc.createElement("span");
-    span.className = "sr-only";
-    span.textContent = label;
-    const select = doc.createElement("select");
-    select.setAttribute("aria-label", label);
-    select.dataset.langSelect = "";
-    for (const code of LOCALES) {
-      const option = doc.createElement("option");
-      option.value = code;
-      option.textContent = names[code] ?? code.toUpperCase();
-      option.lang = code;
-      option.selected = code === pageLocale;
-      select.appendChild(option);
-    }
-    select.addEventListener("change", async () => {
-      const next = normalizeLocale(select.value) ?? DEFAULT_LOCALE;
-      writeStoredLocale(next);
-      putCentralPreference(next, { fetchImpl }).catch(() => {});
-      const target = localizePath(
-        pathname,
-        next,
-        loc.location.search ?? "",
-        loc.location.hash ?? "",
-      );
-      if (loc.location) loc.location.assign(target);
-    });
-    wrapper.appendChild(span);
-    wrapper.appendChild(select);
-    host.appendChild(wrapper);
-  }
   // Local-first with optional central sync. An explicit URL prefix always wins;
-  // a signed-in central preference is authoritative, a signed-out 401 is ignored
-  // and the local eps_lang cookie/localStorage stays the fallback.
+  // a signed-in central preference is authoritative; signed-out visitors make no
+  // request and the local eps_lang cookie/localStorage stays the fallback.
   const central = await fetchCentralPreference({ fetchImpl });
   if (central.ok && central.locale) {
     writeStoredLocale(central.locale);

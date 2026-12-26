@@ -113,8 +113,8 @@ function page(p) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="author" href="/humans.txt" type="text/plain">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/pages.css">
 <script src="/theme.js"></script>
 <script src="/analytics.js" defer></script>
 <script type="application/ld+json">
@@ -152,7 +152,7 @@ ${linkedData({
     <p class="lede">${esc(p.name)} is a free, open-source ${esc(kind)} plugin. ${esc(p.summary)}</p>
     <p>Version ${esc(p.version)} comes with ${p.factory_presets} factory presets and a manual. It runs on macOS, Windows and Linux as ${esc(allFormats.slice(0, 3).join(", "))}, with VST2 on Windows and Linux. It costs nothing and the source is public under the MIT licence.</p>
     <p class="cta"><a class="btn btn-primary" href="${esc(p.releases)}" target="_blank" rel="noopener">Download ${esc(p.name)}</a> <a class="btn" href="${esc(p.repo)}/blob/main/docs/MANUAL.md" target="_blank" rel="noopener">Manual</a> <a class="btn" href="${esc(p.repo)}" target="_blank" rel="noopener">Source</a></p>
-    <p><img fetchpriority="high" src="img/${id}.webp" alt="${esc(alt)}" width="${w}" height="${h}" style="height:auto"></p>
+    <p><img fetchpriority="high" src="/img/${id}.webp" alt="${esc(alt)}" width="${w}" height="${h}" style="height:auto"></p>
 
     <h2>Facts</h2>
     <div class="table-scroll">
@@ -282,7 +282,7 @@ const card = (p, i) => {
     x = display.plugins[id],
     v = shortVersion(p.version);
   return `    <article class="card" id="${id}" data-cat="${p.task}" data-kind="${esc(x.kind)}" data-version="${v}" data-presets="${p.factory_presets}" style="--c:${x.color}">
-      <div class="shot"><img src="img/${id}.webp" alt="${esc(p.name)} interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/${id}.webp" alt="${esc(p.name)} interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. ${String(i + 1).padStart(2, "0")} · ${esc(taskLabel[p.task])}</span></div>
         <h3><a href="/${id}">${esc(p.name)}</a> <span class="v">v${v}</span></h3>
@@ -357,6 +357,19 @@ ${data.plugins.map((p) => `            <a href="${esc(p.releases)}" target="_bla
         </div>
         `;
 between("site/index.html", "<!-- generated:install -->", "<!-- /generated:install -->", install);
+
+// The home page carries its shared styles and the theme script inline, so nothing blocks its first
+// paint. The files stay the source; the other pages link them. A change to theme.js needs its new
+// hash in netlify.toml's Content-Security-Policy, which scripts/check-site.py checks.
+const inlineCss = ["fonts.css", "tokens.css", "i18n.css"]
+  .map((f) => readFileSync(`site/${f}`, "utf8").replace(/\/\*[\s\S]*?\*\/\s*/g, ""))
+  .join("");
+between(
+  "site/index.html",
+  "<!-- generated:head -->",
+  "<!-- /generated:head -->",
+  `<style>\n${inlineCss}</style>\n<script>\n${readFileSync("site/theme.js", "utf8")}</script>\n`,
+);
 
 // Hero fact: total factory presets.
 {

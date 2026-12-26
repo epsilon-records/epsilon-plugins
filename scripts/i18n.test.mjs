@@ -13,6 +13,9 @@ import {
   formatDate,
   formatNumber,
   CENTRAL_PREFERENCES_URL,
+  fetchCentralPreference,
+  getSessionToken,
+  putCentralPreference,
 } from "../site/i18n.js";
 
 test("the central preference client targets the versioned EpsilonKit API", () => {
@@ -78,4 +81,44 @@ test("Intl formatters use the locale", () => {
   assert.equal(formatNumber(1234.5, "en"), "1,234.5");
   assert.equal(formatDate("2026-12-23", "en"), "December 23, 2026");
   assert.match(formatDate("2026-12-23", "nl"), /23 december 2026/);
+});
+
+test("signed-out visitors make no central preference request", async () => {
+  const fetchImpl = () => assert.fail("no request without a session token");
+  assert.equal(await getSessionToken(null), null);
+  assert.equal(await getSessionToken({}), null);
+  assert.equal(await getSessionToken({ Clerk: { session: null } }), null);
+  assert.deepEqual(await fetchCentralPreference({ fetchImpl }), {
+    ok: false,
+    locale: null,
+    signedOut: true,
+  });
+  assert.deepEqual(await putCentralPreference("nl", { fetchImpl }), { ok: false, locale: "nl" });
+});
+
+test("signed-in visitors read and save the central preference with their session token", async () => {
+  const windowRef = { Clerk: { session: { getToken: async () => "session-token" } } };
+  const getToken = () => getSessionToken(windowRef);
+  const calls = [];
+  const fetchImpl = async (url, options) => {
+    calls.push({ url, ...options });
+    return { ok: true, status: 200, json: async () => ({ language: "de-DE" }) };
+  };
+  assert.deepEqual(await fetchCentralPreference({ fetchImpl, getToken }), {
+    ok: true,
+    locale: "de",
+    signedOut: false,
+  });
+  assert.deepEqual(await putCentralPreference("de", { fetchImpl, getToken }), {
+    ok: true,
+    locale: "de",
+  });
+  assert.deepEqual(
+    calls.map((c) => [c.method, c.url, c.headers.Authorization]),
+    [
+      ["GET", CENTRAL_PREFERENCES_URL, "Bearer session-token"],
+      ["PUT", CENTRAL_PREFERENCES_URL, "Bearer session-token"],
+    ],
+  );
+  assert.equal(calls[1].body, JSON.stringify({ language: "de" }));
 });
