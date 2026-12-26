@@ -169,7 +169,18 @@ function stripInjected(html) {
     .replace(/<meta property="og:locale(?::alternate)?" content="[^"]+">\n?/g, "")
     .replace(/<script src="\/i18n\.js" type="module"><\/script>\n?/g, "")
     .replace(/<link rel="stylesheet" href="\/i18n\.css">\n?/g, "")
-    .replace(/[ \t]*<div class="lang-switch" data-lang-switch><\/div>\n?/g, "");
+    .replace(/[ \t]*<div class="lang-switch" data-lang-switch>.*?<\/div>\n?/g, "");
+}
+
+// The language selector as static markup: site/i18n.js only adds its behaviour, so the header has
+// its final size on the first paint.
+function langSwitch(locale, catalog) {
+  const label = escAttr(catalog.strings.language);
+  const options = LOCALES.map(
+    (code) =>
+      `<option value="${code}" lang="${code}"${code === locale ? " selected" : ""}>${escText(catalog.strings.languageNames[code])}</option>`,
+  ).join("");
+  return `<div class="lang-switch" data-lang-switch><label class="lang-field"><span class="sr-only">${label}</span><select aria-label="${label}" data-lang-select>${options}</select></label></div>`;
 }
 
 function inject(html, locale, catalog, urlPath, translate) {
@@ -211,17 +222,15 @@ function inject(html, locale, catalog, urlPath, translate) {
       out = out.replace("</head>", '<script src="/i18n.js" type="module"></script>\n</head>');
     }
   }
-  if (!out.includes('<link rel="stylesheet" href="/i18n.css">')) {
+  // The home page has i18n.css inline already, from generate-plugin-pages.mjs.
+  if (!out.includes("<!-- generated:head -->")) {
     out = out.replace("</head>", '<link rel="stylesheet" href="/i18n.css">\n</head>');
   }
   if (!out.includes("data-lang-switch")) {
     const nav = /^([ \t]*)(<a class="btn btn-primary btn-sm" href="[^"]*">Download<\/a>)$/m;
     const match = nav.exec(out);
     if (match) {
-      out = out.replace(
-        match[0],
-        `${match[1]}<div class="lang-switch" data-lang-switch></div>\n${match[0]}`,
-      );
+      out = out.replace(match[0], `${match[1]}${langSwitch(locale, catalog)}\n${match[0]}`);
     }
   }
   return out;

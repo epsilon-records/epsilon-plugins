@@ -545,9 +545,334 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="tokens.css">
-<script src="/theme.js"></script>
+<!-- generated:head -->
+<style>
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-500-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-500-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-700-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-700-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-500-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-500-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-700-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-700-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    --accent: #c6f432;
+    --on-accent: #000000;
+    --accent-soft: color-mix(in srgb, var(--accent) 45%, #ffffff);
+    --accent-ink: var(--text); --accent-border: var(--line);
+
+    --bg: color-mix(in srgb, var(--accent) 18%, #ffffff);
+    --surface: #ffffff;
+    --surface-2: var(--accent-soft);
+    --line: #000000; --line-control: #000000; --line-strong: #000000;
+    --border-width: 2px;
+
+    --text: #000000;
+    --text-strong: #000000;
+    --soft: #1f1f1f;
+    --muted: #333333;
+
+    --ok: #1c7a43;
+    --warn: #8a5a00;
+    --danger: #b3261e;
+    --ok-fill: #05e17a;
+    --warn-fill: #facc00;
+    --danger-fill: #ff4d50;
+    --on-danger: #000000;
+
+    --code-bg: #111111;
+    --code-fg: #f4f4f2;
+
+    --font-body: "Space Grotesk", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-display: var(--font-body);
+    --weight-base: 500;
+    --weight-heading: 700;
+    --step--1: 0.833rem;
+    --step-0: 1rem;
+    --step-1: 1.2rem;
+    --step-2: 1.44rem;
+    --step-3: clamp(1.6rem, 1.4rem + 1vw, 1.73rem);
+    --step-4: clamp(1.9rem, 1.5rem + 2vw, 2.07rem);
+    --step-5: clamp(2.3rem, 1.6rem + 3.4vw, 2.49rem);
+    --step-6: clamp(2.7rem, 1.6rem + 5.4vw, 3.75rem);
+    --leading: 1.5;
+    --leading-tight: 1.05;
+    --measure: 68ch;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+
+    --radius-sm: 5px;
+    --radius: 5px;
+    --radius-pill: 999px;
+    --shadow-x: 4px;
+    --shadow-y: 4px;
+    --shadow: var(--shadow-x) var(--shadow-y) 0 0 var(--line-strong);
+    --elev-1: var(--shadow);
+    --elev-pop: 8px 8px 0 0 var(--line-strong);
+
+    --focus-width: 2px;
+    --focus-offset: 3px;
+    --focus-color: var(--text);
+
+    --dur-1: 100ms;
+    --dur-2: 200ms;
+    --dur-3: 300ms;
+    --dur-4: 500ms;
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-tick: cubic-bezier(
+      0.34,
+      1.3,
+      0.64,
+      1
+    ); --pulse: 484ms;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #17191d;
+    --surface: #2a2e36;
+    --surface-2: color-mix(in srgb, var(--accent) 22%, #2a2e36);
+    --line-control: #f4f4f2;
+    --text: #f4f4f2;
+    --text-strong: #ffffff;
+    --soft: #e2e4e8;
+    --muted: #d2d4d8;
+    --ok: #7fd69a;
+    --warn: #ffd166;
+    --danger: #ff8a80;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] {
+      color-scheme: dark;
+      --bg: #17191d;
+      --surface: #2a2e36;
+      --surface-2: color-mix(in srgb, var(--accent) 22%, #2a2e36);
+      --line-control: #f4f4f2;
+      --text: #f4f4f2;
+      --text-strong: #ffffff;
+      --soft: #e2e4e8;
+      --muted: #d2d4d8;
+      --ok: #7fd69a;
+      --warn: #ffd166;
+      --danger: #ff8a80;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --dur-1: 0ms;
+      --dur-2: 0ms;
+      --dur-3: 0ms;
+      --dur-4: 0ms;
+      --pulse: 0ms;
+    }
+  }
+
+  :root[data-product="labelkit"],
+  :root[data-product="label-site"] {
+    --accent: #c6f432;
+  }
+
+  :root[data-product="audiokit"] {
+    --accent: #ffb547;
+  }
+
+  :root[data-product="plugins"] {
+    --accent: #5cc3a3;
+  }
+
+  :root[data-product="eurorack"] {
+    --accent: #4fb3e8;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  order: 0;
+}
+.lang-field {
+  display: inline-flex;
+  align-items: center;
+}
+.lang-switch select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: var(--border-width) solid var(--line-control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: 700 var(--step--1) / 1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.lang-switch select:hover {
+  border-color: var(--text);
+  color: var(--text-strong);
+}
+@media (scripting: none) {
+  .lang-switch {
+    display: none;
+  }
+}
+</style>
+<script>
+/* Theme switch (shared 0114): light unless the visitor chooses otherwise. The choice is kept in
+   this browser's localStorage under "theme", and only once the visitor picks one. Loaded in <head>
+   without defer so the stored choice applies before first paint. */
+(function () {
+  var KEY = "theme";
+  var root = document.documentElement;
+  function read() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+  function apply(value) {
+    if (value === "dark" || value === "system") root.setAttribute("data-theme", value);
+    else root.removeAttribute("data-theme");
+  }
+  var current = read();
+  if (current !== "dark" && current !== "system") current = "light";
+  apply(current);
+  document.addEventListener("DOMContentLoaded", function () {
+    var host = document.querySelector("[data-theme-switch]");
+    if (!host) return;
+    var set = document.createElement("fieldset");
+    set.className = "theme-switch";
+    var legend = document.createElement("legend");
+    legend.textContent = "Theme";
+    set.appendChild(legend);
+    [
+      ["light", "Light"],
+      ["dark", "Dark"],
+      ["system", "System"],
+    ].forEach(function (pair) {
+      var label = document.createElement("label");
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = "theme";
+      input.value = pair[0];
+      input.checked = pair[0] === current;
+      input.addEventListener("change", function () {
+        current = pair[0];
+        apply(current);
+        try {
+          localStorage.setItem(KEY, current);
+        } catch {
+          /* private mode: applies for this page only */
+        }
+      });
+      var text = document.createElement("span");
+      text.textContent = pair[1];
+      label.appendChild(input);
+      label.appendChild(text);
+      set.appendChild(label);
+    });
+    host.appendChild(set);
+  });
+})();
+</script>
+<!-- /generated:head -->
 <style>
 /* Layout: a geological section. The hero is a cut through fifteen rock layers whose
    boundaries are waveforms; below it, specimen cards, a lineage chart and field notes. */
@@ -909,7 +1234,6 @@ body { font-weight: var(--weight-base); }
 .theme-switch label:has(input:checked:focus-visible) { outline-color: var(--on-accent); }
 </style>
 
-<link rel="stylesheet" href="/i18n.css">
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -920,7 +1244,7 @@ body { font-weight: var(--weight-base); }
       <a href="#plugins">Plugins</a>
       <a href="install">Install guides</a>
       <a href="made">How they're made</a>
-      <div class="lang-switch" data-lang-switch></div>
+      <div class="lang-switch" data-lang-switch><label class="lang-field"><span class="sr-only">Language</span><select aria-label="Language" data-lang-select><option value="en" lang="en" selected>English</option><option value="nl" lang="nl">Nederlands</option><option value="de" lang="de">Deutsch</option></select></label></div>
       <a class="btn btn-primary btn-sm" href="#download">Download</a>
     </nav>
   </div>
@@ -977,7 +1301,7 @@ body { font-weight: var(--weight-base); }
       <p class="task-blurb" id="task-blurb" aria-live="polite" data-tasks="[[&quot;all&quot;,&quot;All&quot;,&quot;All fifteen, in release order.&quot;],[&quot;create&quot;,&quot;Create&quot;,&quot;Synths and instruments: a subtractive synth, a polysynth and an acid bass synth with its own sequencer.&quot;],[&quot;shape&quot;,&quot;Shape&quot;,&quot;Filters and movement: resonant multi-filters, a live performance filter and a light saturating filter.&quot;],[&quot;distort&quot;,&quot;Distort&quot;,&quot;Saturation and multiband distortion, from warm tape to broken.&quot;],[&quot;mix&quot;,&quot;Mix&quot;,&quot;EQ, compression, gating, multiband dynamics and de-essing.&quot;],[&quot;finish&quot;,&quot;Finish&quot;,&quot;Space, echo and loudness: a reverb, a tape delay and a limiter.&quot;]]">All fifteen, in release order.</p>
       <div class="grid" id="grid">
     <article class="card" id="monolith" data-cat="create" data-kind="Synth · instrument" data-version="2.1" data-presets="42" style="--c:#e8a23a">
-      <div class="shot"><img src="img/monolith.webp" alt="Monolith interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/monolith.webp" alt="Monolith interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 01 · Create</span></div>
         <h3><a href="/monolith">Monolith</a> <span class="v">v2.1</span></h3>
@@ -996,7 +1320,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="caldera" data-cat="shape" data-kind="Multi-filter · effect" data-version="3.1" data-presets="57" style="--c:#d8862e">
-      <div class="shot"><img src="img/caldera.webp" alt="Caldera interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/caldera.webp" alt="Caldera interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 02 · Shape</span></div>
         <h3><a href="/caldera">Caldera</a> <span class="v">v3.1</span></h3>
@@ -1017,7 +1341,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="obsidian" data-cat="create" data-kind="Polysynth · instrument" data-version="3.1" data-presets="60" style="--c:#a890f0">
-      <div class="shot"><img src="img/obsidian.webp" alt="Obsidian interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/obsidian.webp" alt="Obsidian interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 03 · Create</span></div>
         <h3><a href="/obsidian">Obsidian</a> <span class="v">v3.1</span></h3>
@@ -1036,7 +1360,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="strata" data-cat="finish" data-kind="Tape delay · effect" data-version="3.1" data-presets="60" style="--c:#c49450">
-      <div class="shot"><img src="img/strata.webp" alt="Strata interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/strata.webp" alt="Strata interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 04 · Finish</span></div>
         <h3><a href="/strata">Strata</a> <span class="v">v3.1</span></h3>
@@ -1057,7 +1381,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="basalt" data-cat="shape" data-kind="Live dual filter · effect" data-version="1.2" data-presets="31" style="--c:#e8764a">
-      <div class="shot"><img src="img/basalt.webp" alt="Basalt interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/basalt.webp" alt="Basalt interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 05 · Shape</span></div>
         <h3><a href="/basalt">Basalt</a> <span class="v">v1.2</span></h3>
@@ -1076,7 +1400,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="gneiss" data-cat="mix" data-kind="Compressor · effect" data-version="2.1" data-presets="46" style="--c:#b65a52">
-      <div class="shot"><img src="img/gneiss.webp" alt="Gneiss interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/gneiss.webp" alt="Gneiss interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 06 · Mix</span></div>
         <h3><a href="/gneiss">Gneiss</a> <span class="v">v2.1</span></h3>
@@ -1096,7 +1420,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="mica" data-cat="mix" data-kind="Equalizer · effect" data-version="2.1" data-presets="39" style="--c:#d6cf4e">
-      <div class="shot"><img src="img/mica.webp" alt="Mica interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/mica.webp" alt="Mica interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 07 · Mix</span></div>
         <h3><a href="/mica">Mica</a> <span class="v">v2.1</span></h3>
@@ -1115,7 +1439,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="flint" data-cat="shape" data-kind="Saturating filter · effect" data-version="1.1" data-presets="24" style="--c:#c8862e">
-      <div class="shot"><img src="img/flint.webp" alt="Flint interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/flint.webp" alt="Flint interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 08 · Shape</span></div>
         <h3><a href="/flint">Flint</a> <span class="v">v1.1</span></h3>
@@ -1134,7 +1458,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="granite" data-cat="finish" data-kind="Limiter · effect" data-version="2.1" data-presets="40" style="--c:#9aa3ab">
-      <div class="shot"><img src="img/granite.webp" alt="Granite interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/granite.webp" alt="Granite interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 09 · Finish</span></div>
         <h3><a href="/granite">Granite</a> <span class="v">v2.1</span></h3>
@@ -1153,7 +1477,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="slate" data-cat="mix" data-kind="Gate · effect" data-version="2.1" data-presets="39" style="--c:#7f8ea0">
-      <div class="shot"><img src="img/slate.webp" alt="Slate interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/slate.webp" alt="Slate interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 10 · Mix</span></div>
         <h3><a href="/slate">Slate</a> <span class="v">v2.1</span></h3>
@@ -1174,7 +1498,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="magma" data-cat="distort" data-kind="Multiband distortion · effect" data-version="2.1" data-presets="59" style="--c:#e2553a">
-      <div class="shot"><img src="img/magma.webp" alt="Magma interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/magma.webp" alt="Magma interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 11 · Distort</span></div>
         <h3><a href="/magma">Magma</a> <span class="v">v2.1</span></h3>
@@ -1195,7 +1519,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="talc" data-cat="mix" data-kind="De-esser · effect" data-version="1.1" data-presets="22" style="--c:#c9d1c0">
-      <div class="shot"><img src="img/talc.webp" alt="Talc interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/talc.webp" alt="Talc interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 12 · Mix</span></div>
         <h3><a href="/talc">Talc</a> <span class="v">v1.1</span></h3>
@@ -1214,7 +1538,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="schist" data-cat="mix" data-kind="Multiband dynamics · effect" data-version="2.1" data-presets="41" style="--c:#9c8a6e">
-      <div class="shot"><img src="img/schist.webp" alt="Schist interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/schist.webp" alt="Schist interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 13 · Mix</span></div>
         <h3><a href="/schist">Schist</a> <span class="v">v2.1</span></h3>
@@ -1234,7 +1558,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="geode" data-cat="finish" data-kind="Reverb · effect" data-version="2.0" data-presets="46" style="--c:#a58fd0">
-      <div class="shot"><img src="img/geode.webp" alt="Geode interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/geode.webp" alt="Geode interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 14 · Finish</span></div>
         <h3><a href="/geode">Geode</a> <span class="v">v2.0</span></h3>
@@ -1253,7 +1577,7 @@ body { font-weight: var(--weight-base); }
       </div>
     </article>
     <article class="card" id="malachite" data-cat="create" data-kind="Acid synth · instrument" data-version="1.2" data-presets="22" style="--c:#3cd08c">
-      <div class="shot"><img src="img/malachite.webp" alt="Malachite interface" loading="lazy" width="760" height="475"></div>
+      <div class="shot"><img src="/img/malachite.webp" alt="Malachite interface" loading="lazy" width="760" height="475"></div>
       <div class="body">
         <div class="spec"><span class="dot" aria-hidden="true"></span><span class="label num">No. 15 · Create</span></div>
         <h3><a href="/malachite">Malachite</a> <span class="v">v1.2</span></h3>

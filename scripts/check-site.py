@@ -8,6 +8,7 @@ import tomllib
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
 
 site = Path("site")
 origin = "https://plugins.epsilonrecords.com"
@@ -133,6 +134,14 @@ for locale in ("nl", "de"):
             if brand in source:
                 assert brand in translated, (locale, source)
 
+
+def blocking_requests(html):
+    """Stylesheets and classic scripts that hold up the first paint."""
+    head = html.split("</head>")[0]
+    scripts = [s for s in re.findall(r"<script[^>]*src=[^>]*>", head) if "defer" not in s and "module" not in s]
+    return scripts + re.findall(r'<link rel="stylesheet"[^>]*>', head)
+
+
 for file in sorted(site.glob("*.html")):
     stem = file.stem
     if stem == "404":
@@ -140,8 +149,11 @@ for file in sorted(site.glob("*.html")):
     path = "/" if stem == "index" else f"/{stem}"
     english = file.read_text()
     assert '<script src="/i18n.js" type="module"></script>' in english, file
-    assert '<link rel="stylesheet" href="/i18n.css">' in english, file
-    assert "data-lang-switch" in english, file
+    if stem == "index":
+        assert ".lang-switch" in english and not blocking_requests(english), file
+    else:
+        assert '<link rel="stylesheet" href="/i18n.css">' in english, file
+    assert "data-lang-select" in english, file
     assert 'hreflang="x-default"' in english, file
     assert '<meta property="og:locale" content="en_US">' in english, file
     for locale in ("nl", "de"):
@@ -156,8 +168,11 @@ for file in sorted(site.glob("*.html")):
         og_locale = {"nl": "nl_NL", "de": "de_DE"}[locale]
         assert f'<meta property="og:locale" content="{og_locale}">' in html, loc
         assert '<script src="/i18n.js" type="module"></script>' in html, loc
-        assert '<link rel="stylesheet" href="/i18n.css">' in html, loc
-        assert "data-lang-switch" in html, loc
+        if stem == "index":
+            assert ".lang-switch" in html and not blocking_requests(html), loc
+        else:
+            assert '<link rel="stylesheet" href="/i18n.css">' in html, loc
+        assert "data-lang-select" in html, loc
         assert not re.search(r'href="/(?:nl|de)/(?:nl|de)/', html), loc
 not_found = (site / "404.html").read_text()
 assert '<html lang="en"' in not_found
@@ -178,6 +193,51 @@ for file in sorted(site.rglob("*.html")):
     footer = re.search(r'<footer class="site-footer">.*?</footer>', html, re.S)[0]
     assert html.count("https://epsilon.fail") == 1, file
     assert re.search(re.escape(status_link) + r'\s*<a href="https://epsilonrecords.com/privacy/">', footer), file
+
+# Every local asset a page or stylesheet loads must exist, resolved from the URL the page is served
+# at: /nl/install must not ask for /nl/pages.css.
+ASSET_RELS = {"stylesheet", "icon", "apple-touch-icon", "manifest", "preload", "modulepreload", "author"}
+CSS_URL = re.compile(r"""url\(\s*["']?([^"')]+)|@import\s+["']([^"']+)""")
+
+
+def css_refs(css):
+    return [a or b for a, b in CSS_URL.findall(css)]
+
+
+def missing_assets(base, refs):
+    missing = []
+    for ref in refs:
+        target = urlsplit(urljoin(base, ref.strip()))
+        if target.scheme in ("http", "https") and f"{target.scheme}://{target.netloc}" == origin:
+            if not (site / unquote(target.path).lstrip("/")).is_file():
+                missing.append(f"{urlsplit(base).path}: {ref}")
+    return missing
+
+
+missing = []
+for file in sorted(site.rglob("*.html")):
+    html = file.read_text(encoding="utf-8")
+    for script in re.findall(r"<script>(.*?)</script>", html, re.S):
+        digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+        assert f"'sha256-{digest}'" in headers["Content-Security-Policy"], file
+    tags = Page(html).tags
+    refs = [a["href"] for a in tags.get("link", []) if set(a.get("rel", "").split()) & ASSET_RELS]
+    for tag in ("script", "img", "source", "video", "audio", "iframe", "embed"):
+        for attrs in tags.get(tag, []):
+            refs += [attrs[name] for name in ("src", "poster") if attrs.get(name)]
+            refs += [part.split()[0] for part in (attrs.get("srcset") or "").split(",") if part.strip()]
+    for elements in tags.values():
+        for attrs in elements:
+            refs += css_refs(attrs.get("style") or "")
+    for style in re.findall(r"<style[^>]*>(.*?)</style>", html, re.S):
+        refs += css_refs(style)
+    served = "/" + file.relative_to(site).as_posix().removesuffix(".html")
+    missing += missing_assets(origin + re.sub(r"/index$", "/", served), refs)
+for file in sorted(site.rglob("*.css")):
+    missing += missing_assets(f"{origin}/{file.relative_to(site).as_posix()}", css_refs(file.read_text(encoding="utf-8")))
+icons = [icon["src"] for icon in json.loads((site / "site.webmanifest").read_text())["icons"]]
+missing += missing_assets(f"{origin}/site.webmanifest", icons)
+assert not missing, f"{len(missing)} missing local assets:\n" + "\n".join(missing)
 
 # The i18n helpers are plain JavaScript, so run their unit tests from here too.
 subprocess.run(["node", "--test", "scripts/i18n.test.mjs"], check=True)
