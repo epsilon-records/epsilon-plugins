@@ -9,7 +9,27 @@
     if (!/^[a-f0-9]{32}$/i.test(token || "")) return;
 
     // Explicit public content routes, not a prefix rule. Review additions for URL exposure.
-    const paths = new Set(["/", "/install", "/made"]);
+    // scripts/analytics.test.mjs fails when an English page in sitemap.xml is missing here.
+    const paths = new Set([
+      "/",
+      "/install",
+      "/made",
+      "/monolith",
+      "/caldera",
+      "/obsidian",
+      "/strata",
+      "/basalt",
+      "/gneiss",
+      "/mica",
+      "/flint",
+      "/granite",
+      "/slate",
+      "/magma",
+      "/talc",
+      "/schist",
+      "/geode",
+      "/malachite",
+    ]);
     // Referrers are only counted when they are a known public page on either site (or none).
     const referrerPaths = new Set([
       ...paths,
