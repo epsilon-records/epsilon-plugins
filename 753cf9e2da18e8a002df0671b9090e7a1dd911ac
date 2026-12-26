@@ -1,0 +1,73 @@
+{
+  "origin": {
+    "version": 1,
+    "sessionId": "local-dbaa160a-5878-4a48-ad6b-f5a5af626f0d",
+    "model": "claude-opus-5-6",
+    "agent": "claude-code",
+    "promptCount": 1,
+    "promptTextWithheld": true,
+    "prompts": [
+      {
+        "index": 0,
+        "agent": "claude-code",
+        "model": "claude-opus-5-6"
+      }
+    ],
+    "tokensUsed": 6704,
+    "costUsd": 2.4239,
+    "durationMs": 2599583,
+    "linesAdded": 1,
+    "linesRemoved": 1,
+    "originUrl": "https://getorigin.io/sessions/local-dbaa160a-5878-4a48-ad6b-f5a5af626f0d",
+    "timestamp": "2026-12-26T13:28:41.657Z"
+  },
+  "attribution_record": {
+    "schema_version": "1.0",
+    "revision": {
+      "vcs": "git",
+      "id": "753cf9e2da18e8a002df0671b9090e7a1dd911ac",
+      "diff_stats": {
+        "lines_added": 1,
+        "lines_removed": 1
+      }
+    },
+    "attribution_level": "commit",
+    "recorded_at": "2026-12-26T13:28:41.658Z",
+    "producer": {
+      "name": "origin-cli",
+      "version": "0.20261225.1942"
+    },
+    "contributions": [
+      {
+        "evidence": "session_capture",
+        "agent": {
+          "id": "claude-code"
+        },
+        "session": {
+          "id": "local-dbaa160a-5878-4a48-ad6b-f5a5af626f0d",
+          "started_at": "2026-12-26T12:45:19.521Z",
+          "duration_ms": 2602137,
+          "iterations": [
+            {
+              "index": 0
+            }
+          ],
+          "prompt_count": 1,
+          "usage": {
+            "tokens": {
+              "input": 14,
+              "output": 6690,
+              "cache_read": 1048948,
+              "cache_write": 173215
+            },
+            "cost": {
+              "amount": "2.4239",
+              "currency": "USD",
+              "basis": "estimated"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
