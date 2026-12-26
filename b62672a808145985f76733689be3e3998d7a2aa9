@@ -10,16 +10,17 @@
       {
         "index": 0,
         "agent": "claude-code",
-        "model": "claude-opus-5-6"
+        "model": "claude-opus-5-6",
+        "editsJson": "{\"promptIndex\":0,\"promptText\":\"\",\"agent\":\"claude\",\"edits\":[{\"file\":\"SPEC.md\",\"op\":\"edit\",\"oldContent\":\"\\n- Success changes heading to “One installer, all fifteen plugins” with OS-specific advice (macOS notarized flag false, Windows unsigned warning, Linux unpack and run). Test each response on a fresh page with mocked fetch. Set suiteChecked only after an OK response resolves JSON, **before** searching. Any caught failure opens #zips. For 200 with `[]`, `[{\\\"tag_name\\\":\\\"v1\\\"}]`, draft-only suites, `{}` or `null`, #suite-text links “The newsletter” to #news and leaves the initial intro. A later exception such as missing assets also takes that branch and keeps earlier heading/intro mutations. A matched suite with assets [] succeeds with no buttons. For network rejection, HTTP 503 or 200 with malformed JSON (body `{`), link “releases page” to https://github.com/epsilon-records/epsilon-plugins/releases and replace #download-intro with “Install each plugin from its own zip, then rescan in your DAW; the install guides show where to look.” linking install guides to install. README describes suite downloads while install guide says pending. Availability and signing are external and unverified.\\n- Plain required email form POST `https://epsilonrecords.com/api/records`, same tab, body e.g. `email_address=reader%40example.org`. The server accepts only the plugins.epsilonrecords.com origin, sends the branded confirmation link, and redirects to epsilonrecords.com/check-your-inbox/. No embedded form script. Link https://epsilonrecords.com/privacy/.\\n- Defer `site/analytics.js`. Require 32 hex public identifier (empty disables), both location and sole navigation entry clean HTTPS on production origin with exact path /, /install or /made. Reject credentials, ? or #. Referrer must be empty or clean HTTPS with one of those paths or /about/, /contact/, /erms/, /audiokit/, /epsilon-audio/, /nieuwe-groove-collectief/, /diverse-records/, /collective/, /partners/, /anr-guide/ (path check only). Fail closed on exceptions or duplicates. Append deferred https://static.cloudflareinsights.com/beacon.min.js with no-referrer and data-cf-beacon JSON containing configured public token and spa false. No cookies, custom events or analytics storage. Product routes and local previews never qualify.\\n\\n## Suite assembly\\n\",\"newContent\":\"\\n- Success changes heading to “One installer, all fifteen plugins” with OS-specific advice (macOS notarized flag false, Windows unsigned warning, Linux unpack and run). Test each response on a fresh page with mocked fetch. Set suiteChecked only after an OK response resolves JSON, **before** searching. Any caught failure opens #zips. For 200 with `[]`, `[{\\\"tag_name\\\":\\\"v1\\\"}]`, draft-only suites, `{}` or `null`, #suite-text links “The newsletter” to #news and leaves the initial intro. A later exception such as missing assets also takes that branch and keeps earlier heading/intro mutations. A matched suite with assets [] succeeds with no buttons. For network rejection, HTTP 503 or 200 with malformed JSON (body `{`), link “releases page” to https://github.com/epsilon-records/epsilon-plugins/releases and replace #download-intro with “Install each plugin from its own zip, then rescan in your DAW; the install guides show where to look.” linking install guides to install. README describes suite downloads while install guide says pending. Availability and signing are external and unverified.\\n- Plain required email form POST `https://epsilonrecords.com/api/records`, same tab, body e.g. `email_address=reader%40example.org`. The server accepts only the plugins.epsilonrecords.com origin, sends the branded confirmation link, and redirects to epsilonrecords.com/check-your-inbox/. No embedded form script. Link https://epsilonrecords.com/privacy/.\\n- Defer `site/analytics.js`. Require 32 hex public identifier (empty disables), both location and sole navigation entry clean HTTPS on production origin with exact path /, /install, /made or one of the 15 product routes. Reject credentials, ? or #. Referrer must be empty or clean HTTPS with one of those paths or /about/, /contact/, /erms/, /audiokit/, /epsilon-audio/, /nieuwe-groove-collectief/, /diverse-records/, /collective/, /partners/, /anr-guide/ (path check only). Fail closed on exceptions or duplicates. Append deferred https://static.cloudflareinsights.com/beacon.min.js with no-referrer and data-cf-beacon JSON containing configured public token and spa false. No cookies, custom events or analytics storage. Localized routes, the 404 page and local previews never qualify.\\n\\n## Suite assembly\\n\",\"source\":\"uncommitted\",\"evidence\":\"command_probe\",\"oldStart\":269,\"newStart\":269},{\"file\":\"scripts/analytics.test.mjs\",\"op\":\"create\",\"newContent\":\"// Runs site/analytics.js in a stub page: it must load the beacon on every English public page only.\\nimport assert from \\\"node:assert/strict\\\";\\nimport { readFileSync } from \\\"node:fs\\\";\\nimport { test } from \\\"node:test\\\";\\nimport vm from \\\"node:vm\\\";\\n\\nconst read = (/** @type {string} */ path) =>\\n  readFileSync(new URL(`../site/${path}`, import.meta.url), \\\"utf8\\\");\\nconst origin = \\\"https://plugins.epsilonrecords.com\\\";\\nconst loader = read(\\\"analytics.js\\\");\\nconst pages = [...read(\\\"sitemap.xml\\\").matchAll(/<loc>(.*?)<\\\\/loc>/g)].map((match) => match[1]);\\nconst localized = pages.filter((url) => /^\\\\/(nl|de)(\\\\/|$)/.test(new URL(url).pathname));\\nconst english = pages.filter((url) => !localized.includes(url));\\n\\n/** The scripts the loader adds to a page opened at `href`. */\\nfunction load(/** @type {string} */ href, referrer = \\\"\\\") {\\n  /** @type {Record<string, unknown>[]} */\\n  const added = [];\\n  const document = {\\n    referrer,\\n    querySelector: () => null,\\n    createElement: () => ({\\n      /** @param {string} name @param {string} value */\\n      setAttribute(name, value) {\\n        Object.assign(this, { [name]: value });\\n      },\\n    }),\\n    head: { append: (/** @type {Record<string, unknown>} */ node) => added.push(node) },\\n  };\\n  const performance = { getEntriesByType: () => [{ name: href }] };\\n  vm.runInNewContext(loader, { window: {}, document, performance, URL, location: { href } });\\n  return added;\\n}\\n\\ntest(\\\"every English public page includes the loader and sends one page view\\\", () => {\\n  assert.equal(english.length, 18);\\n  for (const url of english) {\\n    const { pathname } = new URL(url);\\n    const html = read(pathname === \\\"/\\\" ? \\\"index.html\\\" : `${pathname.slice(1)}.html`);\\n    assert.equal(html.split('<script src=\\\"/analytics.js\\\" defer></script>').length, 2, url);\\n    const added = load(url);\\n    assert.equal(added.length, 1, url);\\n    assert.equal(added[0].src, \\\"https://static.cloudflareinsights.com/beacon.min.js\\\", url);\\n    assert.equal(load(url, `${origin}/`).length, 1, url);\\n    assert.equal(load(`${origin}/`, url).length, 1, url);\\n  }\\n});\\n\\ntest(\\\"everything else stays uncounted\\\", () => {\\n  const blocked = [\\n    ...localized,\\n    ...english.flatMap((url) => [`${url}?utm_source=x`, `${url}#x`]),\\n    `${origin}/nope`,\\n    `${origin}/monolith/`,\\n    \\\"http://plugins.epsilonrecords.com/monolith\\\",\\n    \\\"http://localhost:3000/monolith\\\",\\n    \\\"https://deploy-preview-1--example.netlify.app/monolith\\\",\\n  ];\\n  for (const url of blocked) assert.equal(load(url).length, 0, url);\\n  assert.equal(load(`${origin}/monolith`, \\\"https://example.com/search\\\").length, 0);\\n});\\n\",\"source\":\"uncommitted\",\"evidence\":\"command_named\",\"oldStart\":1,\"newStart\":1},{\"file\":\"scripts/check-site.py\",\"op\":\"write\",\"oldContent\":\"\\\"\\\"\\\"Check the published HTML, crawl files and Netlify rules with Python 3.11+.\\\"\\\"\\\"\\nimport base64\\nimport hashlib\\nimport json\\nimport re\\nimport subprocess\\nimport tomllib\\nimport xml.etree.ElementTree as ET\\nfrom html.parser import HTMLParser\\nfrom pathlib import Path\\n\\nsite = Path(\\\"site\\\")\\norigin = \\\"https://plugins.epsilonrecords.com\\\"\\nconfig = tomllib.loads(Path(\\\"netlify.toml\\\").read_text())\\nheaders = next(r[\\\"values\\\"] for r in config[\\\"headers\\\"] if r[\\\"for\\\"] == \\\"/*\\\")\\nurls, titles, descriptions = set(), set(), set()\\n\\n\\nclass Page(HTMLParser):\\n    def __init__(self, html):\\n        super().__init__()\\n        self.tags = {}\\n        self.feed(html)\\n\\n    def handle_starttag(self, tag, attrs):\\n        self.tags.setdefault(tag, []).append(dict(attrs))\\n\\n\\nfor file in sorted(site.glob(\\\"*.html\\\")):\\n    html = file.read_text()\\n    tags = Page(html).tags\\n    meta = {m.get(\\\"name\\\", m.get(\\\"property\\\")): m.get(\\\"content\\\") for m in tags[\\\"meta\\\"]}\\n    links = {a[\\\"rel\\\"]: a[\\\"href\\\"] for a in tags[\\\"link\\\"]}\\n    assert len(tags[\\\"h1\\\"]) == len(tags[\\\"main\\\"]) == 1, file\\n    assert tags[\\\"a\\\"][0][\\\"href\\\"] == \\\"#\\\" + tags[\\\"main\\\"][0][\\\"id\\\"], file\\n    assert meta[\\\"theme-color\\\"] and links[\\\"icon\\\"] and links[\\\"manifest\\\"], file\\n    for img in tags.get(\\\"img\\\", []):\\n        assert img[\\\"alt\\\"] and int(img[\\\"width\\\"]) and int(img[\\\"height\\\"]), file\\n        if file.stem == \\\"index\\\":\\n            assert img[\\\"loading\\\"] == \\\"lazy\\\", file\\n    for script in re.findall(r\\\"<script>(.*?)</script>\\\", html, re.S):\\n        digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()\\n        assert f\\\"'sha256-{digest}'\\\" in headers[\\\"Content-Security-Policy\\\"], file\\n    if file.stem == \\\"404\\\":\\n        assert meta[\\\"robots\\\"] == \\\"noindex\\\"\\n        continue\\n    url = origin + \\\"/\\\" + (\\\"\\\" if file.stem == \\\"index\\\" else file.stem)\\n    urls.add(url)\\n    assert links[\\\"canonical\\\"] == meta[\\\"og:url\\\"] == url, file\\n    assert \\\"noindex\\\" not in meta.get(\\\"robots\\\", \\\"\\\"), file\\n    title = re.search(r\\\"<title>(.*?)</title>\\\", html)[1]\\n    assert title and title not in titles and meta[\\\"description\\\"] not in descriptions, file\\n    titles.add(title)\\n    descriptions.add(meta[\\\"description\\\"])\\n    for prefix in (\\\"og\\\", \\\"twitter\\\"):\\n        assert meta[prefix + \\\":title\\\"] and meta[prefix + \\\":description\\\"], file\\n        image = meta[prefix + \\\":image\\\"]\\n        assert image.startswith(origin + \\\"/\\\") and (site / image[len(origin)+1:]).is_file(), file\\n    types = set()\\n    for block in re.findall(r'<script type=\\\"application/ld\\\\+json\\\">(.*?)</script>', html, re.S):\\n        assert \\\"<\\\" not in block, file\\n        data = json.loads(block)\\n        types.update(item[\\\"@type\\\"] for item in data.get(\\\"@graph\\\", [data]))\\n    if file.stem == \\\"index\\\":\\n        assert {\\\"Organization\\\", \\\"WebSite\\\", \\\"SoftwareApplication\\\", \\\"ItemList\\\"} <= types\\n    else:\\n        expected = \\\"Article\\\" if file.stem in (\\\"install\\\", \\\"made\\\") else \\\"SoftwareApplication\\\"\\n        assert {expected, \\\"BreadcrumbList\\\"} <= types, file\\n\\nlocations = ET.parse(site / \\\"sitemap.xml\\\").findall(\\\".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc\\\")\\n\\n\\ndef localize(url, locale):\\n    path = url[len(origin):]\\n    return f\\\"{origin}/{locale}/\\\" if path == \\\"/\\\" else f\\\"{origin}/{locale}{path}\\\"\\n\\n\\nall_urls = set(urls)\\nfor locale in (\\\"nl\\\", \\\"de\\\"):\\n    all_urls |= {localize(u, locale) for u in urls}\\nassert sorted(x.text for x in locations) == sorted(all_urls)\\nassert f\\\"Sitemap: {origin}/sitemap.xml\\\" in (site / \\\"robots.txt\\\").read_text()\\nassert (site / \\\"llms.txt\\\").stat().st_size\\n\\n# humans.txt (humanstxt.org): standard sections and the expected team/site facts.\\nhumans = (site / \\\"humans.txt\\\").read_text()\\nfor section in (\\\"/* TEAM */\\\", \\\"/* SITE */\\\"):\\n    assert section in humans, section\\nfor needle in (\\n    \\\"Nathaniel Houk\\\", \\\"Founder / Engineer\\\", \\\"Epsilon Records\\\",\\n    \\\"Amsterdam, Netherlands\\\", \\\"hello@epsilonrecords.com\\\",\\n    \\\"Last update:\\\", \\\"Language: English\\\", \\\"Doctype: HTML5\\\",\\n    \\\"Standards: HTML5, CSS3, JavaScript\\\", \\\"Components:\\\",\\n):\\n    assert needle in humans, needle\\nfor file in sorted(site.glob(\\\"*.html\\\")):\\n    assert '<link rel=\\\"author\\\" href=\\\"/humans.txt\\\" type=\\\"text/plain\\\">' in file.read_text(), file\\nhumans_headers = next(r[\\\"values\\\"] for r in config[\\\"headers\\\"] if r[\\\"for\\\"] == \\\"/humans.txt\\\")\\nassert humans_headers[\\\"Content-Type\\\"].startswith(\\\"text/plain\\\")\\nassert humans_headers.get(\\\"Cache-Control\\\")\\n\\naliases = {(r[\\\"from\\\"], r[\\\"to\\\"]) for r in config[\\\"redirects\\\"] if r[\\\"status\\\"] == 301}\\nassert aliases == {(u + (\\\"index\\\" if u.endswith(\\\"/\\\") else \\\"\\\") + \\\".html\\\", u) for u in urls}\\n\\n# i18n: message catalogs, localized routes, hreflang and the English-only 404.\\ncatalogs = {}\\nfor locale in (\\\"en\\\", \\\"nl\\\", \\\"de\\\"):\\n    path = site / \\\"i18n\\\" / f\\\"{locale}.json\\\"\\n    assert path.is_file(), path\\n    catalogs[locale] = json.loads(path.read_text())\\n    assert catalogs[locale][\\\"locale\\\"] == locale, locale\\n\\n\\ndef flat_keys(value, prefix=\\\"\\\"):\\n    keys = []\\n    for key, item in (value or {}).items():\\n        full = f\\\"{prefix}.{key}\\\" if prefix else key\\n        if isinstance(item, dict):\\n            keys += flat_keys(item, full)\\n        else:\\n            keys.append(full)\\n    return keys\\n\\n\\nassert sorted(flat_keys(catalogs[\\\"en\\\"][\\\"strings\\\"])) == sorted(flat_keys(catalogs[\\\"nl\\\"][\\\"strings\\\"]))\\nassert sorted(flat_keys(catalogs[\\\"en\\\"][\\\"strings\\\"])) == sorted(flat_keys(catalogs[\\\"de\\\"][\\\"strings\\\"]))\\nbase_keys = sorted(catalogs[\\\"en\\\"][\\\"translations\\\"])\\nfor locale in (\\\"nl\\\", \\\"de\\\"):\\n    assert sorted(catalogs[locale][\\\"translations\\\"]) == base_keys, locale\\n    for source, translated in catalogs[locale][\\\"translations\\\"].items():\\n        assert isinstance(translated, str) and translated.strip(), (locale, source)\\n        for brand in (\\\"Epsilon Audio\\\", \\\"Epsilon Records\\\"):\\n            if brand in source:\\n                assert brand in translated, (locale, source)\\n\\nfor file in sorted(site.glob(\\\"*.html\\\")):\\n    stem = file.stem\\n    if stem == \\\"404\\\":\\n        continue\\n    path = \\\"/\\\" if stem == \\\"index\\\" else f\\\"/{stem}\\\"\\n    english = file.read_text()\\n    assert '<script src=\\\"/i18n.js\\\" type=\\\"module\\\"></script>' in english, file\\n    assert '<link rel=\\\"stylesheet\\\" href=\\\"/i18n.css\\\">' in english, file\\n    assert \\\"data-lang-switch\\\" in english, file\\n    assert 'hreflang=\\\"x-default\\\"' in english, file\\n    assert '<meta property=\\\"og:locale\\\" content=\\\"en_US\\\">' in english, file\\n    for locale in (\\\"nl\\\", \\\"de\\\"):\\n        loc = site / locale / file.name\\n        assert loc.is_file(), loc\\n        html = loc.read_text()\\n        assert f'<html lang=\\\"{locale}\\\"' in html, loc\\n        canonical = f\\\"{origin}/{locale}/\\\" if path == \\\"/\\\" else f\\\"{origin}/{locale}{path}\\\"\\n        assert f'<link rel=\\\"canonical\\\" href=\\\"{canonical}\\\">' in html, loc\\n        for alt in (\\\"en\\\", \\\"nl\\\", \\\"de\\\", \\\"x-default\\\"):\\n            assert f'hreflang=\\\"{alt}\\\"' in html, (loc, alt)\\n        og_locale = {\\\"nl\\\": \\\"nl_NL\\\", \\\"de\\\": \\\"de_DE\\\"}[locale]\\n        assert f'<meta property=\\\"og:locale\\\" content=\\\"{og_locale}\\\">' in html, loc\\n        assert '<script src=\\\"/i18n.js\\\" type=\\\"module\\\"></script>' in html, loc\\n        assert '<link rel=\\\"stylesheet\\\" href=\\\"/i18n.css\\\">' in html, loc\\n        assert \\\"data-lang-switch\\\" in html, loc\\n        assert not re.search(r'href=\\\"/(?:nl|de)/(?:nl|de)/', html), loc\\nnot_found = (site / \\\"404.html\\\").read_text()\\nassert '<html lang=\\\"en\\\"' in not_found\\nassert not (site / \\\"nl\\\" / \\\"404.html\\\").exists() and not (site / \\\"de\\\" / \\\"404.html\\\").exists()\\n\\n# Every footer links to the status page exactly once, directly before Privacy, in the page's language.\\nstatus_text = {\\n    \\\"en\\\": (\\\"System status\\\", \\\"System status (opens in new tab)\\\"),\\n    \\\"nl\\\": (\\\"Systeemstatus\\\", \\\"Systeemstatus (opent in nieuw tabblad)\\\"),\\n    \\\"de\\\": (\\\"Systemstatus\\\", \\\"Systemstatus (öffnet in neuem Tab)\\\"),\\n}\\nfor file in sorted(site.rglob(\\\"*.html\\\")):\\n    html = file.read_text()\\n    label, aria = status_text[re.search(r'<html lang=\\\"([^\\\"]+)\\\"', html)[1]]\\n    status_link = (\\n        f'<a href=\\\"https://epsilon.fail\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\" aria-label=\\\"{aria}\\\">{label}</a>'\\n    )\\n    footer = re.search(r'<footer class=\\\"site-footer\\\">.*?</footer>', html, re.S)[0]\\n    assert html.count(\\\"https://epsilon.fail\\\") == 1, file\\n    assert re.search(re.escape(status_link) + r'\\\\s*<a href=\\\"https://epsilonrecords.com/privacy/\\\">', footer), file\\n\\n# The i18n helpers are plain JavaScript, so run their unit t\n/* [origin: editsJson truncated for note portability] */"
       }
     ],
-    "tokensUsed": 5618,
-    "costUsd": 2.3754,
-    "durationMs": 2953862,
+    "tokensUsed": 7665,
+    "costUsd": 2.8928,
+    "durationMs": 3297611,
     "linesAdded": 86,
     "linesRemoved": 2,
     "originUrl": "https://getorigin.io/sessions/6a08e558-5d66-4e3c-a1ed-332889194fe4",
-    "timestamp": "2026-12-26T14:21:54.281Z"
+    "timestamp": "2026-12-26T14:28:17.984Z"
   },
   "attribution_record": {
     "schema_version": "1.0",
@@ -31,8 +32,8 @@
         "lines_removed": 2
       }
     },
-    "attribution_level": "commit",
-    "recorded_at": "2026-12-26T14:21:54.281Z",
+    "attribution_level": "line",
+    "recorded_at": "2026-12-26T14:28:17.984Z",
     "producer": {
       "name": "origin-cli",
       "version": "0.20261225.1942"
@@ -43,11 +44,14 @@
         "agent": {
           "id": "claude-code"
         },
+        "model": {
+          "id": "claude-opus-5-6"
+        },
         "session": {
           "id": "6a08e558-5d66-4e3c-a1ed-332889194fe4",
           "reference_uri": "https://getorigin.io/sessions/6a08e558-5d66-4e3c-a1ed-332889194fe4",
           "started_at": "2026-12-26T13:32:39.290Z",
-          "duration_ms": 2954991,
+          "duration_ms": 3338694,
           "iterations": [
             {
               "index": 0,
@@ -57,18 +61,55 @@
           "prompt_count": 1,
           "usage": {
             "tokens": {
-              "input": 16,
-              "output": 5602,
-              "cache_read": 1161347,
-              "cache_write": 165455
+              "input": 26,
+              "output": 7639,
+              "cache_read": 1897055,
+              "cache_write": 175313
             },
             "cost": {
-              "amount": "2.3754",
+              "amount": "2.8928",
               "currency": "USD",
               "basis": "estimated"
             }
           }
-        }
+        },
+        "files": [
+          {
+            "path": "scripts/analytics.test.mjs",
+            "ranges": [
+              {
+                "start_line": 1,
+                "end_line": 5,
+                "iteration_index": 0
+              },
+              {
+                "start_line": 7,
+                "end_line": 61,
+                "iteration_index": 0
+              }
+            ]
+          },
+          {
+            "path": "scripts/check-site.py",
+            "ranges": [
+              {
+                "start_line": 105,
+                "end_line": 107,
+                "iteration_index": 0
+              }
+            ]
+          },
+          {
+            "path": "site/analytics.js",
+            "ranges": [
+              {
+                "start_line": 12,
+                "end_line": 32,
+                "iteration_index": 0
+              }
+            ]
+          }
+        ]
       }
     ]
   }
