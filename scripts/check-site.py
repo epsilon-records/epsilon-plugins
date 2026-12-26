@@ -102,6 +102,9 @@ assert humans_headers.get("Cache-Control")
 aliases = {(r["from"], r["to"]) for r in config["redirects"] if r["status"] == 301}
 assert aliases == {(u + ("index" if u.endswith("/") else "") + ".html", u) for u in urls}
 
+# The analytics loader must count every English public page, and only those.
+subprocess.run(["node", "--test", "scripts/analytics.test.mjs"], check=True)
+
 # i18n: message catalogs, localized routes, hreflang and the English-only 404.
 catalogs = {}
 for locale in ("en", "nl", "de"):
