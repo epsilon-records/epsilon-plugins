@@ -198,7 +198,7 @@ export function parsePreferencePayload(body) {
   return normalizeLocale(body.language ?? body.locale ?? body.preferences?.language);
 }
 
-// The EpsilonKit ID session token, or null when nobody is signed in on this page. The API
+// The Epsilon ID session token, or null when nobody is signed in on this page. The API
 // authenticates with `Authorization: Bearer <token>` only and ignores cookies, so a call without
 // a token can only fail, and browsers log that failure as an error.
 export async function getSessionToken(
