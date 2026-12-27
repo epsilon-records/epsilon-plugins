@@ -1,5 +1,7 @@
 # Epsilon Audio Plugins
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/76f0bee9-26a0-44e5-9a5f-674e98164417/deploy-status)](https://app.netlify.com/projects/epsilon-audio/deploys) [![Static site](https://github.com/epsilon-records/epsilon-plugins/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/epsilon-records/epsilon-plugins/actions/workflows/site.yml) [![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue)](LICENSE)
+
 **Free, open-source audio plugins from Epsilon Records, for macOS, Windows and Linux (VST3 · AU · CLAP · VST2).**
 
 Every plugin is MIT-licensed, built on [DPF](https://github.com/DISTRHO/DPF), and ships as universal macOS, Windows x64 and Linux x64 builds from GitHub Actions. This repository is the index; each plugin lives in its own repo.
