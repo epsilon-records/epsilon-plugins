@@ -1,0 +1,35 @@
+name: Apple hosted checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-hosted-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version
+      - name: Build and test without distribution credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s installers
+          python3 -m unittest discover -s scripts -p test_macos_preflight.py
+          python3 installers/fetch.py macos-universal
+          python3 installers/build-macos.py 0.0.0
+          pkgutil --expand installers/build/out/Epsilon-Audio-Suite-0.0.0-macos.pkg "$RUNNER_TEMP/suite"
+          test -s "$RUNNER_TEMP/suite/Distribution"
